@@ -22,7 +22,8 @@
 
 The maintainer's keys are in `secrets.sops.yaml`, which only their age keys open (`.sops.yaml`):
 run commands as `sops exec-env secrets.sops.yaml "uv run anki-chinese sync"`, and change a key
-with `sops edit secrets.sops.yaml`. Anyone else sets the variables in their environment.
+with `sops edit secrets.sops.yaml`. Anyone else sets the variables in their environment; no `.env`
+file is read.
 
 Provider defaults live in `src/anki_chinese/audio/google_tts.py` and `minimax.py`.
 Google TTS uses Application Default Credentials or service-account authentication,

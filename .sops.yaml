@@ -1,4 +1,4 @@
-# Who can open secrets.sops.yaml: the desktop and the offline backup key (age keys, docs/reference.md).
+# Who can open secrets.sops.yaml: the desktop and the offline backup key.
 creation_rules:
   - path_regex: secrets\.sops\.yaml$
     age: >-
