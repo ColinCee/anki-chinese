@@ -26,10 +26,6 @@ TUTOR_VOICE_ID = "Chinese_wenrounvxing"
 TUTOR_AUDIO_DIR = BUILD_AUDIO_DIR / "tutor"
 KNOWN_PATH = STATE_DATA_DIR / "tutor_known.json"
 LOG_PATH = STATE_DATA_DIR / "tutor_log.jsonl"
-ANKI_COLLECTION_PATH = Path(
-    os.getenv("ANKI_COLLECTION_PATH")
-    or Path(os.getenv("APPDATA", "~")) / "Anki2" / "User 1" / "collection.anki2"
-).expanduser()
 
 HANZI = re.compile(r"[㐀-䶿一-鿿\U00020000-\U0002ebef]")
 

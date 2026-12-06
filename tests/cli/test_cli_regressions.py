@@ -181,3 +181,40 @@ def test_run_audio_regenerates_stale_file_even_when_force_false(runtime_factory)
     assert count == 1
     assert forced_calls == [True]
     assert mp3.read_bytes() == b"new-audio"
+
+
+def test_run_audio_saves_partial_progress_on_mid_batch_error(runtime_factory) -> None:
+    import pytest
+    from anki_chinese.cli.audio import run_audio
+    from anki_chinese.notes import load_notes
+    from anki_core.minimax import MiniMaxSettings
+
+    runtime = runtime_factory()
+    save_notes(
+        [
+            CharacterNote(hanzi="水", meaning="water", sentence="我喝水。"),
+            CharacterNote(hanzi="火", meaning="fire", sentence="火很热。"),
+        ],
+        runtime.enriched_path,
+    )
+    calls = 0
+
+    class _FlakyTTS:
+        settings = MiniMaxSettings()
+
+        def synthesize_to_file(self, *, text: str, output_path: Path, force: bool = False) -> Path:
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise RuntimeError("boom")
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            output_path.write_bytes(b"ID3")
+            return output_path
+
+    runtime = replace(runtime, build_tts_client=lambda: _FlakyTTS())  # type: ignore[arg-type]
+    with pytest.raises(RuntimeError, match="boom"):
+        run_audio(runtime)
+    saved = load_notes(runtime.enriched_path)
+    assert saved[0].sentence_audio == "[sound:cmn_sentence_我喝水。.mp3]"
+    assert saved[1].sentence_audio == ""
+    assert runtime.audio_manifest_path.exists()

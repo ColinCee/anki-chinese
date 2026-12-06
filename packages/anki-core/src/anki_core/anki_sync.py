@@ -78,7 +78,9 @@ class AnkiWebSyncClient:
 
     def sync(self, *, sync_media: bool = False) -> None:
         username, password = self._credentials()
+        existed = self.collection_path.exists()
         col = self._open(self.collection_path)
+        failed = False
         try:
             auth = col.sync_login(username, password, self.endpoint)
             resp = col.sync_collection(auth, sync_media=sync_media)
@@ -90,15 +92,24 @@ class AnkiWebSyncClient:
                     upload=False,
                 )
         except Exception as error:
+            failed = True
             raise AnkiSyncError(f"AnkiWeb sync failed: {error}") from error
         finally:
             col.close()
+            if failed and not existed:
+                for suffix in ("", "-wal", "-shm"):
+                    sidecar = Path(f"{self.collection_path}{suffix}")
+                    if sidecar.exists():
+                        sidecar.unlink()
         if self.collection_path.exists():
             os.utime(self.collection_path, None)
 
     def ensure_fresh(self, *, force: bool = False) -> None:
+        if force:
+            self.sync(sync_media=False)
+            return
         exists = self.collection_path.exists()
-        if not force and exists:
+        if exists:
             age = time.time() - self.collection_path.stat().st_mtime
             if age < self.max_age_seconds:
                 return
