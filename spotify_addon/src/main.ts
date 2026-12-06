@@ -32,7 +32,6 @@ interface Song {
 	unknown: Set<string>;
 	translation?: LineTranslation[];
 	translationFailed: boolean;
-	shownEnglish: Set<number>;
 	charTimes?: (number[] | null)[];
 	timedLines?: number;
 	hanzi?: number;
@@ -185,7 +184,7 @@ function fillEnglish(box: HTMLElement, current: Song, line: number): void {
 		n.textContent = note;
 		box.appendChild(n);
 	}
-	box.hidden = !current.shownEnglish.has(line);
+	box.hidden = !englishOn;
 }
 
 function unrender(el: HTMLElement): void {
@@ -296,11 +295,32 @@ function refreshEnglish(): void {
 	}
 }
 
-function toggleEnglish(line: number): void {
-	if (!song || line < 0) return;
-	if (song.shownEnglish.has(line)) song.shownEnglish.delete(line);
-	else song.shownEnglish.add(line);
-	refreshEnglish();
+let englishOn = false;
+
+/** Pinyin and English make lines taller; keep the line being sung where it was on screen. Returns how far it still moved. */
+function keepPlace(change: () => void): number {
+	const view = lyricsView();
+	const lines = fullViewLines();
+	const viewTop = view?.getBoundingClientRect().top ?? 0;
+	const anchor =
+		lines.find((b) => b.classList.contains("sl-active")) ??
+		lines.find((b) => b.getBoundingClientRect().top >= viewTop);
+	const before = anchor?.getBoundingClientRect().top;
+	change();
+	if (!view || !anchor || before === undefined) return 0;
+	view.scrollTop += anchor.getBoundingClientRect().top - before;
+	return Math.round(anchor.getBoundingClientRect().top - before);
+}
+
+function toggleEnglish(): number {
+	return keepPlace(() => {
+		englishOn = !englishOn;
+		refreshEnglish();
+	});
+}
+
+function togglePinyin(): number {
+	return keepPlace(() => document.body.classList.toggle("sl-pinyin-on"));
 }
 
 function schedule(el: HTMLElement): void {
@@ -537,7 +557,7 @@ function onCapturedEvent(event: Event): void {
 	if (event.type !== "click") return;
 	event.preventDefault();
 	if (hit.classList.contains("sl-eye")) {
-		toggleEnglish(Number(hit.dataset.line));
+		toggleEnglish();
 	} else if (hit.classList.contains("sl-word")) {
 		if ((event as MouseEvent).detail > 1) return;
 		const anchor = hit.getBoundingClientRect();
@@ -581,14 +601,8 @@ function onKey(event: KeyboardEvent): void {
 	) {
 		return;
 	}
-	if (key === "p") {
-		document.body.classList.toggle("sl-pinyin-on");
-		return;
-	}
-	if (song)
-		toggleEnglish(
-			currentLineIndex(song.starts, Spicetify.Player.getProgress()),
-		);
+	if (key === "p") togglePinyin();
+	else toggleEnglish();
 }
 
 interface SongLyrics {
@@ -784,7 +798,6 @@ async function loadSong(): Promise<void> {
 		...lyrics,
 		unknown: new Set(),
 		translationFailed: false,
-		shownEnglish: new Set(),
 	};
 	song = current;
 	try {
@@ -1005,6 +1018,92 @@ function wordEl(line: number, word: number): HTMLElement | null {
 	);
 }
 
+function onScreen(r: DOMRect): boolean {
+	return (
+		r.top >= 0 &&
+		r.left >= 0 &&
+		r.bottom <= innerHeight &&
+		r.right <= innerWidth
+	);
+}
+
+/** One check per bug found by hand, so an agent can confirm none came back. */
+async function selfTest(): Promise<Record<string, boolean | string>> {
+	const lines = fullViewLines();
+	const bare = [...document.querySelectorAll<HTMLElement>(LINE_TEXT)].filter(
+		(el) =>
+			!el.closest('[data-testid="lyrics-npv-section"]') &&
+			HAN.test(reactText(el)) &&
+			!el.querySelector(":scope > .sl-line"),
+	);
+	const sizes = new Set(lines.map((b) => getComputedStyle(b).fontSize));
+	const lefts = lines.flatMap((b) => {
+		const box = b.getBoundingClientRect().left;
+		return [...b.querySelectorAll(".sl-word")]
+			.map((w) => w.getBoundingClientRect().left - box)
+			.filter((x) => x < 2);
+	});
+	const rowStarts = lines.every((b) => {
+		const tops = new Map<number, number>();
+		for (const w of b.querySelectorAll(".sl-word")) {
+			const r = w.getBoundingClientRect();
+			const top = Math.round(r.top);
+			tops.set(top, Math.min(tops.get(top) ?? r.left, r.left));
+		}
+		const starts = [...tops.values()];
+		return starts.every((x) => Math.abs(x - (starts[0] ?? x)) < 2);
+	});
+	const pinyinMoves = [togglePinyin(), togglePinyin()];
+	const englishMoves = [toggleEnglish()];
+	const allEnglish = lines.every(
+		(b) => !b.querySelector<HTMLElement>(".sl-en")?.hidden,
+	);
+	englishMoves.push(toggleEnglish());
+	const word = lines
+		.flatMap((b) => [...b.querySelectorAll<HTMLElement>(".sl-word")])
+		.find((w) => onScreen(w.getBoundingClientRect()));
+	let panelOk: boolean | string = "no word on screen";
+	if (word) {
+		openPanel(
+			Number(word.dataset.line),
+			Number(word.dataset.word),
+			word.getBoundingClientRect(),
+		);
+		await new Promise((r) => setTimeout(r, 1500));
+		const problems = [
+			!panel && "no panel",
+			panel && !onScreen(panel.getBoundingClientRect()) && "off-screen",
+			!panel?.querySelector("[data-action=play]") && "no play button",
+			[...(panel?.querySelectorAll(".sl-recall") ?? [])].some(
+				(e) => !e.textContent,
+			) && "recall not loaded",
+		].filter(Boolean);
+		panelOk = problems.length === 0 || problems.join(", ");
+		closePanel();
+	}
+	const infoRect = info && !info.hidden ? info.getBoundingClientRect() : null;
+	const report = layout();
+	return {
+		lyricsViewOpen: lines.length > 0 || "open the full lyrics view first",
+		everyLineDrawn: bare.length === 0 || `${bare.length} bare`,
+		linesInOrder: report.includes("outOfOrder=0"),
+		linesShowOwnText: report.includes("wrongText=0"),
+		noWordSplitAcrossRows: report.includes("splitWords=0"),
+		oneFontSize: sizes.size <= 1 || [...sizes].join(","),
+		noIndentedRows:
+			(rowStarts && lefts.length > 0) || "rows start at different x",
+		infoBoxOnScreen:
+			(!!infoRect && onScreen(infoRect)) || "missing or off-screen",
+		infoCoversNoWords: report.includes("wordsUnderInfo=0"),
+		pinyinKeepsPlace:
+			pinyinMoves.every((m) => Math.abs(m) <= 2) || pinyinMoves.join(","),
+		englishKeepsPlace:
+			englishMoves.every((m) => Math.abs(m) <= 2) || englishMoves.join(","),
+		englishShowsOnEveryLine: allEnglish,
+		wordPanelWorks: panelOk,
+	};
+}
+
 /** What an agent can ask the add-on to do; answers carry shapes and states, never lyric text. */
 const ACTIONS: Record<string, (a: Record<string, unknown>) => unknown> = {
 	state: () => ({
@@ -1091,20 +1190,19 @@ const ACTIONS: Record<string, (a: Record<string, unknown>) => unknown> = {
 		return { status: res.status, bytes: (await res.blob()).size };
 	},
 	pinyin: () => {
-		document.body.classList.toggle("sl-pinyin-on");
+		const moved = togglePinyin();
 		const c = document.querySelector<HTMLElement>(".sl-line .sl-c");
 		return {
 			on: document.body.classList.contains("sl-pinyin-on"),
+			moved,
 			hasReading: Boolean(c?.dataset.py),
 			above: c ? getComputedStyle(c, "::before").content !== "none" : false,
 		};
 	},
+	selftest: () => selfTest(),
 	close: () => closePanel(),
 	jump: (a) => jumpTo(Number(a.line)),
-	english: (a) => {
-		toggleEnglish(Number(a.line));
-		return { shown: song?.shownEnglish.has(Number(a.line)) };
-	},
+	english: () => ({ moved: toggleEnglish(), on: englishOn }),
 };
 
 async function takeCommand(): Promise<void> {

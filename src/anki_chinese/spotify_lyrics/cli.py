@@ -58,7 +58,7 @@ def serve(
 @app.command()
 def control(
     action: str = typer.Argument(
-        help="state, dom, lyrics, play, seek, pause, resume, word, jump, english."
+        help="selftest, state, lines, dom, lyrics, play, seek, pause, resume, word, jump, english, pinyin."
     ),
     args: str = typer.Argument("{}", help='JSON arguments, such as {"ms": 60000}.'),
     port: int = typer.Option(8791, help="Port the helper runs on."),
