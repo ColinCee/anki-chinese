@@ -45,10 +45,10 @@ uv run anki-chinese activate undo latest --confirm
 uv run anki-chinese spotify serve
 ```
 
-Build and deploy the Spicetify extension from `apps/spotify-addon/`:
+Build and deploy the Spicetify extension from `apps/spotify-addon/` (reloads inside a running Spotify without stopping playback; restarts only if the add-on does not answer):
 
 ```bash
-cd apps/spotify-addon && npm run deploy
+cd apps/spotify-addon && npm ci && npm run deploy
 ```
 
 ## Chinese tutor
