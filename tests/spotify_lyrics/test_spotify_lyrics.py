@@ -275,7 +275,7 @@ def test_control_fails_when_the_add_on_answers_with_an_error(
 
     from anki_chinese.spotify import cli
     from anki_chinese.spotify import remote as remote_module
-    from anki_chinese.spotify_lyrics.remote import Remote
+    from anki_chinese.spotify.remote import Remote
 
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
