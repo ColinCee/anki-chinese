@@ -185,6 +185,7 @@ def test_run_audio_regenerates_stale_file_even_when_force_false(runtime_factory)
 
 def test_run_audio_saves_partial_progress_on_mid_batch_error(runtime_factory) -> None:
     import pytest
+
     from anki_chinese.cli.audio import run_audio
     from anki_chinese.notes import load_notes
     from anki_core.minimax import MiniMaxSettings
