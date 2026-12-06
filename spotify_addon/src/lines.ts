@@ -28,12 +28,8 @@ export function currentLineIndex(
 }
 
 /**
- * Position wins when Spotify shows every line; otherwise the matching line nearest
- * it, because a repeated chorus line appears more than once.
- */
-/**
  * The song line each of Spotify's rows shows, or -1 for its extra rows: the longest in-order match,
- * so a repeated chorus line keeps its own copy. Ties go to later rows, since Spotify's extras sit above.
+ * so a repeated chorus line keeps its own copy. Ties go to later rows and lines, since Spotify's extras sit above.
  */
 export function alignRows(rows: string[], songLines: string[]): number[] {
 	const a = rows.map((r) => r.trim());
