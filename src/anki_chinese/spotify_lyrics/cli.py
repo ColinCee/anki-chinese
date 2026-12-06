@@ -33,16 +33,15 @@ def _tray_icon(stop: threading.Event) -> None:
 
 @app.command()
 def serve(
-    port: int = typer.Option(8791, help="Local port the add-on calls."),
     tray: bool = typer.Option(True, help="Show a tray icon with Stop."),
 ) -> None:
     """Run the helper until stopped from its tray icon or with Ctrl+C."""
-    from .server import build_helper, make_server
+    from .server import DEFAULT_PORT, build_helper, make_server
 
-    server = make_server(build_helper(), port)
+    server = make_server(build_helper())
     stop = threading.Event()
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    typer.echo(f"Spotify lyrics helper on http://127.0.0.1:{port}")
+    typer.echo(f"Spotify lyrics helper on http://127.0.0.1:{DEFAULT_PORT}")
     try:
         if tray:
             _tray_icon(stop)
@@ -58,19 +57,26 @@ def serve(
 @app.command()
 def control(
     action: str = typer.Argument(
-        help="selftest, state, lines, dom, lyrics, play, seek, pause, resume, word, jump, english, pinyin."
+        help="Such as selftest or state; every action is in ACTIONS in spotify_addon/src/main.ts."
     ),
     args: str = typer.Argument("{}", help='JSON arguments, such as {"ms": 60000}.'),
-    port: int = typer.Option(8791, help="Port the helper runs on."),
 ) -> None:
     """Send the running add-on a command and print its answer."""
     import json
     import urllib.error
     import urllib.request
 
+    from .remote import DEFAULT_PORT
+
+    try:
+        arguments = json.loads(args)
+    except json.JSONDecodeError as error:
+        raise typer.BadParameter(f"not JSON: {error}") from error
+    if not isinstance(arguments, dict):
+        raise typer.BadParameter('give a JSON object, such as {"ms": 60000}')
     request = urllib.request.Request(
-        f"http://127.0.0.1:{port}/api/control",
-        data=json.dumps({"action": action, **json.loads(args)}).encode(),
+        f"http://127.0.0.1:{DEFAULT_PORT}/api/control",
+        data=json.dumps({**arguments, "action": action}).encode(),
         headers={"Content-Type": "application/json"},
     )
     try:

@@ -235,23 +235,27 @@ uv run anki-chinese activate undo latest
 
 ## Study lyrics in Spotify
 
-The add-on in `spotify_addon/` needs the helper running:
-
-```bash
-uv run anki-chinese spotify serve
-```
-
-**Start learning** on a character is a live activation tagged `spotify-lyrics`
-with an undo snapshot; undo it with `activate undo latest`. After a Spotify
-update or an add-on change, rebuild and reapply it:
+Once: install [Spicetify](https://spicetify.app), run `spicetify backup apply`
+and `spicetify config extensions simplified-lyrics.js`. Then, and after each
+Spotify update or add-on change:
 
 ```bash
 cd spotify_addon && npm ci && npm run deploy
 ```
 
-Agents test the add-on through the helper instead of the screen: `uv run
-anki-chinese spotify control state` (see `--help` for the other actions). Its
-answers carry layout and state, never lyric text.
+Keep the helper running (tray icon with Stop) with Anki open and `claude` on
+PATH; it needs `ANKICONNECT_API_KEY` when AnkiConnect has one:
+
+```bash
+uv run anki-chinese spotify serve
+```
+
+**Start learning** on a character is a live activation tagged `spotify-lyrics`;
+undo it with `activate undo latest`. Each new song's title and artist go to
+NetEase for word timing. Any program on this computer can call the helper.
+
+Agents check the add-on with `uv run anki-chinese spotify control selftest`
+instead of the screen.
 
 ## Customize card templates
 

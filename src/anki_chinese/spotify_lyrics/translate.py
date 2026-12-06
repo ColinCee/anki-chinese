@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
-import shutil
 import subprocess
 import tempfile
 import threading
@@ -12,14 +10,15 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from ..config import BUILD_DATA_DIR
+from ..claude_cli import NO_WINDOW, environment, isolated_command
+from ..config import SPOTIFY_LYRICS_DIR
 from .study import Word
 
-CACHE_DIR = BUILD_DATA_DIR / "spotify_lyrics"
 MODEL = "sonnet"
 TIMEOUT_SECONDS = 300
 _MAX_TEXT = 300
-_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+# Skipping through a playlist must not start a translation for every song at once.
+_CLAUDE_RUNS = threading.BoundedSemaphore(2)
 
 PROMPT = """You help an English speaker learning Mandarin read song lyrics.
 The user message is JSON: {"lines": [{"text": line, "words": [word, ...]}, ...]}.
@@ -66,27 +65,22 @@ def parse_reply(reply: str, words_per_line: list[list[Word]]) -> list[LineTransl
 
 
 def run_claude(prompt: str, message: str) -> str:
-    claude = shutil.which("claude")
-    if claude is None:
-        raise RuntimeError("claude CLI not found on PATH")
-    with tempfile.TemporaryDirectory() as workdir:
+    with _CLAUDE_RUNS, tempfile.TemporaryDirectory() as workdir:
         prompt_file = Path(workdir) / "prompt.txt"
         prompt_file.write_text(prompt, encoding="utf-8")
-        command = [
-            claude, "-p", "--model", MODEL, "--tools", "",
-            "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands",
-            "--system-prompt-file", str(prompt_file), "--output-format", "json",
-        ]  # fmt: skip
-        done = subprocess.run(
-            command,
-            input=message.encode("utf-8"),
-            capture_output=True,
-            cwd=workdir,
-            env={**os.environ, "MAX_THINKING_TOKENS": "0"},
-            timeout=TIMEOUT_SECONDS,
-            creationflags=_NO_WINDOW,
-            check=False,
-        )
+        try:
+            done = subprocess.run(
+                isolated_command(MODEL, prompt_file, "--output-format", "json"),
+                input=message.encode("utf-8"),
+                capture_output=True,
+                cwd=workdir,
+                env=environment(),
+                timeout=TIMEOUT_SECONDS,
+                creationflags=NO_WINDOW,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as error:
+            raise RuntimeError(f"claude gave no answer in {TIMEOUT_SECONDS} s") from error
     if done.returncode != 0:
         detail = done.stderr.decode("utf-8", errors="replace").strip()[-300:]
         raise RuntimeError(f"claude exited {done.returncode}: {detail}")
@@ -99,7 +93,7 @@ def run_claude(prompt: str, message: str) -> str:
 class Translator:
     def __init__(
         self,
-        cache_dir: Path = CACHE_DIR,
+        cache_dir: Path = SPOTIFY_LYRICS_DIR,
         run: Callable[[str, str], str] = run_claude,
     ) -> None:
         self.cache_dir = cache_dir
@@ -110,6 +104,9 @@ class Translator:
     def _lock(self, key: str) -> threading.Lock:
         with self._guard:
             return self._locks.setdefault(key, threading.Lock())
+
+    def is_cached(self, key: str) -> bool:
+        return (self.cache_dir / f"{key}.json").exists()
 
     def translate(
         self, key: str, lines: list[str], words_per_line: list[list[Word]]

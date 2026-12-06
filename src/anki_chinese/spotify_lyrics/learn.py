@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Literal
 
 from ..activation import AnkiClient, activate_characters
+from ..audio.files import mandarin_audio_filename
 
 TAG = "spotify-lyrics"
+# Letters and spaces only: the reading becomes part of a file name.
+_READING = re.compile(r"[^\W\d_]+(?: [^\W\d_]+)*")
 
 Outcome = Literal["started", "already", "missing", "no-card"]
 
@@ -15,9 +19,7 @@ Outcome = Literal["started", "already", "missing", "no-card"]
 def learn_character(
     client: AnkiClient, char: str, snapshot_dir: Path
 ) -> tuple[Outcome, Path | None]:
-    result = activate_characters(
-        client, [char], tag=TAG, snapshot_dir=snapshot_dir, operation="activate-spotify"
-    )
+    result = activate_characters(client, [char], tag=TAG, snapshot_dir=snapshot_dir)
     preview = result.preview
     if char in preview.missing_chars:
         return "missing", None
@@ -31,7 +33,9 @@ def learn_character(
 
 def sound_file(text: str, pinyin: str, directory: Path) -> Path | None:
     """The deck's own recording of a word or character, preferring the reading given."""
-    exact = directory / f"cmn_{text}_{pinyin.replace(' ', '_')}.mp3"
+    if pinyin and not _READING.fullmatch(pinyin):
+        raise ValueError("pinyin must be letters and spaces")
+    exact = directory / mandarin_audio_filename(text, pinyin)
     if exact.is_file():
         return exact
     return next(iter(sorted(directory.glob(f"cmn_{text}_*.mp3"))), None)

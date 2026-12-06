@@ -91,3 +91,20 @@ def test_find_song_retries_with_the_artist_when_the_title_alone_finds_nothing() 
 
     assert find_song("夜风", "Someone", 200_000, get) == 7
     assert "Someone" in queries[1] and "Someone" not in queries[0]
+
+
+def test_timing_is_looked_up_once_per_song(tmp_path, monkeypatch) -> None:
+    from anki_chinese.spotify_lyrics import timing
+
+    calls: list[str] = []
+
+    def fake(title, artist, duration_ms, lines, starts_ms):
+        calls.append(title)
+        return None
+
+    monkeypatch.setattr(timing, "song_timing", fake)
+    args = ("k", "夜风", "某人", 200_000, ["夜里的风"], [1000])
+    assert timing.cached_song_timing(tmp_path, *args) == {"source": None}
+    assert timing.cached_song_timing(tmp_path, *args) == {"source": None}
+    assert calls == ["夜风"]
+    assert '"matched": 0' in (tmp_path / "coverage.jsonl").read_text(encoding="utf-8")

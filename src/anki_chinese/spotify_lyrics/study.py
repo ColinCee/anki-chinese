@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hashlib
-import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
@@ -11,11 +10,11 @@ import jieba
 
 from ..config import CEDICT_PATH
 from ..data_sources import lookup_char_defs, lookup_pinyin_word
+from ..tutor import HANZI
 
 MAX_LINES = 200
 MAX_LINE_CHARS = 200
 
-_HANZI = re.compile(r"[㐀-䶿一-鿿\U00020000-\U0002ebef]")
 _GLOSS_CHARS = 40
 
 jieba.setLogLevel(60)
@@ -36,7 +35,7 @@ class Word:
 
 
 def is_hanzi(char: str) -> bool:
-    return len(char) == 1 and _HANZI.fullmatch(char) is not None
+    return len(char) == 1 and HANZI.fullmatch(char) is not None
 
 
 def song_key(lines: Iterable[str]) -> str:

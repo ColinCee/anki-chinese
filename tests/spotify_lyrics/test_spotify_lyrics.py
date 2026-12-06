@@ -72,7 +72,9 @@ def test_translator_runs_claude_once_per_song(tmp_path: Path) -> None:
         )
 
     translator = Translator(cache_dir=tmp_path, run=fake_run)
+    assert not translator.is_cached("k")
     first = translator.translate("k", [LINE, "好"], words)
+    assert translator.is_cached("k")
     assert translator.translate("k", [LINE, "好"], words) == first
     assert len(calls) == 1
     assert json.loads(calls[0])["lines"][1] == {"text": "好", "words": ["好"]}
@@ -164,6 +166,17 @@ def test_learn_character_unsuspends_with_snapshot_and_tag(tmp_path: Path) -> Non
     assert learn_character(anki, "龘", tmp_path) == ("missing", None)
 
 
+def test_a_start_learning_click_can_be_undone(tmp_path: Path) -> None:
+    from anki_chinese.activation import load_activation_snapshot
+    from anki_chinese.activation.service import preview_snapshot_undo
+
+    anki = FakeAnki({"静": LiveNoteCards("静", (1,), (10,))}, suspended={10})
+    _, snapshot = learn_character(anki, "静", tmp_path)
+    assert snapshot is not None
+    undo = preview_snapshot_undo(anki, load_activation_snapshot(snapshot))
+    assert undo.cards_to_suspend == (10,)
+
+
 def test_only_a_local_program_may_send_the_add_on_commands() -> None:
     from anki_chinese.spotify_lyrics.remote import control_allowed
 
@@ -212,6 +225,9 @@ def test_sound_plays_the_deck_recording_of_a_word_from_an_opened_song(tmp_path: 
     for bad in ("../x", "a", "安静" * 5):
         with pytest.raises(ValueError):
             helper.sound(bad, "")
+    (tmp_path.parent / "outside.mp3").write_bytes(b"c")
+    with pytest.raises(ValueError):
+        helper.sound("夜", "x/../../outside")
 
 
 def test_recall_is_banded_from_anki_searches() -> None:

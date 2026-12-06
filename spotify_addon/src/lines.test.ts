@@ -152,5 +152,9 @@ describe("recallLabel", () => {
 			"",
 		]);
 		expect(recallLabel(undefined)).toEqual(["Not in your deck", ""]);
+		expect(recallLabel({ state: "review", recall: null })).toEqual([
+			"Reviewing",
+			"",
+		]);
 	});
 });

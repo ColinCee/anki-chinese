@@ -7,6 +7,9 @@ import uuid
 from collections import deque
 from typing import Any
 
+from ..loopback import local_request
+
+DEFAULT_PORT = 8791
 _QUEUE_LIMIT = 20
 
 
@@ -14,10 +17,8 @@ def control_allowed(
     *, host: str | None, origin: str | None, content_type: str | None, port: int
 ) -> bool:
     """A browser always sends Origin on POST, so requiring none keeps web pages out."""
-    return (
-        host in {f"127.0.0.1:{port}", f"localhost:{port}"}
-        and origin is None
-        and (content_type or "").split(";")[0].strip() == "application/json"
+    return origin is None and local_request(
+        method="POST", host=host, content_type=content_type, port=port
     )
 
 

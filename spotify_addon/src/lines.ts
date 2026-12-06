@@ -28,9 +28,8 @@ export function currentLineIndex(
 }
 
 /**
- * Which song line a lyric element on screen shows. Spotify lists every line in order,
- * so position wins when the counts agree; otherwise the matching line nearest that
- * position, because a repeated chorus line appears more than once.
+ * Position wins when Spotify shows every line; otherwise the matching line nearest
+ * it, because a repeated chorus line appears more than once.
  */
 export function lineIndexFor(
 	text: string,
@@ -65,8 +64,8 @@ export function charSpans(
 const FILLER = /[\s\p{P}\p{S}]/gu;
 
 /**
- * Word indexes grouped by the sung phrases a line's spaces or punctuation mark, so a
- * long line wraps between phrases rather than in the middle of one.
+ * Spaces and punctuation in a line mark its sung phrases, so a long line wraps
+ * between phrases rather than in the middle of one.
  */
 export function phraseGroups(line: string, words: WordInfo[]): number[][] {
 	const sizes = line
@@ -114,7 +113,6 @@ export function charStartTimes(
 	);
 }
 
-/** Each line starts when its first character is sung, when NetEase timed it. */
 export function lineStarts(
 	starts: number[],
 	charTimes: (number[] | null)[] | undefined,
@@ -141,7 +139,6 @@ export function learnMessage(char: string, outcome: string): string {
 	}
 }
 
-/** Each character's reading, from the word's reading when it splits evenly. */
 export function syllables(word: WordInfo): string[] {
 	const han = [...word.text].filter((c) => /[㐀-鿿]/.test(c));
 	const split = word.pinyin.split(/\s+/).filter(Boolean);
@@ -151,7 +148,7 @@ export function syllables(word: WordInfo): string[] {
 
 const LONGEST_SUNG_LINE_MS = 8000;
 
-/** Characters sung per second, leaving out instrumental gaps between lines. */
+/** Instrumental gaps between lines would make a song look slow. */
 export function singingPace(lines: string[], starts: number[]): number {
 	let chars = 0;
 	let ms = 0;
@@ -170,7 +167,6 @@ export interface Recall {
 	recall: number | null;
 }
 
-/** What the panel says about a character's card, and whether that is good news. */
 export function recallLabel(
 	recall: Recall | undefined,
 ): [string, "good" | "unsure" | "bad" | ""] {
@@ -183,5 +179,6 @@ export function recallLabel(
 		];
 	}
 	if (recall.state === "learning") return ["Learning", "unsure"];
+	if (recall.state === "review") return ["Reviewing", ""];
 	return ["Not started", ""];
 }

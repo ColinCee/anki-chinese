@@ -17,17 +17,18 @@ from typing import Any
 
 from .. import tutor
 from ..activation import CardRecall
-from ..config import ANKI_BACKUP_DIR, GENERATED_AUDIO_DIR
+from ..config import ANKI_BACKUP_DIR, GENERATED_AUDIO_DIR, SPOTIFY_LYRICS_DIR
+from ..loopback import local_request
 from .learn import learn_character, sound_file
-from .remote import Remote, control_allowed
+from .remote import DEFAULT_PORT, Remote, control_allowed
 from .study import Word, is_hanzi, song_hanzi, song_key, split_line, validate_lines
-from .timing import SongTiming, save, song_timing
-from .translate import CACHE_DIR, Translator
+from .timing import cached_song_timing
+from .translate import Translator
 
-DEFAULT_PORT = 8791
 SPOTIFY_ORIGIN = "https://xpui.app.spotify.com"
 _MAX_BODY_BYTES = 64_000
-_SONGS_KEPT = 20
+# More than a long playlist, so the playlist check never pushes out the playing song.
+_SONGS_KEPT = 300
 _LEARN_INTERVAL_SECONDS = 1.0
 _MAX_WORD_CHARS = 8
 _COMMAND_WAIT_SECONDS = 20.0
@@ -36,16 +37,13 @@ _COMMAND_WAIT_SECONDS = 20.0
 def request_allowed(
     *, method: str, host: str | None, origin: str | None, content_type: str | None, port: int
 ) -> bool:
-    """Only Spotify's own page may call this; anything else could unsuspend cards or spend Claude usage.
-
-    The Host check blocks DNS rebinding; requiring JSON on POST forces a CORS
-    preflight, granted only to Spotify's origin.
-    """
-    if host not in {f"127.0.0.1:{port}", f"localhost:{port}"} or origin != SPOTIFY_ORIGIN:
-        return False
-    if method == "POST":
-        return (content_type or "").split(";")[0].strip() == "application/json"
-    return method in {"GET", "OPTIONS"}
+    """Keeps web pages out: they could unsuspend cards or spend Claude usage. A program on
+    this computer can send Spotify's Origin header, so local programs are trusted."""
+    return (
+        origin == SPOTIFY_ORIGIN
+        and method in {"GET", "OPTIONS", "POST"}
+        and local_request(method=method, host=host, content_type=content_type, port=port)
+    )
 
 
 @dataclass
@@ -116,6 +114,7 @@ class Helper:
             "lines": [[asdict(w) for w in words] for words in song.words],
             "unknown": "".join(sorted(song_hanzi(lines) - self._known())),
             "hanzi": len(song_hanzi(lines)),
+            "translated": self.translator.is_cached(key),
         }
 
     def _from_a_song(self, text: str) -> str:
@@ -139,6 +138,8 @@ class Helper:
     def _song(self, key: str) -> Song:
         with self._songs_lock:
             song = self._songs.get(key)
+            if song is not None:
+                self._songs.move_to_end(key)
         if song is None:
             raise ValueError("unknown song; send its lines first")
         return song
@@ -192,16 +193,16 @@ def build_helper() -> Helper:
         return learn_character(client, char, ANKI_BACKUP_DIR)
 
     def timing(key: str, song: Song) -> dict[str, Any]:
-        path = CACHE_DIR / f"timing-{key}.json"
-        if path.exists():
-            return json.loads(path.read_text(encoding="utf-8")) or {"source": None}
         meta = song.meta
-        found = song_timing(
-            meta.title, meta.artist, meta.duration_ms, song.lines, list(meta.starts_ms)
+        return cached_song_timing(
+            SPOTIFY_LYRICS_DIR,
+            key,
+            meta.title,
+            meta.artist,
+            meta.duration_ms,
+            song.lines,
+            list(meta.starts_ms),
         )
-        save(path, found)
-        record_coverage(COVERAGE_PATH, meta, song.lines, found)
-        return asdict(found) if found else {"source": None}
 
     def recall(chars: list[str]) -> dict[str, CardRecall]:
         client = AnkiConnectClient(api_key=os.getenv("ANKICONNECT_API_KEY", "").strip())
@@ -217,31 +218,15 @@ def build_helper() -> Helper:
     )
 
 
-COVERAGE_PATH = CACHE_DIR / "coverage.jsonl"
-
-
-def record_coverage(path: Path, meta: SongMeta, lines: list[str], found: SongTiming | None) -> None:
-    """One line per song: how much of it NetEase timed, and how far its clock sat from Spotify's."""
-    han_lines = sum(1 for line in lines if any(is_hanzi(c) for c in line))
-    entry = {
-        "title": meta.title,
-        "artist": meta.artist,
-        "han_lines": han_lines,
-        "matched": found.matched if found else 0,
-        "offset_ms": found.offset_ms if found else None,
-        "spread_ms": found.spread_ms if found else None,
-    }
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as log:
-        log.write(json.dumps(entry, ensure_ascii=False) + "\n")
-
-
 def make_server(
     helper: Helper, port: int = DEFAULT_PORT, remote: Remote | None = None
 ) -> ThreadingHTTPServer:
     remote = remote or Remote()
 
     class Handler(BaseHTTPRequestHandler):
+        # A client that sends less body than it promised would otherwise hold a thread forever.
+        timeout = 30
+
         def log_message(self, format: str, *args: Any) -> None:  # noqa: A002 - stdlib signature
             if "/api/control/next" not in str(args) and "OPTIONS" not in str(args):
                 print(format % args, file=sys.stderr, flush=True)

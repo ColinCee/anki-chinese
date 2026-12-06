@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import re
 import statistics
+import threading
 import urllib.parse
 import urllib.request
 from collections.abc import Callable
@@ -193,6 +194,41 @@ def song_timing(
     return result
 
 
-def save(path: Path, timing: SongTiming | None) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(asdict(timing) if timing else None), encoding="utf-8")
+# The playing song and the playlist check can ask for the same song at once.
+_LOOKUP = threading.Lock()
+
+
+def cached_song_timing(
+    cache_dir: Path,
+    key: str,
+    title: str,
+    artist: str,
+    duration_ms: int,
+    lines: list[str],
+    starts_ms: list[int],
+) -> dict[str, object]:
+    path = cache_dir / f"timing-{key}.json"
+    with _LOOKUP:
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8")) or {"source": None}
+        found = song_timing(title, artist, duration_ms, lines, starts_ms)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(asdict(found) if found else None), encoding="utf-8")
+        _record_coverage(cache_dir / "coverage.jsonl", title, artist, lines, found)
+    return asdict(found) if found else {"source": None}
+
+
+def _record_coverage(
+    path: Path, title: str, artist: str, lines: list[str], found: SongTiming | None
+) -> None:
+    """One line per song: how much of it NetEase timed, and how far its clock sat from Spotify's."""
+    entry = {
+        "title": title,
+        "artist": artist,
+        "han_lines": sum(1 for line in lines if any(is_hanzi(c) for c in line)),
+        "matched": found.matched if found else 0,
+        "offset_ms": found.offset_ms if found else None,
+        "spread_ms": found.spread_ms if found else None,
+    }
+    with path.open("a", encoding="utf-8") as log:
+        log.write(json.dumps(entry, ensure_ascii=False) + "\n")

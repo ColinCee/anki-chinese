@@ -35,7 +35,6 @@ interface Song {
 	charTimes?: (number[] | null)[];
 	timedLines?: number;
 	hanzi?: number;
-	helperDown?: boolean;
 }
 
 interface LyricsResponse {
@@ -297,7 +296,7 @@ function refreshEnglish(): void {
 
 let englishOn = false;
 
-/** Pinyin and English make lines taller; keep the line being sung where it was on screen. Returns how far it still moved. */
+/** Pinyin and English make lines taller; keep the line being sung where it was on screen. */
 function keepPlace(change: () => void): number {
 	const view = lyricsView();
 	const lines = fullViewLines();
@@ -375,6 +374,8 @@ function div(className: string, text = ""): HTMLDivElement {
 }
 
 const recalls = new Map<string, Recall>();
+// Anki answers each lookup with a dozen searches, so a character is asked about once per session.
+const lookedUp = new Set<string>();
 let recallsLoaded = false;
 
 function playButton(text: string, pinyin: string): HTMLButtonElement {
@@ -390,7 +391,6 @@ function playButton(text: string, pinyin: string): HTMLButtonElement {
 
 const DUCKED_VOLUME = 0.2;
 
-/** Plays the deck's recording with the music turned down, then puts the volume back. */
 async function playSound(text: string, pinyin: string): Promise<void> {
 	const res = await fetch(`${HELPER}/api/sound`, {
 		method: "POST",
@@ -415,11 +415,18 @@ async function playSound(text: string, pinyin: string): Promise<void> {
 }
 
 async function loadRecalls(text: string): Promise<void> {
+	const chars = [...text]
+		.filter((c) => HAN.test(c) && !lookedUp.has(c))
+		.join("");
+	if (!chars) {
+		recallsLoaded = true;
+		return;
+	}
 	recallsLoaded = false;
-	const chars = [...text].filter((c) => HAN.test(c)).join("");
 	try {
 		const found = await post<Record<string, Recall>>("/api/memory", { chars });
 		for (const [c, r] of Object.entries(found)) recalls.set(c, r);
+		for (const c of chars) lookedUp.add(c);
 	} catch {
 		// Anki closed: the panel just leaves recall out.
 	}
@@ -510,6 +517,8 @@ async function learn(char: string): Promise<void> {
 		const { outcome } = await post<{ outcome: string }>("/api/learn", { char });
 		if (outcome === "started" || outcome === "already")
 			song?.unknown.delete(char);
+		lookedUp.delete(char);
+		recalls.delete(char);
 		Spicetify.showNotification(learnMessage(char, outcome));
 		renderAll();
 		fillPanel();
@@ -676,6 +685,7 @@ interface SongData {
 	lines: WordInfo[][];
 	unknown: string;
 	hanzi: number;
+	translated: boolean;
 }
 
 function sendSong(lyrics: SongLyrics, item: Spicetify.TrackItem | undefined) {
@@ -749,26 +759,35 @@ async function checkPlaylistTiming(): Promise<void> {
 	const context = Spicetify.Player.data?.context?.uri ?? "";
 	const api = Spicetify.Platform?.PlaylistAPI;
 	if (!context.startsWith("spotify:playlist:") || !api) return;
-	if (checking || localStorage.getItem(CHECKED_PREFIX + context)) return;
+	const last = Date.parse(localStorage.getItem(CHECKED_PREFIX + context) ?? "");
+	if (checking || Date.now() - last < CHECK_AGAIN_MS) return;
 	checking = true;
 	try {
 		const { items = [] } = await api.getContents(context);
 		report(`playlist check: ${items.length} songs`);
+		// Marked first, so a check Spotify cuts short waits a day rather than restarting on every song.
+		localStorage.setItem(CHECKED_PREFIX + context, new Date().toISOString());
 		for (const item of items) {
+			const uri = item.uri ?? "";
+			if (!uri.startsWith("spotify:track:")) continue;
 			// Spotify stops serving lyrics after a burst of requests.
-			await new Promise((r) => setTimeout(r, CHECK_PACE_MS));
+			if (!lyricsCache.has(uri))
+				await new Promise((r) => setTimeout(r, CHECK_PACE_MS));
 			let lyrics: SongLyrics | null;
 			try {
-				lyrics = await fetchLyrics(item.uri ?? "");
+				lyrics = await fetchLyrics(uri);
 			} catch (error) {
 				report(`playlist check stopped: ${(error as Error).message}`);
 				return;
 			}
 			if (!lyrics) continue;
-			const { key } = await sendSong(lyrics, item);
-			await post("/api/timing", { key });
+			try {
+				const { key } = await sendSong(lyrics, item);
+				await post("/api/timing", { key });
+			} catch (error) {
+				report(`playlist check: ${(error as Error).message}`);
+			}
 		}
-		localStorage.setItem(CHECKED_PREFIX + context, new Date().toISOString());
 		report("playlist check: done");
 	} finally {
 		checking = false;
@@ -776,7 +795,9 @@ async function checkPlaylistTiming(): Promise<void> {
 }
 
 let checking = false;
+const TRANSLATE_AFTER_MS = 8000;
 const CHECK_PACE_MS = 6000;
+const CHECK_AGAIN_MS = 24 * 60 * 60 * 1000;
 
 async function loadSong(): Promise<void> {
 	const item = Spicetify.Player.data?.item;
@@ -800,6 +821,7 @@ async function loadSong(): Promise<void> {
 		translationFailed: false,
 	};
 	song = current;
+	let translated = false;
 	try {
 		const data = await sendSong(lyrics, item);
 		if (song !== current) return;
@@ -807,18 +829,26 @@ async function loadSong(): Promise<void> {
 		current.words = data.lines;
 		current.unknown = new Set(data.unknown);
 		current.hanzi = data.hanzi;
+		translated = data.translated;
 		void loadTiming(current);
 	} catch (error) {
-		current.helperDown = true;
+		if (song === current) song = null;
 		if (!warnedHelper) {
 			warnedHelper = true;
 			Spicetify.showNotification(
-				`Lyrics study helper isn't running (${(error as Error).message}). Start it with: anki-chinese spotify serve`,
+				`Lyrics study helper: ${(error as Error).message}. Is anki-chinese spotify serve running?`,
 			);
 		}
-		return;
+		// Thrown so the track is tried again once the helper is up.
+		throw error;
 	}
+	warnedHelper = false;
 	renderAll();
+	if (!translated) {
+		// Skipping through songs should not start a translation for each one.
+		await new Promise((r) => setTimeout(r, TRANSLATE_AFTER_MS));
+		if (song !== current) return;
+	}
 	try {
 		const data = await post<{ lines: LineTranslation[] }>("/api/translation", {
 			key: current.key,
@@ -863,7 +893,6 @@ function start(): void {
 
 let info: HTMLDivElement | null = null;
 
-/** The scrolling full-screen lyrics view, not the small one in the side panel. */
 function lyricsView(): HTMLElement | null {
 	for (const el of document.querySelectorAll<HTMLElement>(".sl-line")) {
 		if (el.closest('[data-testid="lyrics-npv-section"]')) continue;
@@ -889,7 +918,6 @@ function infoRow(label: string, value: string, verdict = ""): HTMLDivElement {
 const INFO_WIDTH = 224;
 const INFO_MARGIN = 24;
 
-/** Beside the lyrics when a side has room; otherwise a small tab that opens on hover. */
 function placeInfo(box: HTMLDivElement, view: HTMLElement): void {
 	const viewRect = view.getBoundingClientRect();
 	let left = Number.POSITIVE_INFINITY;
@@ -959,7 +987,6 @@ function updateInfo(): void {
 	info.hidden = false;
 }
 
-/** Whether drawn lines sit in song order, show their own text, and wrap only between words. */
 function layout(): string {
 	const current = song;
 	if (!current) return "layout=-";
@@ -1027,7 +1054,6 @@ function onScreen(r: DOMRect): boolean {
 	);
 }
 
-/** One check per bug found by hand, so an agent can confirm none came back. */
 async function selfTest(): Promise<Record<string, boolean | string>> {
 	const lines = fullViewLines();
 	const bare = [...document.querySelectorAll<HTMLElement>(LINE_TEXT)].filter(
@@ -1104,7 +1130,7 @@ async function selfTest(): Promise<Record<string, boolean | string>> {
 	};
 }
 
-/** What an agent can ask the add-on to do; answers carry shapes and states, never lyric text. */
+/** Answers carry shapes and states, never lyric text. */
 const ACTIONS: Record<string, (a: Record<string, unknown>) => unknown> = {
 	state: () => ({
 		status: status(),
@@ -1231,7 +1257,7 @@ async function takeCommands(): Promise<void> {
 
 let lastStatus = "";
 
-/** What the add-on sees and has drawn, without lyric text, so problems show in the helper's log. */
+/** Without lyric text, since it lands in the helper's log. */
 function status(): string {
 	const current = song;
 	const boxes = [...document.querySelectorAll<HTMLElement>(".sl-line")];
