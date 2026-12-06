@@ -106,13 +106,19 @@ def _helper(learned: list[str]) -> Helper:
         return "started", None
 
     known = lambda: frozenset("夜里的")  # noqa: E731
-    return Helper(Translator(run=lambda p, m: ""), learn, known, known)
+    return Helper(
+        Translator(run=lambda p, m: ""), learn, known, known, in_deck=lambda: frozenset(LINE[:-1])
+    )
 
 
 def test_song_reports_characters_not_yet_known() -> None:
     song = _helper([]).song([LINE])
     assert set(song["unknown"]) == set(LINE) - set("夜里的")
     assert song["lines"][0][0]["text"] == "夜里"
+
+
+def test_song_names_characters_the_deck_lacks_so_none_is_offered_to_learn() -> None:
+    assert _helper([]).song([LINE])["notInDeck"] == LINE[-1]
 
 
 def test_learn_only_takes_one_character_from_an_opened_song() -> None:

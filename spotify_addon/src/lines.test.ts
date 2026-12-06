@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+	canStartLearning,
 	charSpans,
 	charStartTimes,
 	currentLineIndex,
@@ -31,6 +32,11 @@ describe("lineIndexFor", () => {
 	it("picks the repeated line nearest the element's position", () => {
 		expect(lineIndexFor("夜里的风", 3, 5, song)).toBe(2);
 		expect(lineIndexFor("夜里的风", 0, 5, song)).toBe(0);
+	});
+
+	it("takes the line after the one drawn above it, wherever extra rows shift the count", () => {
+		const chorus = [...song, "夜里的风"];
+		expect(lineIndexFor("夜里的风", 4, 7, chorus, 1)).toBe(2);
 	});
 
 	it("returns -1 for text that is not a song line", () => {
@@ -134,6 +140,16 @@ describe("singingPace", () => {
 	it("counts sung characters per second and skips long gaps", () => {
 		expect(singingPace(["夜里的风", "", "回家"], [0, 2000, 30000])).toBe(2);
 		expect(singingPace(["夜里", "回家"], [0, 60000])).toBe(0.3);
+	});
+});
+
+describe("canStartLearning", () => {
+	it("offers only characters the deck has and you have not started", () => {
+		const unknown = new Set(["风", "妳"]);
+		const notInDeck = new Set(["妳"]);
+		expect(canStartLearning("风", unknown, notInDeck)).toBe(true);
+		expect(canStartLearning("妳", unknown, notInDeck)).toBe(false);
+		expect(canStartLearning("夜", unknown, notInDeck)).toBe(false);
 	});
 });
 

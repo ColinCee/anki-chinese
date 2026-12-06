@@ -36,8 +36,11 @@ export function lineIndexFor(
 	position: number,
 	shownCount: number,
 	songLines: string[],
+	previous = -1,
 ): number {
 	const clean = text.trim();
+	if (previous >= 0 && songLines[previous + 1]?.trim() === clean)
+		return previous + 1;
 	if (shownCount === songLines.length && songLines[position]?.trim() === clean)
 		return position;
 	let best = -1;
@@ -165,6 +168,14 @@ export function singingPace(lines: string[], starts: number[]): number {
 export interface Recall {
 	state: string;
 	recall: number | null;
+}
+
+export function canStartLearning(
+	char: string,
+	unknown: Set<string>,
+	notInDeck: Set<string>,
+): boolean {
+	return unknown.has(char) && !notInDeck.has(char);
 }
 
 export function recallLabel(

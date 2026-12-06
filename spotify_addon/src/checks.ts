@@ -55,6 +55,28 @@ function onScreen(r: DOMRect): boolean {
 	);
 }
 
+/** Opens every drawn word's panel, without asking Anki for recall, and counts Start learning buttons for characters the deck lacks. */
+function learnOffersForMissing(lines: HTMLElement[]): number {
+	const notInDeck = song?.notInDeck ?? new Set<string>();
+	let offered = 0;
+	for (const w of lines.flatMap((b) => [
+		...b.querySelectorAll<HTMLElement>(".sl-word"),
+	])) {
+		openPanel(
+			Number(w.dataset.line),
+			Number(w.dataset.word),
+			w.getBoundingClientRect(),
+			false,
+		);
+		for (const b of panel?.querySelectorAll<HTMLElement>(
+			"[data-action=learn]",
+		) ?? [])
+			if (notInDeck.has(b.dataset.char ?? "")) offered++;
+	}
+	closePanel();
+	return offered;
+}
+
 export async function selfTest(): Promise<Record<string, boolean | string>> {
 	const lines = fullViewLines();
 	const bare = [...document.querySelectorAll<HTMLElement>(LINE_TEXT)].filter(
@@ -108,6 +130,7 @@ export async function selfTest(): Promise<Record<string, boolean | string>> {
 		panelOk = problems.length === 0 || problems.join(", ");
 		closePanel();
 	}
+	const offersMissing = learnOffersForMissing(lines);
 	const infoRect = info && !info.hidden ? info.getBoundingClientRect() : null;
 	const layoutText = layout();
 	return {
@@ -127,6 +150,8 @@ export async function selfTest(): Promise<Record<string, boolean | string>> {
 		englishKeepsPlace:
 			englishMoves.every((m) => Math.abs(m) <= 2) || englishMoves.join(","),
 		englishShowsOnEveryLine: allEnglish,
+		learnOnlyForDeckCharacters:
+			offersMissing === 0 || `${offersMissing} offered`,
 		wordPanelWorks: panelOk,
 	};
 }
@@ -149,6 +174,7 @@ export function status(): string {
 		`track=${Spicetify.Player.data?.item?.uri ?? "-"}`,
 		`song=${current ? `${current.lines.length} lines` : "none"}`,
 		`words=${current?.words ? "yes" : "no"}`,
+		`notInDeck=${current?.notInDeck.size ?? "-"}`,
 		`translation=${current ? translation : "-"}`,
 		`timing=${current?.charTimes ? "netease" : "estimate"}`,
 		`lyricLinesOnScreen=${document.querySelectorAll(LINE_TEXT).length}`,

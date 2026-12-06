@@ -1,5 +1,10 @@
 import { HELPER, post } from "./helper-api";
-import { learnMessage, type Recall, recallLabel } from "./lines";
+import {
+	canStartLearning,
+	learnMessage,
+	type Recall,
+	recallLabel,
+} from "./lines";
 import { div, HAN } from "./page";
 import { renderAll } from "./render";
 import { song } from "./song";
@@ -117,7 +122,7 @@ export function fillPanel(): void {
 				recalls.has(c.char) || recallsLoaded ? label : "",
 			),
 		);
-		if (song.unknown.has(c.char)) {
+		if (canStartLearning(c.char, song.unknown, song.notInDeck)) {
 			const button = document.createElement("button");
 			button.dataset.action = "learn";
 			button.dataset.char = c.char;
@@ -128,7 +133,12 @@ export function fillPanel(): void {
 	}
 }
 
-export function openPanel(line: number, word: number, anchor: DOMRect): void {
+export function openPanel(
+	line: number,
+	word: number,
+	anchor: DOMRect,
+	lookUpRecall = true,
+): void {
 	closePanel();
 	panel = document.createElement("div");
 	panel.className = "sl-panel";
@@ -136,7 +146,7 @@ export function openPanel(line: number, word: number, anchor: DOMRect): void {
 	document.body.appendChild(panel);
 	const text = song?.words?.[line]?.[word]?.text ?? "";
 	fillPanel();
-	void loadRecalls(text);
+	if (lookUpRecall) void loadRecalls(text);
 	const width = panel.offsetWidth;
 	const height = panel.offsetHeight;
 	const below = anchor.bottom + 8 + height < innerHeight;

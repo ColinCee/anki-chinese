@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import json
 import os
 import sys
@@ -17,8 +18,14 @@ from typing import Any
 
 from .. import tutor
 from ..activation import CardRecall
-from ..config import ANKI_BACKUP_DIR, GENERATED_AUDIO_DIR, SPOTIFY_LYRICS_DIR
+from ..config import (
+    ANKI_BACKUP_DIR,
+    CANONICAL_SOURCE_PATH,
+    GENERATED_AUDIO_DIR,
+    SPOTIFY_LYRICS_DIR,
+)
 from ..loopback import local_request
+from ..notes.source import CharacterSourceStore
 from .learn import learn_character, sound_file
 from .remote import DEFAULT_PORT, Remote, control_allowed
 from .study import Word, is_hanzi, song_hanzi, song_key, split_line, validate_lines
@@ -83,6 +90,7 @@ class Helper:
         learn: Callable[[str], tuple[str, Path | None]],
         known: Callable[[], frozenset[str]],
         refresh_known: Callable[[], frozenset[str]],
+        in_deck: Callable[[], frozenset[str]],
         timing: Callable[[str, Song], dict[str, Any]] = lambda key, song: {"source": None},
         recall: Callable[[list[str]], dict[str, CardRecall]] = lambda chars: {},
         sounds_dir: Path = GENERATED_AUDIO_DIR,
@@ -94,6 +102,7 @@ class Helper:
         self._learn = learn
         self._known = known
         self._refresh_known = refresh_known
+        self._in_deck = in_deck
         self._songs: OrderedDict[str, Song] = OrderedDict()
         self._songs_lock = threading.Lock()
         self._learn_lock = threading.Lock()
@@ -113,6 +122,7 @@ class Helper:
             "key": key,
             "lines": [[asdict(w) for w in words] for words in song.words],
             "unknown": "".join(sorted(song_hanzi(lines) - self._known())),
+            "notInDeck": "".join(sorted(song_hanzi(lines) - self._in_deck())),
             "hanzi": len(song_hanzi(lines)),
             "translated": self.translator.is_cached(key),
         }
@@ -185,6 +195,11 @@ def _known_from(load: Callable[[], tutor.KnownCharacters]) -> Callable[[], froze
     return known
 
 
+@functools.cache
+def _deck_characters() -> frozenset[str]:
+    return frozenset(note.hanzi for note in CharacterSourceStore(CANONICAL_SOURCE_PATH).load())
+
+
 def build_helper() -> Helper:
     from ..activation import AnkiConnectClient
 
@@ -214,6 +229,7 @@ def build_helper() -> Helper:
         recall=recall,
         known=_known_from(tutor.load_known),
         refresh_known=_known_from(tutor.refresh_known),
+        in_deck=_deck_characters,
         timing=timing,
     )
 

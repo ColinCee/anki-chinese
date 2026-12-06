@@ -32,11 +32,14 @@ export function lineIndexOf(el: HTMLElement, current: Song): number {
 	const shown = [...container.children].filter((c) =>
 		c.querySelector(LINE_TEXT),
 	);
+	const position = shown.indexOf(wrapper);
+	const above = shown[position - 1]?.querySelector<HTMLElement>(".sl-line");
 	return lineIndexFor(
 		reactText(el),
-		shown.indexOf(wrapper),
+		position,
 		shown.length,
 		current.lines,
+		above ? Number(above.dataset.line) : -1,
 	);
 }
 

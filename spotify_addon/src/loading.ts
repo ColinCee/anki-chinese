@@ -81,6 +81,7 @@ interface SongData {
 	key: string;
 	lines: WordInfo[][];
 	unknown: string;
+	notInDeck: string;
 	hanzi: number;
 	translated: boolean;
 }
@@ -192,6 +193,7 @@ async function loadSong(): Promise<void> {
 		uri,
 		...lyrics,
 		unknown: new Set(),
+		notInDeck: new Set(),
 		translationFailed: false,
 	};
 	setSong(current);
@@ -202,6 +204,7 @@ async function loadSong(): Promise<void> {
 		current.key = data.key;
 		current.words = data.lines;
 		current.unknown = new Set(data.unknown);
+		current.notInDeck = new Set(data.notInDeck);
 		current.hanzi = data.hanzi;
 		translated = data.translated;
 		void loadTiming(current);

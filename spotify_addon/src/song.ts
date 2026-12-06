@@ -7,6 +7,7 @@ export interface Song {
 	key?: string;
 	words?: WordInfo[][];
 	unknown: Set<string>;
+	notInDeck: Set<string>;
 	translation?: LineTranslation[];
 	translationFailed: boolean;
 	charTimes?: (number[] | null)[];
