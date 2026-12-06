@@ -52,6 +52,10 @@ def create_app() -> typer.Typer:
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="replace")
     # Fast-path tutor commands so `anki chinese tutor say` skips full CLI imports.
     if sys.argv[1:3] == ["chinese", "tutor"]:
         from anki_chinese.tutor.cli import app as tutor_app

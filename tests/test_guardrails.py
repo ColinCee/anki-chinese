@@ -159,9 +159,47 @@ def test_song_planning_imports_only_allowlisted_modules() -> None:
     assert not offenders, f"Song planning must stay offline and deterministic: {offenders}"
 
 
+def _top_level_imports(module: str) -> set[str]:
+    path = _modules()[module]
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    found: set[str] = set()
+    for node in tree.body:
+        if isinstance(node, ast.Import):
+            found.update(alias.name.split(".")[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            found.add(node.module.split(".")[0])
+    return found
+
+
+def test_cli_entrypoints_keep_heavy_imports_lazy() -> None:
+    heavy = {
+        "spacy",
+        "wordfreq",
+        "simplemma",
+        "anki",
+        "genanki",
+        "ToJyutping",
+        "pypinyin",
+        "rjieba",
+        "PIL",
+    }
+    entrypoints = ("anki_core.cli", "anki_chinese.cli.app", "anki_german.cli")
+    offenders = [
+        f"{mod} -> {sorted(_top_level_imports(mod) & heavy)}"
+        for mod in entrypoints
+        if _top_level_imports(mod) & heavy
+    ]
+    assert not offenders, f"CLI entrypoints must lazy-import heavy deps: {offenders}"
+
+
 def test_markdown_links_resolve() -> None:
     root = repo_root()
-    md_files = [root / "README.md", root / "AGENTS.md", *sorted((root / "docs").rglob("*.md"))]
+    md_files = [
+        root / "README.md",
+        root / "AGENTS.md",
+        *sorted((root / "docs").rglob("*.md")),
+        *sorted((root / ".agents" / "skills").rglob("*.md")),
+    ]
     link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
     broken: list[str] = []
     for md in md_files:

@@ -40,7 +40,7 @@ AnkiConnect, while lyric fetching is a separate network action.
 
 ## Applying the policy
 
-Inspect `src/anki_chinese/songs/lyrics.py` and `tests/songs/test_lyrics.py`:
+Inspect `packages/anki-chinese/src/anki_chinese/songs/lyrics.py` and `tests/songs/test_lyrics.py`:
 normalization currently uses neighboring-character rules, not a complete script
 converter. The loader does not consume normalization sidecars. Do not relax the
 policy to match implementation limitations.

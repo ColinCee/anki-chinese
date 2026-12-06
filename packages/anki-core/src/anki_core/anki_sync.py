@@ -72,8 +72,7 @@ class AnkiWebSyncClient:
         ).strip()
         if not user or not pwd:
             raise AnkiSyncError(
-                "ANKIWEB_USERNAME and ANKIWEB_PASSWORD are not set "
-                "(docs/architecture.md#secrets)."
+                "ANKIWEB_USERNAME and ANKIWEB_PASSWORD are not set (docs/architecture.md#secrets)."
             )
         return user, pwd
 
