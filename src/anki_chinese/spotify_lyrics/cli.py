@@ -57,7 +57,7 @@ def serve(
 @app.command()
 def control(
     action: str = typer.Argument(
-        help="Such as selftest or state; every action is in ACTIONS in spotify_addon/src/main.ts."
+        help="Such as selftest or state; every action is in ACTIONS in spotify_addon/src/control.ts."
     ),
     args: str = typer.Argument("{}", help='JSON arguments, such as {"ms": 60000}.'),
 ) -> None:
