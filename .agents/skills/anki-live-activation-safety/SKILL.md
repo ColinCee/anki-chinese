@@ -23,7 +23,7 @@ For writes, follow [the live workflow](../../../docs/workflows.md#learn-characte
 For implementation, keep calls behind `activation/`; preserve pre-change IDs,
 suspension state, tag ownership, and operation metadata needed for undo.
 Activation, resuspension, and undo all need pre-mutation safety snapshots.
-See `src/anki_chinese/activation/snapshots.py` for the schema, not a copied field
+See `packages/anki-core/src/anki_core/activation.py` for the schema, not a copied field
 list. Propagate partial failures and report them; never present partial success
 as a completed mutation.
 
