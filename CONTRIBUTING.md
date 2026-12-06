@@ -43,6 +43,7 @@ Paths below are relative to `src/anki_chinese/`. Tests generally mirror these ar
 | Lyrics / planning | `songs/lyrics.py`, `songs/analysis.py`: [study policy](docs/decisions/study-target-policy.md#applying-the-policy); fetching is a separate network action. |
 | Live collection | `activation/`: all AnkiConnect access, mutation services, and safety snapshots. |
 | Chat tutor | `tutor/`: known characters, new-character log, `tutor say`; `tutor/chat.py` + `server.py` + `page.html` are the fast page (one long-lived `claude -p`, streamed MiniMax). |
+| Spotify lyrics | `spotify_lyrics/`: helper for the Spicetify add-on in `spotify_addon/` (`npm run check` there); one `claude -p` per song, cached. |
 | Reading coverage | `character_frequency.py`: cached frequency data plus live review state. |
 
 Card regressions start in `tests/regressions/test_card_template_sync.py` and

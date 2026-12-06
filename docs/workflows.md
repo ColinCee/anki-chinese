@@ -233,6 +233,26 @@ uv run anki-chinese activate snapshots list
 uv run anki-chinese activate undo latest
 ```
 
+## Study lyrics in Spotify
+
+The add-on in `spotify_addon/` needs the helper running:
+
+```bash
+uv run anki-chinese spotify serve
+```
+
+**Start learning** on a character is a live activation tagged `spotify-lyrics`
+with an undo snapshot; undo it with `activate undo latest`. After a Spotify
+update or an add-on change, rebuild and reapply it:
+
+```bash
+cd spotify_addon && npm ci && npm run deploy
+```
+
+Agents test the add-on through the helper instead of the screen: `uv run
+anki-chinese spotify control state` (see `--help` for the other actions). Its
+answers carry layout and state, never lyric text.
+
 ## Customize card templates
 
 Edit HTML/CSS in `src/anki_chinese/cards/`; `src/anki_chinese/deck.py` assembles
