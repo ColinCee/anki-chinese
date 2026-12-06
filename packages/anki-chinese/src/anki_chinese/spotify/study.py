@@ -6,7 +6,7 @@ import hashlib
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
-import jieba
+import rjieba
 
 from ..config import CEDICT_PATH
 from ..data_sources import lookup_char_defs, lookup_pinyin_word
@@ -16,8 +16,6 @@ MAX_LINES = 200
 MAX_LINE_CHARS = 200
 
 _GLOSS_CHARS = 40
-
-jieba.setLogLevel(60)
 
 
 @dataclass(frozen=True)
@@ -63,7 +61,7 @@ def char_info(char: str, defs: Callable[[str], list[str]] | None = None) -> Char
 def split_line(line: str, defs: Callable[[str], list[str]] | None = None) -> list[Word]:
     """Words in reading order; spaces and punctuation are dropped, Latin text kept as one word."""
     words: list[Word] = []
-    for token in jieba.lcut(line):
+    for token in rjieba.cut(line):
         token = token.strip()
         if not token or not any(ch.isalnum() for ch in token):
             continue

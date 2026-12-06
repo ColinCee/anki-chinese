@@ -73,7 +73,7 @@ class AnkiWebSyncClient:
         if not user or not pwd:
             raise AnkiSyncError(
                 "ANKIWEB_USERNAME and ANKIWEB_PASSWORD are not set "
-                "(docs/reference.md#environment-variables)."
+                "(docs/architecture.md#secrets)."
             )
         return user, pwd
 

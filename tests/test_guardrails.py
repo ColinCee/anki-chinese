@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import re
 from functools import cache
 from pathlib import Path
 
@@ -13,9 +14,10 @@ import anki_core
 import anki_german
 from anki_chinese.config import DECK_ID, FIELDS, MODEL_ID
 from anki_chinese.deck import _build_model, _StableNote
+from anki_core.paths import repo_root
 
 MIGRATION_HINT = (
-    "Changing Anki identity needs an explicit migration; see docs/reference.md#anki-model."
+    "Changing Anki identity needs an explicit migration; see docs/architecture.md#anki-identity."
 )
 
 PACKAGES = {
@@ -155,3 +157,22 @@ def test_song_planning_imports_only_allowlisted_modules() -> None:
         if imported not in SONG_PLANNING_ALLOWED
     )
     assert not offenders, f"Song planning must stay offline and deterministic: {offenders}"
+
+
+def test_markdown_links_resolve() -> None:
+    root = repo_root()
+    md_files = [root / "README.md", root / "AGENTS.md", *sorted((root / "docs").rglob("*.md"))]
+    link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+    broken: list[str] = []
+    for md in md_files:
+        text = md.read_text(encoding="utf-8")
+        for target in link_re.findall(text):
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            path_part = target.split("#", 1)[0]
+            if not path_part:
+                continue
+            resolved = (md.parent / path_part).resolve()
+            if not resolved.exists():
+                broken.append(f"{md.relative_to(root)} -> {target}")
+    assert not broken, f"Broken markdown links: {broken}"

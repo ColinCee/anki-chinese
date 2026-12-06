@@ -82,7 +82,7 @@ def _require_api_key() -> str:
     api_key = os.getenv("MINIMAX_API_KEY", "").strip()
     if not api_key:
         raise TTSConfigurationError(
-            "MINIMAX_API_KEY not set (docs/reference.md#environment-variables)."
+            "MINIMAX_API_KEY not set (docs/architecture.md#secrets)."
         )
     return api_key
 

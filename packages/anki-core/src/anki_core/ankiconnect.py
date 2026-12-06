@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-import json
 import os
 import re
-import urllib.error
-import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
+
+import httpx
 
 ANKICONNECT_URL = "http://127.0.0.1:8765"
 
@@ -101,16 +100,11 @@ class AnkiConnectClient:
         if self.api_key:
             payload["key"] = self.api_key
 
-        request = urllib.request.Request(
-            self.url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
-                body = json.loads(response.read().decode("utf-8"))
-        except urllib.error.URLError as error:
+            response = httpx.post(self.url, json=payload, timeout=self.timeout_seconds)
+            response.raise_for_status()
+            body = response.json()
+        except (httpx.HTTPError, ValueError) as error:
             raise AnkiConnectError(
                 f"AnkiConnect is not available at {self.url}. "
                 "Open Anki with the AnkiConnect add-on installed, then retry."

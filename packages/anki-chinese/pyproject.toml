@@ -7,7 +7,7 @@ dependencies = [
     "anki-core",
     "pypinyin>=0.53.0",
     "ToJyutping>=0.3.0",
-    "jieba>=0.42.1",
+    "rjieba>=0.2.2",
     "pystray>=0.19.5",
     "pillow>=13.0.0",
 ]
