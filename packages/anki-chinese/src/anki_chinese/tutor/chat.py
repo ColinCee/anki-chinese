@@ -37,7 +37,6 @@ from . import (
 
 CHAT_DIR = STATE_DATA_DIR / "tutor_chat"
 MODELS = ("opus", "sonnet")
-# Thinking delays the first word by ~1.5 s and adds little to short chat replies.
 _REPLY_STALL_SECONDS = 90
 _SOUND_WAIT_SECONDS = 3
 

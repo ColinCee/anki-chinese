@@ -66,7 +66,7 @@ def run_audio(
     for note in pending:
         filename = sentence_audio_filename(note.hanzi, note.sentence)
         output_path = runtime.generated_audio_dir / filename
-        client.synthesize_to_file(text=note.sentence, output_path=output_path, force=force)
+        client.synthesize_to_file(text=note.sentence, output_path=output_path, force=True)
         note.sentence_audio = expected_sentence_audio_tag(note)
         manifest.record(filename, client.settings)
         generated += 1

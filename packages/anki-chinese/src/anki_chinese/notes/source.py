@@ -210,21 +210,6 @@ def add_source_record(path: Path, note: CharacterNote) -> None:
     store.save(notes)
 
 
-def default_custom_curriculum(
-    *,
-    lesson: str = "",
-    origin: str = "manual",
-    collection: str = "",
-) -> Curriculum:
-    return Curriculum(
-        track="custom",
-        rsh_number=None,
-        lesson=lesson,
-        origin=origin,
-        collection=collection,
-    )
-
-
 def validate_track(value: str) -> Literal["rsh", "custom"]:
     if value not in {"rsh", "custom"}:
         raise ValueError("track must be either 'rsh' or 'custom'")

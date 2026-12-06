@@ -32,7 +32,6 @@ ANKI_COLLECTION_PATH = Path(
 ).expanduser()
 
 HANZI = re.compile(r"[㐀-䶿一-鿿\U00020000-\U0002ebef]")
-_SUSPENDED_QUEUE = -1
 
 
 class KnownUnavailableError(RuntimeError):
@@ -53,14 +52,6 @@ class KnownCharacters:
 
 def has_hanzi(text: str) -> bool:
     return HANZI.search(text) is not None
-
-
-def extract_hanzi(raw_field: str) -> str:
-    # Rare glyphs are stored as <img src="<codepoint hex>.gif">.
-    match = re.search(r'src="([0-9a-fA-F]+)\.gif"', raw_field)
-    if "<img" in raw_field and match:
-        return chr(int(match.group(1), 16))
-    return re.sub(r"<[^>]+>", "", raw_field).strip()
 
 
 def refresh_known(path: Path = KNOWN_PATH) -> KnownCharacters:
