@@ -1,6 +1,6 @@
 import { reportStatus } from "./checks";
 import { takeCommands } from "./control";
-import { report } from "./helper";
+import { report } from "./helper-api";
 import { updateInfo } from "./info";
 import { CAPTURED, onCapturedEvent, onKey } from "./input";
 import { watchTrack } from "./loading";

@@ -1,4 +1,4 @@
-import { guarded, report } from "./helper";
+import { guarded, report } from "./helper-api";
 import { closePanel, learn, openPanel, panel, playSound } from "./panel";
 import { toggleEnglish, togglePinyin } from "./render";
 import { song } from "./song";

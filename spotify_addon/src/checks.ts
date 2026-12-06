@@ -1,4 +1,4 @@
-import { report } from "./helper";
+import { report } from "./helper-api";
 import { info } from "./info";
 import { currentLineIndex, lineStarts } from "./lines";
 import { fullViewLines, HAN, LINE_TEXT, reactText } from "./page";
@@ -109,19 +109,19 @@ export async function selfTest(): Promise<Record<string, boolean | string>> {
 		closePanel();
 	}
 	const infoRect = info && !info.hidden ? info.getBoundingClientRect() : null;
-	const report = layout();
+	const layoutText = layout();
 	return {
 		lyricsViewOpen: lines.length > 0 || "open the full lyrics view first",
 		everyLineDrawn: bare.length === 0 || `${bare.length} bare`,
-		linesInOrder: report.includes("outOfOrder=0"),
-		linesShowOwnText: report.includes("wrongText=0"),
-		noWordSplitAcrossRows: report.includes("splitWords=0"),
+		linesInOrder: layoutText.includes("outOfOrder=0"),
+		linesShowOwnText: layoutText.includes("wrongText=0"),
+		noWordSplitAcrossRows: layoutText.includes("splitWords=0"),
 		oneFontSize: sizes.size <= 1 || [...sizes].join(","),
 		noIndentedRows:
 			(rowStarts && lefts.length > 0) || "rows start at different x",
 		infoBoxOnScreen:
 			(!!infoRect && onScreen(infoRect)) || "missing or off-screen",
-		infoCoversNoWords: report.includes("wordsUnderInfo=0"),
+		infoCoversNoWords: layoutText.includes("wordsUnderInfo=0"),
 		pinyinKeepsPlace:
 			pinyinMoves.every((m) => Math.abs(m) <= 2) || pinyinMoves.join(","),
 		englishKeepsPlace:

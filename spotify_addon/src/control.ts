@@ -1,5 +1,5 @@
 import { selfTest, status } from "./checks";
-import { guarded, HELPER, post, RETRY_MS } from "./helper";
+import { guarded, HELPER, post, RETRY_MS } from "./helper-api";
 import { info } from "./info";
 import { jumpTo } from "./input";
 import { fullViewLines, HAN, LINE_TEXT, reactText } from "./page";

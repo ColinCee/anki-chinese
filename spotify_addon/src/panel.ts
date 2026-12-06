@@ -1,4 +1,4 @@
-import { HELPER, post } from "./helper";
+import { HELPER, post } from "./helper-api";
 import { learnMessage, type Recall, recallLabel } from "./lines";
 import { div, HAN } from "./page";
 import { renderAll } from "./render";

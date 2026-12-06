@@ -1,4 +1,4 @@
-import { guarded, post, RETRY_MS, report } from "./helper";
+import { guarded, post, RETRY_MS, report } from "./helper-api";
 import type { LineTranslation, WordInfo } from "./lines";
 import { HAN, toSimplified } from "./page";
 import { closePanel, fillPanel } from "./panel";
