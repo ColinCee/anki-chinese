@@ -123,6 +123,10 @@ const ACTIONS: Record<string, (a: Record<string, unknown>) => unknown> = {
 	},
 	selftest: () => selfTest(),
 	close: () => closePanel(),
+	// After the answer is sent, so the caller hears back before the page goes.
+	reload: () => {
+		setTimeout(() => location.reload(), 300);
+	},
 	jump: (a) => jumpTo(Number(a.line)),
 	english: () => ({ moved: toggleEnglish(), on: englishOn }),
 };
