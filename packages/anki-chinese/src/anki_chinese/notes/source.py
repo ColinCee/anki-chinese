@@ -165,12 +165,6 @@ class CharacterSourceStore:
         os.replace(temporary_path, self.path)
 
 
-def migrate_notes_to_source(path: Path, notes: list[CharacterNote]) -> None:
-    """Write parsed legacy notes into the canonical source format."""
-
-    CharacterSourceStore(path).save(notes)
-
-
 def update_source_record(
     path: Path,
     hanzi: str,

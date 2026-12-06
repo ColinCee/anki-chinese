@@ -37,7 +37,6 @@ _CEDICT_ZIP_URL = "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-
 _LINE_RE = re.compile(r"^(\S+)\s+(\S+)\s+\[([^\]]+)\]\s+/(.+)/$")
 
 # Module-level caches
-_index: dict[str, list[tuple[str, str, str]]] | None = None
 _char_defs: dict[str, dict[str, list[str]]] | None = None
 
 

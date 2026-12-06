@@ -207,6 +207,7 @@ def test_markdown_links_resolve() -> None:
         root / "AGENTS.md",
         *sorted((root / "docs").rglob("*.md")),
         *sorted((root / ".agents" / "skills").rglob("*.md")),
+        *sorted((root / ".github").rglob("*.md")),
     ]
     link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
     broken: list[str] = []

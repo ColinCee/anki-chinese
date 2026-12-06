@@ -81,11 +81,20 @@ class AnkiWebSyncClient:
         col = self._open(self.collection_path)
         try:
             auth = col.sync_login(username, password, self.endpoint)
-            col.sync_collection(auth, sync_media=sync_media)
+            resp = col.sync_collection(auth, sync_media=sync_media)
+            # Shadow cache is read-only from AnkiWeb: always download on full-sync responses.
+            if resp is not None and getattr(resp, "required", 0) in {2, 3, 4}:
+                col.full_upload_or_download(
+                    auth=auth,
+                    server_usn=getattr(resp, "server_usn", None),
+                    upload=False,
+                )
         except Exception as error:
             raise AnkiSyncError(f"AnkiWeb sync failed: {error}") from error
         finally:
             col.close()
+        if self.collection_path.exists():
+            os.utime(self.collection_path, None)
 
     def ensure_fresh(self, *, force: bool = False) -> None:
         exists = self.collection_path.exists()
