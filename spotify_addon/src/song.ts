@@ -9,7 +9,8 @@ export interface Song {
 	unknown: Set<string>;
 	notInDeck: Set<string>;
 	translation?: LineTranslation[];
-	translationFailed: boolean;
+	/** Until `translation` arrives; Claude runs only for a playlist check or the Translate button. */
+	translationStatus: "not-asked" | "translating" | "failed";
 	charTimes?: (number[] | null)[];
 	timedLines?: number;
 	hanzi?: number;

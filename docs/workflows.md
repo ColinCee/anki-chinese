@@ -247,16 +247,25 @@ Deploy reloads the add-on inside a running Spotify, so playback keeps going; it
 restarts Spotify only when the add-on does not answer (first install, after a
 Spotify update, or the helper stopped).
 
-Keep the helper running (tray icon with Stop) with Anki open and `claude` on
-PATH; it needs `ANKICONNECT_API_KEY` when AnkiConnect has one:
+The add-on shows nothing without its helper (tray icon with Stop). Start it at
+login with a hidden Startup shortcut, once, in PowerShell:
 
-```bash
-uv run anki-chinese spotify serve
+```powershell
+$s = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Startup')) 'Spotify lyrics helper.lnk')); $s.TargetPath = "$PWD\.venv\Scripts\pythonw.exe"; $s.Arguments = '-m anki_chinese.cli spotify serve'; $s.WorkingDirectory = "$PWD"; $s.Save()
 ```
+
+or run it by hand with `uv run anki-chinese spotify serve`. Lyrics and words
+need no Anki; recall and **Start learning** need Anki open (and
+`ANKICONNECT_API_KEY` when AnkiConnect has one). English needs `claude` on PATH.
 
 **Start learning** on a character is a live activation tagged `spotify-lyrics`;
 undo it with `activate undo latest`. Each new song's title and artist go to
-NetEase for word timing. Any program on this computer can call the helper.
+NetEase for word timing; a line NetEase does not time keeps Spotify's line
+highlight. Any program on this computer can call the helper.
+
+English is cached per song. Claude translates only the uncached songs of the
+playing playlist (checked once a day) or a song whose **Translate** button you
+press in the info box.
 
 The add-on's page code is tested against a fake lyrics page (`*.test.ts` in
 `spotify_addon/src/`, run by `npm run check`); what needs Spotify's own layout,
