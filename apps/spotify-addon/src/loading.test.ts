@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { translate, watchTrack } from "./loading";
 import { song } from "./song";
 
@@ -37,10 +37,16 @@ function playing(uri: string, translated: boolean): string[] {
 
 async function settle(): Promise<void> {
 	await vi.waitFor(() => expect(song?.words).toBeDefined());
-	await new Promise((r) => setTimeout(r, 0));
+	// Long enough that a delayed automatic translation would have started.
+	await vi.advanceTimersByTimeAsync(60000);
 }
 
-afterEach(() => vi.unstubAllGlobals());
+beforeEach(() => vi.useFakeTimers());
+
+afterEach(() => {
+	vi.useRealTimers();
+	vi.unstubAllGlobals();
+});
 
 describe("song English", () => {
 	it("waits for the Translate button on a song not yet translated", async () => {
@@ -50,8 +56,10 @@ describe("song English", () => {
 		expect(posted).not.toContain("/api/translation");
 		expect(song?.translationStatus).toBe("not-asked");
 
+		posted.length = 0;
 		if (song) await translate(song);
-		expect(posted).toContain("/api/translation");
+		// The song goes first, in case the helper restarted and forgot it.
+		expect(posted).toEqual(["/api/song", "/api/translation"]);
 		expect(song?.translation?.[0]?.en).toBe("night wind");
 	});
 

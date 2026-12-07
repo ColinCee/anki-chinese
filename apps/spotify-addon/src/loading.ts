@@ -196,6 +196,7 @@ async function loadSong(): Promise<void> {
 	const current: Song = {
 		uri,
 		...lyrics,
+		item,
 		unknown: new Set(),
 		notInDeck: new Set(),
 		translationStatus: "not-asked",
@@ -234,8 +235,10 @@ export async function translate(current: Song): Promise<void> {
 	current.translationStatus = "translating";
 	refreshEnglish();
 	try {
+		// Re-sent, since a restarted helper forgets the songs it was sent.
+		const { key } = await sendSong(current, current.item);
 		const data = await post<{ lines: LineTranslation[] }>("/api/translation", {
-			key: current.key,
+			key,
 		});
 		current.translation = data.lines;
 	} catch (error) {

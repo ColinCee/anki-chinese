@@ -4,6 +4,7 @@ export interface Song {
 	uri: string;
 	lines: string[];
 	starts: number[];
+	item?: Spicetify.TrackItem;
 	key?: string;
 	words?: WordInfo[][];
 	unknown: Set<string>;
