@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import faulthandler
 import os
 import sys
 import threading
@@ -61,8 +60,7 @@ def serve(
     ),
 ) -> None:
     """Run the helper until stopped from its tray icon or with Ctrl+C."""
-    from ..paths import repo_root
-    from .helper_log import EXIT_MARK, open_helper_log
+    from .helper_log import log_exit, log_start
     from .server import DEFAULT_PORT, make_server
     from .with_spotify import (
         reapply_spicetify,
@@ -76,11 +74,7 @@ def serve(
     # that start has nothing to do.
     if while_spotify and not spotify_running():
         return
-    if sys.stderr is None:
-        log = open_helper_log(repo_root() / "data" / "cache" / "spotify_helper.log")
-        sys.stdout = sys.stderr = log
-        # A hard crash (access violation, stack overflow) never reaches Python's error printing.
-        faulthandler.enable(log)
+    log_start()
     how = "stopped"
     try:
         if while_spotify and spicetify_wiped(spotify_dir()):
@@ -106,10 +100,10 @@ def serve(
             server.shutdown()
             server.server_close()
     except BaseException as error:
-        how = f"error {error!r}, traceback above"
+        how = f"error {error!r}"
         raise
     finally:
-        print(f"{EXIT_MARK}{how}", file=sys.stderr, flush=True)
+        log_exit(how)
 
 
 @app.command()

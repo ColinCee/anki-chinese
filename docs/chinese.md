@@ -39,7 +39,7 @@ uv run anki chinese activate undo latest --confirm
 
 The add-on shows nothing without its helper (tray icon with Stop). Lyrics and words need no Anki; recall and **Start learning** need Anki open, English needs `claude` on PATH. Run it by hand with `uv run anki spotify serve`, or have Windows start it whenever Spotify starts. It then exits when Spotify closes, re-applies Spicetify after a Spotify update, and is started again within five minutes if it dies while Spotify runs.
 
-When the add-on goes blank, read `data/cache/spotify_helper.log` (the run before it is in `spotify_helper.1.log`). Every line is timestamped; each run starts with `helper started` and ends with `helper exited:` and why (Spotify closed, tray Stop, an error with its traceback). A run with no exit line was killed from outside or crashed hard, and the next start says so; its last line is when it was last alive. The add-on's own status appears only when it changes.
+When the add-on goes blank, read `data/cache/spotify_helper.log` (the run before it is in `spotify_helper.1.log`). Every line is timestamped; each run starts with `helper started: pid` and ends with `helper exited: pid` and why (Spotify closed, tray Stop, an error with its traceback). A run killed from outside or crashed hard logs no exit; the next start logs it for that run. The add-on's status appears when it changes and at least every 10 minutes, so the last line before a kill is within 10 minutes of it.
 
 Once, in an administrator PowerShell at the repo root (it also turns on Windows' record of program starts, which the task's trigger reads):
 

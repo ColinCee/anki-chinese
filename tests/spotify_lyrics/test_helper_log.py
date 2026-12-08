@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 import sys
 import threading
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -12,77 +13,99 @@ from anki_core.spotify.helper_log import (
     EXIT_MARK,
     LIMIT_BYTES,
     START_MARK,
-    TimestampedLog,
-    last_run_ended_cleanly,
-    open_helper_log,
+    log_start,
+    log_to_file,
+    runs_without_exit,
 )
 
 STAMP = r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d "
 
 
+@pytest.fixture
+def to_log(monkeypatch: pytest.MonkeyPatch) -> Callable[[Path], None]:
+    """Points stdout and stderr at a helper log the way pythonw does. Call it inside the test:
+    pytest puts its own capture back between fixture setup and the test."""
+    monkeypatch.setattr("faulthandler.enable", lambda file: None)
+
+    def redirect(path: Path) -> None:
+        monkeypatch.setattr(sys, "stdout", sys.stdout)
+        monkeypatch.setattr(sys, "stderr", sys.stderr)
+        log_to_file(path)
+
+    return redirect
+
+
 def test_every_line_is_timestamped_even_when_written_in_pieces(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, to_log: Callable[[Path], None]
 ) -> None:
-    path = tmp_path / "helper.log"
-    log = TimestampedLog(path.open("a", encoding="utf-8"))
-    log.write("Traceback:\n  line")
-    log.write(" one\nError\n")
-    monkeypatch.setattr(sys, "stdout", log)
+    logged = tmp_path / "helper.log"
+    to_log(logged)
+    sys.stderr.write("Traceback:\n  line")
+    sys.stderr.write(" one\nError\n")
     typer.echo("echoed")
-    print("printed", file=log)
+    print("printed")
     assert re.fullmatch(
         f"{STAMP}Traceback:\n{STAMP}  line one\n{STAMP}Error\n{STAMP}echoed\n{STAMP}printed\n",
-        path.read_text(encoding="utf-8"),
+        logged.read_text(encoding="utf-8"),
     )
 
 
-def test_a_run_that_was_killed_is_named_at_the_next_start(tmp_path: Path) -> None:
-    path = tmp_path / "helper.log"
-    assert last_run_ended_cleanly(path) is None
-    path.write_text("2026-12-08 18:00:00 add-on: status\n", encoding="utf-8")
-    assert last_run_ended_cleanly(path) is None
-    path.write_text(
-        f"2026-12-08 18:59:00 {START_MARK}pid 1\n"
-        f"2026-12-08 19:00:00 {EXIT_MARK}error, traceback above\n"
-        "2026-12-08 19:00:00 Traceback (most recent call last):\n",
-        encoding="utf-8",
-    )
-    assert last_run_ended_cleanly(path) is True
-    with path.open("a", encoding="utf-8") as file:
-        file.write(f"2026-12-08 19:01:00 {START_MARK}pid 2\n")
-        file.write("2026-12-08 19:04:00 add-on: status\n")
-    assert last_run_ended_cleanly(path) is False
-
-    log = open_helper_log(path)
-    log.write("after\n")
-    log.flush()
-    text = path.read_text(encoding="utf-8")
-    assert "19:04:00 add-on: status\n" in text
-    assert "previous helper run ended without exiting" in text.split("19:04:00 add-on")[1]
-    assert "helper started: pid" in text
-
-
-def test_a_full_log_is_kept_as_the_previous_one(tmp_path: Path) -> None:
-    path = tmp_path / "helper.log"
-    path.write_text("old\n" * (LIMIT_BYTES // 4 + 1), encoding="utf-8")
-    open_helper_log(path).flush()
-    assert (tmp_path / "helper.1.log").read_text(encoding="utf-8").startswith("old\n")
-    assert "old" not in path.read_text(encoding="utf-8")
-
-
-def test_lines_from_threads_do_not_run_together(tmp_path: Path) -> None:
-    path = tmp_path / "helper.log"
-    log = TimestampedLog(path.open("a", encoding="utf-8"))
+def test_lines_from_threads_do_not_run_together(
+    tmp_path: Path, to_log: Callable[[Path], None]
+) -> None:
+    logged = tmp_path / "helper.log"
+    to_log(logged)
 
     def talk(name: str) -> None:
         for _ in range(200):
-            print(f"{name} says hello", file=log)
+            print(f"{name} says hello")
 
     threads = [threading.Thread(target=talk, args=(name,)) for name in "ab"]
     for thread in threads:
         thread.start()
     for thread in threads:
         thread.join()
-    lines = path.read_text(encoding="utf-8").splitlines()
+    lines = logged.read_text(encoding="utf-8").splitlines()
     assert len(lines) == 400
     assert all(re.fullmatch(f"{STAMP}[ab] says hello", line) for line in lines)
+
+
+def test_a_killed_run_is_logged_once_at_the_next_start(
+    tmp_path: Path, to_log: Callable[[Path], None]
+) -> None:
+    path = tmp_path / "helper.log"
+    path.write_text(
+        f"t {START_MARK}1, serve\n"
+        f"t {START_MARK}2, serve\n"  # overlapped run 1, found the port taken
+        f"t {EXIT_MARK}2, port taken\n"
+        "t add-on: status\n",
+        encoding="utf-8",
+    )
+    assert runs_without_exit(path) == ["1"]
+    to_log(path)
+    log_start()
+    text = path.read_text(encoding="utf-8")
+    assert re.search(f"{STAMP}{EXIT_MARK}1, not by itself: killed", text)
+    assert runs_without_exit(path) != ["1"]
+    assert len(runs_without_exit(path)) == 1  # this run, still going
+
+
+def test_a_full_log_is_kept_as_the_previous_one(
+    tmp_path: Path, to_log: Callable[[Path], None]
+) -> None:
+    path = tmp_path / "full.log"
+    path.write_text("old\n" * (LIMIT_BYTES // 4 + 1), encoding="utf-8")
+    to_log(path)
+    assert (tmp_path / "full.1.log").read_text(encoding="utf-8").startswith("old\n")
+    assert "old" not in path.read_text(encoding="utf-8")
+
+
+def test_a_full_log_held_open_elsewhere_is_appended_to(
+    tmp_path: Path, to_log: Callable[[Path], None]
+) -> None:
+    path = tmp_path / "held.log"
+    path.write_text("old\n" * (LIMIT_BYTES // 4 + 1), encoding="utf-8")
+    with path.open("a", encoding="utf-8"):
+        to_log(path)
+    print("still logged")
+    assert path.read_text(encoding="utf-8").endswith("still logged\n")

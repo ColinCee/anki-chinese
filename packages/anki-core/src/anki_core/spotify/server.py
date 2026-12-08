@@ -34,6 +34,7 @@ _MAX_RECALL_UNITS = 8
 _SONGS_KEPT = 300
 _LEARN_INTERVAL_SECONDS = 1.0
 _COMMAND_WAIT_SECONDS = 20.0
+_HEARTBEAT_SECONDS = 600.0
 
 
 def request_allowed(
@@ -228,7 +229,7 @@ def make_server(
     helper: Helper, port: int = DEFAULT_PORT, remote: Remote | None = None
 ) -> ThreadingHTTPServer:
     remote = remote or Remote()
-    last_log = [""]
+    last_log: list[Any] = ["", 0.0]
 
     class Handler(BaseHTTPRequestHandler):
         # A client that sends less body than it promised would otherwise hold a thread forever.
@@ -327,9 +328,13 @@ def make_server(
                     self._json(helper.song(lines, validate_meta(body, len(lines)), lang))
                 elif self.path == "/api/log":
                     message = str(body.get("message", ""))[:500]
-                    # The add-on reports its status every few seconds; only a change is news.
-                    if message != last_log[0]:
-                        last_log[0] = message
+                    # The add-on reports its status every few seconds; only a change is news,
+                    # but a line now and then shows the helper was still alive.
+                    if (
+                        message != last_log[0]
+                        or time.monotonic() - last_log[1] > _HEARTBEAT_SECONDS
+                    ):
+                        last_log[:] = [message, time.monotonic()]
                         print(f"add-on: {message}", file=sys.stderr, flush=True)
                     self._json({"ok": True})
                 elif self.path == "/api/timing":

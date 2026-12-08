@@ -58,6 +58,12 @@ def create_app() -> typer.Typer:
 
 
 def main() -> None:
+    # Only the Spotify helper runs under pythonw, with no console to print to.
+    if sys.stderr is None:
+        from .paths import repo_root
+        from .spotify.helper_log import log_to_file
+
+        log_to_file(repo_root() / "data" / "cache" / "spotify_helper.log")
     for stream in (sys.stdout, sys.stderr):
         reconfigure = getattr(stream, "reconfigure", None)
         if reconfigure is not None:

@@ -163,13 +163,13 @@ def installed_task_xml() -> str | None:
 
 def task_drift(installed: str, expected: str) -> list[str]:
     """What an installed task does differently from the current code's: an old install keeps
-    running an old command after the code moves on."""
+    running an old command after the code moves on. Paths are left out, since a worktree's
+    differ from the checkout the task was installed from."""
     ns = {"t": "http://schemas.microsoft.com/windows/2004/02/mit/task"}
 
     def facts(xml: str) -> dict[str, str]:
         root = ET.fromstring(xml.split("?>", 1)[1])
         return {
-            "command": root.findtext("t:Actions/t:Exec/t:Command", "", ns),
             "arguments": root.findtext("t:Actions/t:Exec/t:Arguments", "", ns),
             "triggers": " ".join(
                 sorted(child.tag.split("}")[1] for child in root.findall("t:Triggers/*", ns))
