@@ -110,6 +110,8 @@ def task_xml(*, spotify_exe: Path, pythonw: Path, repo: Path) -> str:
 
 
 def running_as_admin() -> bool:
+    if sys.platform != "win32":
+        return False
     import ctypes
 
     return bool(ctypes.windll.shell32.IsUserAnAdmin())
