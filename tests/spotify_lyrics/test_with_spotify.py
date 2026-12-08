@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import sys
 import threading
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import pytest
 from typer.testing import CliRunner
 
 from anki_core.cli import create_app
@@ -57,3 +59,41 @@ def test_spotify_update_is_seen_as_spicetify_wiped(tmp_path: Path) -> None:
     assert not spicetify_wiped(tmp_path)
     (tmp_path / "Apps" / "xpui.spa").write_bytes(b"")
     assert spicetify_wiped(tmp_path)
+
+
+def test_task_also_retries_so_a_dead_helper_comes_back() -> None:
+    root = ET.fromstring(
+        task_xml(
+            spotify_exe=Path(r"C:\Spotify.exe"), pythonw=Path(r"D:\pythonw.exe"), repo=Path("D:/")
+        ).split("?>", 1)[1]
+    )
+    interval = root.findtext("t:Triggers/t:TimeTrigger/t:Repetition/t:Interval", namespaces=NS)
+    assert interval == "PT5M"
+
+
+def test_retry_without_spotify_does_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
+    from anki_core.spotify import with_spotify
+
+    monkeypatch.setattr(with_spotify, "spotify_running", lambda: False)
+    monkeypatch.setattr(with_spotify, "spicetify_wiped", lambda _: pytest.fail("went on"))
+    result = CliRunner().invoke(create_app(), ["spotify", "serve", "--while-spotify"])
+    assert result.exit_code == 0, result.output
+
+
+def test_installed_task_matches_the_code() -> None:
+    """Checks this computer's task, so a merge that changes the task asks for a reinstall."""
+    from anki_core.paths import repo_root
+    from anki_core.spotify.with_spotify import installed_task_xml, spotify_dir, task_drift
+
+    if sys.platform != "win32" or (installed := installed_task_xml()) is None:
+        pytest.skip("Spotify helper task not installed here")
+    repo = repo_root()
+    expected = task_xml(
+        spotify_exe=spotify_dir() / "Spotify.exe",
+        pythonw=repo / ".venv" / "Scripts" / "pythonw.exe",
+        repo=repo,
+    )
+    drift = task_drift(installed, expected)
+    assert not drift, (
+        "run `uv run anki spotify install` in an administrator PowerShell: " + "; ".join(drift)
+    )

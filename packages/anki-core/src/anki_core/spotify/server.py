@@ -34,6 +34,7 @@ _MAX_RECALL_UNITS = 8
 _SONGS_KEPT = 300
 _LEARN_INTERVAL_SECONDS = 1.0
 _COMMAND_WAIT_SECONDS = 20.0
+_HEARTBEAT_SECONDS = 600.0
 
 
 def request_allowed(
@@ -228,13 +229,15 @@ def make_server(
     helper: Helper, port: int = DEFAULT_PORT, remote: Remote | None = None
 ) -> ThreadingHTTPServer:
     remote = remote or Remote()
+    last_log: list[Any] = ["", 0.0]
 
     class Handler(BaseHTTPRequestHandler):
         # A client that sends less body than it promised would otherwise hold a thread forever.
         timeout = 30
 
         def log_message(self, format: str, *args: Any) -> None:
-            if "/api/control/next" not in str(args) and "OPTIONS" not in str(args):
+            routine = "/api/log" in str(args) and "200" in str(args[1:2])
+            if not routine and "/api/control/next" not in str(args) and "OPTIONS" not in str(args):
                 print(format % args, file=sys.stderr, flush=True)
 
         def _allowed(self) -> bool:
@@ -324,9 +327,15 @@ def make_server(
                     lines = validate_lines(body.get("lines"))
                     self._json(helper.song(lines, validate_meta(body, len(lines)), lang))
                 elif self.path == "/api/log":
-                    print(
-                        f"add-on: {str(body.get('message', ''))[:500]}", file=sys.stderr, flush=True
-                    )
+                    message = str(body.get("message", ""))[:500]
+                    # The add-on reports its status every few seconds; only a change is news,
+                    # but a line now and then shows the helper was still alive.
+                    if (
+                        message != last_log[0]
+                        or time.monotonic() - last_log[1] > _HEARTBEAT_SECONDS
+                    ):
+                        last_log[:] = [message, time.monotonic()]
+                        print(f"add-on: {message}", file=sys.stderr, flush=True)
                     self._json({"ok": True})
                 elif self.path == "/api/timing":
                     self._json(helper.timing(str(body.get("key", ""))))

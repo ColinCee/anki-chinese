@@ -348,3 +348,39 @@ def test_control_fails_when_the_add_on_answers_with_an_error(
         server.server_close()
     assert "unknown action reload" in result.output
     assert result.exit_code == 1
+
+
+def test_repeated_add_on_status_is_logged_once(capsys: pytest.CaptureFixture[str]) -> None:
+    import socket
+    import threading
+    import urllib.request
+
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+    server = make_server(_helper([]), port)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    def log(message: str) -> None:
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/log",
+            data=json.dumps({"message": message}).encode(),
+            headers={
+                "Content-Type": "application/json",
+                "Origin": SPOTIFY_ORIGIN,
+                "Host": f"127.0.0.1:{port}",
+            },
+        )
+        with urllib.request.urlopen(request, timeout=5) as response:
+            assert response.status == 200
+
+    try:
+        for message in ["paused", "paused", "paused", "playing", "paused"]:
+            log(message)
+    finally:
+        server.shutdown()
+        server.server_close()
+    err = capsys.readouterr().err
+    assert err.count("add-on: paused") == 2
+    assert err.count("add-on: playing") == 1
+    assert "/api/log" not in err

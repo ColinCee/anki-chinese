@@ -15,20 +15,6 @@ if TYPE_CHECKING:
 app = typer.Typer(help="Spotify lyrics study helper: words, translations, start learning.")
 
 
-_LOG_LIMIT_BYTES = 2_000_000
-
-
-def _log_to_file() -> None:
-    """Under pythonw there is no stderr, so errors and crashes would vanish."""
-    from ..paths import repo_root
-
-    path = repo_root() / "data" / "cache" / "spotify_helper.log"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    mode = "w" if path.exists() and path.stat().st_size > _LOG_LIMIT_BYTES else "a"
-    log = path.open(mode, encoding="utf-8", buffering=1)
-    sys.stdout = sys.stderr = log
-
-
 def _tray_icon(stop: threading.Event) -> None:
     import pystray
     from PIL import Image, ImageDraw
@@ -39,6 +25,7 @@ def _tray_icon(stop: threading.Event) -> None:
     draw.rectangle((26, 16, 38, 48), fill=(20, 20, 20))
 
     def quit_helper(icon: pystray.Icon) -> None:
+        print("Stop pressed in the tray", file=sys.stderr, flush=True)
         stop.set()
 
     icon = pystray.Icon(
@@ -73,34 +60,50 @@ def serve(
     ),
 ) -> None:
     """Run the helper until stopped from its tray icon or with Ctrl+C."""
+    from .helper_log import log_exit, log_start
     from .server import DEFAULT_PORT, make_server
     from .with_spotify import (
         reapply_spicetify,
         spicetify_wiped,
         spotify_dir,
+        spotify_running,
         wait_while_spotify_runs,
     )
 
-    if sys.stderr is None:
-        _log_to_file()
-    if while_spotify and spicetify_wiped(spotify_dir()):
-        reapply_spicetify()
-    server = make_server(build_helper(german_level))
-    stop = threading.Event()
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    if while_spotify:
-        threading.Thread(target=wait_while_spotify_runs, args=(stop,), daemon=True).start()
-    typer.echo(f"Spotify lyrics helper on http://127.0.0.1:{DEFAULT_PORT}")
+    # The task also fires every few minutes so a helper that died comes back; without Spotify
+    # that start has nothing to do.
+    if while_spotify and not spotify_running():
+        return
+    log_start()
+    how = "stopped"
     try:
-        if tray:
-            _tray_icon(stop)
-        else:
-            stop.wait()
-    except KeyboardInterrupt:
-        pass
+        if while_spotify and spicetify_wiped(spotify_dir()):
+            reapply_spicetify()
+        try:
+            server = make_server(build_helper(german_level))
+        except OSError as error:
+            how = f"port {DEFAULT_PORT} is taken, another helper is likely running ({error})"
+            return
+        stop = threading.Event()
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        if while_spotify:
+            threading.Thread(target=wait_while_spotify_runs, args=(stop,), daemon=True).start()
+        typer.echo(f"Spotify lyrics helper on http://127.0.0.1:{DEFAULT_PORT}")
+        try:
+            if tray:
+                _tray_icon(stop)
+            else:
+                stop.wait()
+        except KeyboardInterrupt:
+            how = "Ctrl+C"
+        finally:
+            server.shutdown()
+            server.server_close()
+    except BaseException as error:
+        how = f"error {error!r}"
+        raise
     finally:
-        server.shutdown()
-        server.server_close()
+        log_exit(how)
 
 
 @app.command()
