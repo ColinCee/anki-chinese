@@ -1,4 +1,5 @@
-"""Run the helper only while Spotify runs: a Task Scheduler task starts it when Spotify starts."""
+"""Run the helper only while Spotify runs: a Task Scheduler task starts it when Spotify starts,
+and again every few minutes in case it died."""
 
 from __future__ import annotations
 
@@ -7,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import xml.etree.ElementTree as ET
 from collections.abc import Callable
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -14,6 +16,8 @@ from xml.sax.saxutils import escape
 TASK_NAME = r"\anki-chinese\Spotify lyrics helper"
 # Windows' GUID for the "Process Creation" audit subcategory; its display name is localised.
 PROCESS_CREATION_AUDIT = "{0CCE922B-69AE-11D9-BED3-505054503030}"
+# How soon a helper that died while Spotify runs is started again.
+RESTART_CHECK = "PT5M"
 _NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
@@ -64,6 +68,7 @@ def wait_while_spotify_runs(
     while not stop.wait(interval_seconds):
         misses = 0 if running() else misses + 1
         if misses >= misses_allowed:
+            print("Spotify closed", file=sys.stderr, flush=True)
             stop.set()
 
 
@@ -84,6 +89,13 @@ def task_xml(*, spotify_exe: Path, pythonw: Path, repo: Path) -> str:
       <Enabled>true</Enabled>
       <Subscription>{escape(query)}</Subscription>
     </EventTrigger>
+    <TimeTrigger>
+      <Enabled>true</Enabled>
+      <StartBoundary>2026-01-01T00:00:00</StartBoundary>
+      <Repetition>
+        <Interval>{RESTART_CHECK}</Interval>
+      </Repetition>
+    </TimeTrigger>
   </Triggers>
   <Principals>
     <Principal id="Author">
@@ -136,3 +148,38 @@ def install_task(repo: Path) -> None:
         )
     if spotify_running():
         subprocess.run(["schtasks", "/Run", "/TN", TASK_NAME], check=True)
+
+
+def installed_task_xml() -> str | None:
+    """None when the task is not installed."""
+    result = subprocess.run(
+        ["schtasks", "/Query", "/TN", TASK_NAME, "/XML"],
+        capture_output=True,
+        text=True,
+        creationflags=_NO_WINDOW,
+    )
+    return result.stdout if result.returncode == 0 else None
+
+
+def task_drift(installed: str, expected: str) -> list[str]:
+    """What an installed task does differently from the current code's: an old install keeps
+    running an old command after the code moves on."""
+    ns = {"t": "http://schemas.microsoft.com/windows/2004/02/mit/task"}
+
+    def facts(xml: str) -> dict[str, str]:
+        root = ET.fromstring(xml.split("?>", 1)[1])
+        return {
+            "command": root.findtext("t:Actions/t:Exec/t:Command", "", ns),
+            "arguments": root.findtext("t:Actions/t:Exec/t:Arguments", "", ns),
+            "triggers": " ".join(
+                sorted(child.tag.split("}")[1] for child in root.findall("t:Triggers/*", ns))
+            ),
+            "repeat": root.findtext(".//t:Repetition/t:Interval", "", ns),
+        }
+
+    have, want = facts(installed), facts(expected)
+    return [
+        f"{key}: installed {have[key]!r}, code wants {want[key]!r}"
+        for key in want
+        if have[key] != want[key]
+    ]
