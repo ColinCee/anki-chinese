@@ -101,7 +101,7 @@ def task_xml(*, spotify_exe: Path, pythonw: Path, repo: Path) -> str:
   <Actions Context="Author">
     <Exec>
       <Command>{escape(str(pythonw))}</Command>
-      <Arguments>-m anki_core.cli chinese spotify serve --while-spotify</Arguments>
+      <Arguments>-m anki_core.cli spotify serve --while-spotify</Arguments>
       <WorkingDirectory>{escape(str(repo))}</WorkingDirectory>
     </Exec>
   </Actions>

@@ -1,12 +1,16 @@
-"""`anki-chinese spotify`: the helper the Spotify lyrics add-on talks to."""
+"""`anki spotify`: the helper the Spotify lyrics add-on talks to, for Chinese and German songs."""
 
 from __future__ import annotations
 
 import os
 import sys
 import threading
+from typing import TYPE_CHECKING
 
 import typer
+
+if TYPE_CHECKING:
+    from .server import Helper
 
 app = typer.Typer(help="Spotify lyrics study helper: words, translations, start learning.")
 
@@ -16,10 +20,10 @@ _LOG_LIMIT_BYTES = 2_000_000
 
 def _log_to_file() -> None:
     """Under pythonw there is no stderr, so errors and crashes would vanish."""
-    from ..config import STATE_DATA_DIR
+    from ..paths import repo_root
 
-    STATE_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    path = STATE_DATA_DIR / "spotify_helper.log"
+    path = repo_root() / "data" / "cache" / "spotify_helper.log"
+    path.parent.mkdir(parents=True, exist_ok=True)
     mode = "w" if path.exists() and path.stat().st_size > _LOG_LIMIT_BYTES else "a"
     log = path.open(mode, encoding="utf-8", buffering=1)
     sys.stdout = sys.stderr = log
@@ -38,7 +42,7 @@ def _tray_icon(stop: threading.Event) -> None:
         stop.set()
 
     icon = pystray.Icon(
-        "anki-chinese-spotify",
+        "anki-spotify",
         image,
         "Spotify lyrics study helper",
         menu=pystray.Menu(pystray.MenuItem("Stop", quit_helper)),
@@ -47,16 +51,29 @@ def _tray_icon(stop: threading.Event) -> None:
     icon.run()
 
 
+def build_helper(german_level: float) -> Helper:
+    """Both languages; each package owns its half."""
+    from anki_chinese.spotify.language import build as build_chinese
+    from anki_german.spotify.language import build as build_german
+
+    from .server import Helper
+
+    return Helper({"zh": build_chinese(), "de": build_german(level=german_level)})
+
+
 @app.command()
 def serve(
     tray: bool = typer.Option(True, help="Show a tray icon with Stop."),
+    german_level: float = typer.Option(
+        3.5, help="Your German level (A1=1 … C2=6): words at or below it count as known."
+    ),
     while_spotify: bool = typer.Option(
         False,
         help="Exit when Spotify closes, and re-apply Spicetify if a Spotify update removed it.",
     ),
 ) -> None:
     """Run the helper until stopped from its tray icon or with Ctrl+C."""
-    from .server import DEFAULT_PORT, build_helper, make_server
+    from .server import DEFAULT_PORT, make_server
     from .with_spotify import (
         reapply_spicetify,
         spicetify_wiped,
@@ -68,7 +85,7 @@ def serve(
         _log_to_file()
     if while_spotify and spicetify_wiped(spotify_dir()):
         reapply_spicetify()
-    server = make_server(build_helper())
+    server = make_server(build_helper(german_level))
     stop = threading.Event()
     threading.Thread(target=server.serve_forever, daemon=True).start()
     if while_spotify:
@@ -91,12 +108,12 @@ def install() -> None:
     """Start the helper whenever Spotify starts, through a Task Scheduler task (run as admin)."""
     from pathlib import Path
 
-    from ..config import PROJECT_ROOT
+    from ..paths import repo_root
     from .with_spotify import TASK_NAME, install_task, running_as_admin
 
     if not running_as_admin():
         raise typer.BadParameter("run this once in an administrator PowerShell")
-    install_task(PROJECT_ROOT)
+    install_task(repo_root())
     old_shortcut = (
         Path(os.environ["APPDATA"])
         / "Microsoft/Windows/Start Menu/Programs/Startup/Spotify lyrics helper.lnk"
@@ -144,7 +161,3 @@ def control(
     result = body.get("result")
     if "error" in body or (isinstance(result, dict) and "error" in result):
         raise typer.Exit(1)
-
-
-def register(parent: typer.Typer) -> None:
-    parent.add_typer(app, name="spotify")

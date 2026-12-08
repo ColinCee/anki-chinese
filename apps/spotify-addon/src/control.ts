@@ -2,7 +2,8 @@ import { selfTest, status } from "./checks";
 import { guarded, HELPER, post, RETRY_MS } from "./helper-api";
 import { info } from "./info";
 import { jumpTo } from "./input";
-import { fullViewLines, HAN, LINE_TEXT, reactText } from "./page";
+import { hasStudyText } from "./lines";
+import { fullViewLines, LINE_TEXT, reactText } from "./page";
 import { closePanel, openPanel, panel } from "./panel";
 import {
 	englishOn,
@@ -73,7 +74,7 @@ const ACTIONS: Record<string, (a: Record<string, unknown>) => unknown> = {
 			.filter((el) => !el.closest('[data-testid="lyrics-npv-section"]'))
 			.map((el) => ({
 				index: lineIndexOf(el, current),
-				ownHan: HAN.test(reactText(el)),
+				ownText: hasStudyText(reactText(el), current.lang),
 				hasBox: Boolean(el.querySelector(":scope > .sl-line")),
 				tracked: rendered.has(el),
 				connected: el.isConnected,
@@ -97,17 +98,38 @@ const ACTIONS: Record<string, (a: Record<string, unknown>) => unknown> = {
 			learnButtons: panel?.querySelectorAll("[data-action=learn]").length,
 		};
 	},
+	style: (a) =>
+		[...document.querySelectorAll(String(a.selector))].slice(0, 5).map((el) => {
+			const css = getComputedStyle(el);
+			return {
+				rect: rect(el),
+				...Object.fromEntries(
+					String(a.props ?? "")
+						.split(",")
+						.filter(Boolean)
+						.map((p) => [p, css.getPropertyValue(p)]),
+				),
+			};
+		}),
 	panelInfo: () => ({
 		recall: [...(panel?.querySelectorAll(".sl-recall") ?? [])].map(
 			(e) => `${e.textContent} ${e.className}`,
 		),
 		playButtons: panel?.querySelectorAll("[data-action=play]").length,
+		meaning: Boolean(panel?.querySelector(".sl-panel-gloss")),
+		learnable: Boolean(panel?.querySelector(".sl-recall")),
+		chars: [...(panel?.querySelector(".sl-panel-word")?.textContent ?? "")]
+			.length,
 	}),
 	soundBytes: async (a) => {
 		const res = await fetch(`${HELPER}/api/sound`, {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({ text: a.text, pinyin: a.pinyin ?? "" }),
+			body: JSON.stringify({
+				text: a.text,
+				pinyin: a.pinyin ?? "",
+				lang: song?.lang ?? "zh",
+			}),
 		});
 		return { status: res.status, bytes: (await res.blob()).size };
 	},

@@ -1,6 +1,11 @@
 import { guarded, post, RETRY_MS, report } from "./helper-api";
-import type { LineTranslation, WordInfo } from "./lines";
-import { HAN, toSimplified } from "./page";
+import {
+	type Lang,
+	type LineTranslation,
+	songLanguage,
+	type WordInfo,
+} from "./lines";
+import { toSimplified } from "./page";
 import { closePanel, fillPanel } from "./panel";
 import { refreshEnglish, renderAll } from "./render";
 import { type Song, setSong, song } from "./song";
@@ -12,6 +17,7 @@ interface LyricsResponse {
 let warnedHelper = false;
 
 interface SongLyrics {
+	lang: Lang;
 	lines: string[];
 	starts: number[];
 }
@@ -22,7 +28,7 @@ const LYRICS_TIMEOUT_MS = 10000;
 
 const lyricsCache = new Map<string, SongLyrics | null>();
 
-/** Null when the song has no Chinese lyrics; throws when Spotify refused, so a failure is never mistaken for "no lyrics". */
+/** Null when the song has no Chinese or German lyrics; throws when Spotify refused, so a failure is never mistaken for "no lyrics". */
 async function fetchLyrics(uri: string): Promise<SongLyrics | null> {
 	if (!uri.startsWith("spotify:track:")) return null;
 	const cached = lyricsCache.get(uri);
@@ -53,9 +59,12 @@ async function fetchLyrics(uri: string): Promise<SongLyrics | null> {
 		);
 	}
 	const lines = res?.lyrics?.lines ?? [];
-	const lyrics = lines.some((l) => HAN.test(l.words ?? ""))
+	const texts = lines.map((l) => l.words ?? "");
+	const lang = songLanguage(texts);
+	const lyrics = lang
 		? {
-				lines: lines.map((l) => toSimplified(l.words ?? "")),
+				lang,
+				lines: lang === "zh" ? texts.map(toSimplified) : texts,
 				starts: lines.map((l) => Math.round(Number(l.startTimeMs ?? 0))),
 			}
 		: null;
@@ -77,17 +86,27 @@ function trackMeta(item: Spicetify.TrackItem | undefined): {
 	};
 }
 
-interface SongData {
+interface Summary {
+	unknown: string[];
+	notInDeck: string[];
+	total: number;
+}
+
+interface SongData extends Summary {
 	key: string;
 	lines: WordInfo[][];
-	unknown: string;
-	notInDeck: string;
-	hanzi: number;
 	translated: boolean;
+}
+
+function applySummary(current: Song, data: Summary): void {
+	current.unknown = new Set(data.unknown);
+	current.notInDeck = new Set(data.notInDeck);
+	current.total = data.total;
 }
 
 function sendSong(lyrics: SongLyrics, item: Spicetify.TrackItem | undefined) {
 	return post<SongData>("/api/song", {
+		lang: lyrics.lang,
 		lines: lyrics.lines,
 		starts: lyrics.starts,
 		...trackMeta(item),
@@ -190,7 +209,7 @@ async function loadSong(): Promise<void> {
 	report(
 		lyrics
 			? `song ${uri}: ${lyrics.lines.length} lines`
-			: `song ${uri || "(none)"}: no Chinese lyrics`,
+			: `song ${uri || "(none)"}: no Chinese or German lyrics`,
 	);
 	if (!lyrics) return;
 	const current: Song = {
@@ -208,9 +227,7 @@ async function loadSong(): Promise<void> {
 		if (song !== current) return;
 		current.key = data.key;
 		current.words = data.lines;
-		current.unknown = new Set(data.unknown);
-		current.notInDeck = new Set(data.notInDeck);
-		current.hanzi = data.hanzi;
+		applySummary(current, data);
 		translated = data.translated;
 		void loadTiming(current);
 	} catch (error) {
@@ -218,7 +235,7 @@ async function loadSong(): Promise<void> {
 		if (!warnedHelper) {
 			warnedHelper = true;
 			Spicetify.showNotification(
-				`Lyrics study helper: ${(error as Error).message}. Is anki-chinese spotify serve running?`,
+				`Lyrics study helper: ${(error as Error).message}. Is anki spotify serve running?`,
 			);
 		}
 		// Thrown so the track is tried again once the helper is up.
@@ -237,10 +254,16 @@ export async function translate(current: Song): Promise<void> {
 	try {
 		// Re-sent, since a restarted helper forgets the songs it was sent.
 		const { key } = await sendSong(current, current.item);
-		const data = await post<{ lines: LineTranslation[] }>("/api/translation", {
-			key,
-		});
+		const data = await post<
+			{ lines: LineTranslation[]; words?: WordInfo[][] } & Partial<Summary>
+		>("/api/translation", { key });
 		current.translation = data.lines;
+		// German dictionary forms the translation corrected, such as "Lass ... los".
+		if (data.words && data.total !== undefined) {
+			current.words = data.words;
+			applySummary(current, data as Summary);
+			if (song === current) renderAll();
+		}
 	} catch (error) {
 		current.translationStatus = "failed";
 		report(`translation: ${(error as Error).message}`);

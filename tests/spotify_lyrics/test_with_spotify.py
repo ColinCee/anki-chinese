@@ -4,7 +4,10 @@ import threading
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from anki_chinese.spotify.with_spotify import (
+from typer.testing import CliRunner
+
+from anki_core.cli import create_app
+from anki_core.spotify.with_spotify import (
     spicetify_wiped,
     task_xml,
     wait_while_spotify_runs,
@@ -27,7 +30,12 @@ def test_task_starts_helper_when_that_spotify_exe_starts() -> None:
     assert "EventID=4688" in select
     assert f"='{spotify}'" in select
     assert root.findtext("t:Settings/t:MultipleInstancesPolicy", namespaces=NS) == "IgnoreNew"
-    assert "--while-spotify" in (root.findtext("t:Actions/t:Exec/t:Arguments", namespaces=NS) or "")
+    arguments = (root.findtext("t:Actions/t:Exec/t:Arguments", namespaces=NS) or "").split()
+    assert arguments[:2] == ["-m", "anki_core.cli"]
+    assert "--while-spotify" in arguments
+    # The installed task outlives renames: its command must still parse.
+    result = CliRunner().invoke(create_app(), [*arguments[2:], "--help"])
+    assert result.exit_code == 0, result.output
 
 
 def test_helper_stops_only_after_spotify_stays_closed() -> None:

@@ -6,16 +6,18 @@ from pathlib import Path
 import pytest
 
 from anki_chinese import tutor
+from anki_chinese.spotify.language import ChineseLyrics
 from anki_chinese.spotify.learn import TAG, learn_character
-from anki_chinese.spotify.server import (
+from anki_chinese.spotify.study import split_line
+from anki_core.ankiconnect import CardRecall, LiveNoteCards
+from anki_core.spotify.server import (
     SPOTIFY_ORIGIN,
     Helper,
     make_server,
     request_allowed,
+    validate_lines,
 )
-from anki_chinese.spotify.study import split_line, validate_lines
-from anki_chinese.spotify.translate import Translator, parse_reply
-from anki_core.ankiconnect import LiveNoteCards
+from anki_core.spotify.translate import Translator, parse_reply
 
 LINE = "夜里的风吹过安静的街"
 NO_DEFS = lambda char: []  # noqa: E731
@@ -72,7 +74,7 @@ def test_translator_runs_claude_once_per_song(tmp_path: Path) -> None:
             {"lines": [{"en": "x", "note": "", "meanings": [""] * len(w)} for w in words]}
         )
 
-    translator = Translator(cache_dir=tmp_path, run=fake_run)
+    translator = Translator(tmp_path, "prompt", run=fake_run)
     assert not translator.is_cached("k")
     first = translator.translate("k", [LINE, "好"], words)
     assert translator.is_cached("k")
@@ -107,9 +109,14 @@ def _helper(learned: list[str]) -> Helper:
         return "started", None
 
     known = lambda: frozenset("夜里的")  # noqa: E731
-    return Helper(
-        Translator(run=lambda p, m: ""), learn, known, known, in_deck=lambda: frozenset(LINE[:-1])
+    chinese = ChineseLyrics(
+        Translator(Path(), "", run=lambda p, m: ""),
+        learn,
+        known,
+        known,
+        in_deck=lambda: frozenset(LINE[:-1]),
     )
+    return Helper({"zh": chinese})
 
 
 def test_song_reports_characters_not_yet_known() -> None:
@@ -122,20 +129,20 @@ def test_song_loads_when_known_characters_cannot_be_read() -> None:
     def offline() -> frozenset[str]:
         raise tutor.KnownUnavailableError("Anki closed")
 
-    helper = Helper(
-        Translator(run=lambda p, m: ""),
+    chinese = ChineseLyrics(
+        Translator(Path(), "", run=lambda p, m: ""),
         lambda char: ("started", None),
         offline,
         offline,
         in_deck=lambda: frozenset(LINE),
     )
-    song = helper.song([LINE])
-    assert song["unknown"] == ""
+    song = Helper({"zh": chinese}).song([LINE])
+    assert song["unknown"] == []
     assert song["lines"][0][0]["text"] == "夜里"
 
 
 def test_song_names_characters_the_deck_lacks_so_none_is_offered_to_learn() -> None:
-    assert _helper([]).song([LINE])["notInDeck"] == LINE[-1]
+    assert _helper([]).song([LINE])["notInDeck"] == [LINE[-1]]
 
 
 def test_learn_only_takes_one_character_from_an_opened_song() -> None:
@@ -148,9 +155,35 @@ def test_learn_only_takes_one_character_from_an_opened_song() -> None:
         with pytest.raises(ValueError, match=r".+"):
             helper.learn(bad)
     assert helper.learn("静")["outcome"] == "started"
-    with pytest.raises(ValueError, match="one character at a time"):
+    with pytest.raises(ValueError, match="one at a time"):
         helper.learn("街")
     assert learned == ["静"]
+
+
+def test_recall_takes_the_characters_the_add_on_has_not_looked_up_yet() -> None:
+    asked: list[str] = []
+
+    def recall(chars: list[str]) -> dict[str, CardRecall]:
+        asked.extend(chars)
+        return {c: CardRecall("review", 0.9) for c in chars}
+
+    nothing = lambda: frozenset[str]()  # noqa: E731
+    chinese = ChineseLyrics(
+        Translator(Path(), "", run=lambda p, m: ""),
+        lambda char: ("started", None),
+        nothing,
+        nothing,
+        in_deck=nothing,
+        recall=recall,
+    )
+    helper = Helper({"zh": chinese})
+    helper.song([LINE])
+    # Not side by side in the line: the add-on leaves out characters it already asked about.
+    assert set(helper.memory(["夜", "风"])) == {"夜", "风"}
+    for bad in (["好"], ["安静"], [], ["夜"] * 9):
+        with pytest.raises(ValueError, match=r".+"):
+            helper.memory(bad)
+    assert asked == ["夜", "风"]
 
 
 class FakeAnki:
@@ -205,7 +238,7 @@ def test_a_start_learning_click_can_be_undone(tmp_path: Path) -> None:
 
 
 def test_only_a_local_program_may_send_the_add_on_commands() -> None:
-    from anki_chinese.spotify.remote import control_allowed
+    from anki_core.spotify.remote import control_allowed
 
     local = {"host": "127.0.0.1:8791", "content_type": "application/json", "port": 8791}
     assert control_allowed(origin=None, **local)
@@ -219,7 +252,7 @@ def test_only_a_local_program_may_send_the_add_on_commands() -> None:
 def test_a_command_waits_for_the_add_on_to_answer() -> None:
     import threading
 
-    from anki_chinese.spotify.remote import Remote
+    from anki_core.spotify.remote import Remote
 
     remote = Remote()
 
@@ -243,7 +276,7 @@ def test_sound_plays_the_deck_recording_of_a_word_from_an_opened_song(tmp_path: 
     (tmp_path / "cmn_安静_ān_jìng.mp3").write_bytes(b"a")
     (tmp_path / "cmn_夜_yè.mp3").write_bytes(b"b")
     helper = _helper([])
-    helper.sounds_dir = tmp_path
+    helper.languages["zh"].sounds_dir = tmp_path  # type: ignore[attr-defined]
     with pytest.raises(ValueError, match="not in a song"):
         helper.sound("安静", "ān jìng")
     helper.song([LINE])
@@ -290,9 +323,9 @@ def test_control_fails_when_the_add_on_answers_with_an_error(
 
     from typer.testing import CliRunner
 
-    from anki_chinese.spotify import cli
-    from anki_chinese.spotify import remote as remote_module
-    from anki_chinese.spotify.remote import Remote
+    from anki_core.spotify import cli
+    from anki_core.spotify import remote as remote_module
+    from anki_core.spotify.remote import Remote
 
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))

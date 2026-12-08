@@ -4,10 +4,11 @@ import {
 	learnMessage,
 	type Recall,
 	recallLabel,
+	type WordInfo,
 } from "./lines";
-import { div, HAN } from "./page";
+import { div } from "./page";
 import { renderAll } from "./render";
-import { song } from "./song";
+import { type Song, song } from "./song";
 
 export let panel: HTMLDivElement | null = null;
 
@@ -32,7 +33,9 @@ function playButton(text: string, pinyin: string): HTMLButtonElement {
 	b.dataset.action = "play";
 	b.dataset.text = text;
 	b.dataset.pinyin = pinyin;
-	b.textContent = "▶";
+	// Drawn, not the ▶ character: Spotify's fonts lack it, and the fallback sits off-centre.
+	b.innerHTML =
+		'<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5v7l5.5-3.5z" fill="currentColor"/></svg>';
 	b.title = "Hear it";
 	return b;
 }
@@ -43,7 +46,7 @@ export async function playSound(text: string, pinyin: string): Promise<void> {
 	const res = await fetch(`${HELPER}/api/sound`, {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({ text, pinyin }),
+		body: JSON.stringify({ text, pinyin, lang: song?.lang ?? "zh" }),
 	});
 	if (!res.ok) {
 		Spicetify.showNotification(`No recording of ${text}`);
@@ -62,19 +65,22 @@ export async function playSound(text: string, pinyin: string): Promise<void> {
 	await audio.play().catch(restore);
 }
 
-async function loadRecalls(text: string): Promise<void> {
-	const chars = [...text]
-		.filter((c) => HAN.test(c) && !lookedUp.has(c))
-		.join("");
-	if (!chars) {
+async function loadRecalls(line: number, word: number): Promise<void> {
+	const units = (song?.words?.[line]?.[word]?.chars ?? [])
+		.map((c) => c.char)
+		.filter((u) => !lookedUp.has(u));
+	if (!units.length) {
 		recallsLoaded = true;
 		return;
 	}
 	recallsLoaded = false;
 	try {
-		const found = await post<Record<string, Recall>>("/api/memory", { chars });
+		const found = await post<Record<string, Recall>>("/api/memory", {
+			units,
+			lang: song?.lang ?? "zh",
+		});
 		for (const [c, r] of Object.entries(found)) recalls.set(c, r);
-		for (const c of chars) lookedUp.add(c);
+		for (const u of units) lookedUp.add(u);
 	} catch {
 		// Anki closed: the panel just leaves recall out.
 	}
@@ -90,47 +96,56 @@ export function fillPanel(): void {
 		return;
 	}
 	const meaning = song.translation?.[panelFor.line]?.meanings[panelFor.word];
+	if (song.lang === "de") {
+		fillGermanPanel(panel, song, word, meaning);
+		return;
+	}
 	const head = div("");
-	const w = document.createElement("span");
-	w.className = "sl-panel-word";
-	w.textContent = word.text;
 	const p = document.createElement("span");
 	p.className = "sl-panel-pinyin";
 	p.textContent = word.pinyin;
-	head.append(w, p, playButton(word.text, word.pinyin));
-	const inLine = div(
-		"",
-		meaning
-			? `In this line: ${meaning}`
-			: song.translationStatus === "translating"
-				? "Meaning in this line is coming…"
-				: "",
+	head.append(
+		span("sl-panel-word", word.text),
+		p,
+		playButton(word.text, word.pinyin),
 	);
-	panel.replaceChildren(head, inLine);
+	panel.replaceChildren(head, div("", inLineText(meaning)));
 	for (const c of word.chars) {
 		const row = div("sl-panel-row");
-		const ch = document.createElement("span");
-		ch.className = "sl-panel-char";
-		ch.textContent = c.char;
-		const [label, verdict] = recallLabel(recalls.get(c.char));
 		row.append(
-			ch,
+			span("sl-panel-char", c.char),
 			playButton(c.char, c.pinyin),
 			div("sl-panel-muted", [c.pinyin, c.gloss].filter(Boolean).join("  ")),
-			div(
-				`sl-recall ${verdict ? `sl-${verdict}` : "sl-panel-muted"}`,
-				recalls.has(c.char) || recallsLoaded ? label : "",
-			),
+			...recallAndStart(c.char, song),
 		);
-		if (canStartLearning(c.char, song.unknown, song.notInDeck)) {
-			const button = document.createElement("button");
-			button.dataset.action = "learn";
-			button.dataset.char = c.char;
-			button.textContent = "Start learning";
-			row.appendChild(button);
-		}
 		panel.appendChild(row);
 	}
+}
+
+function span(className: string, text: string): HTMLSpanElement {
+	const s = document.createElement("span");
+	s.className = className;
+	s.textContent = text;
+	return s;
+}
+
+/** A unit's recall, and Start learning when it is new and in the deck. */
+function recallAndStart(char: string, current: Song): HTMLElement[] {
+	const [label, verdict] = recallLabel(recalls.get(char));
+	const parts: HTMLElement[] = [
+		div(
+			`sl-recall ${verdict ? `sl-${verdict}` : "sl-panel-muted"}`,
+			recalls.has(char) || recallsLoaded ? label : "",
+		),
+	];
+	if (canStartLearning(char, current.unknown, current.notInDeck)) {
+		const button = document.createElement("button");
+		button.dataset.action = "learn";
+		button.dataset.char = char;
+		button.textContent = "Start learning";
+		parts.push(button);
+	}
+	return parts;
 }
 
 export function openPanel(
@@ -144,9 +159,8 @@ export function openPanel(
 	panel.className = "sl-panel";
 	panelFor = { line, word };
 	document.body.appendChild(panel);
-	const text = song?.words?.[line]?.[word]?.text ?? "";
 	fillPanel();
-	if (lookUpRecall) void loadRecalls(text);
+	if (lookUpRecall) void loadRecalls(line, word);
 	const width = panel.offsetWidth;
 	const height = panel.offsetHeight;
 	const below = anchor.bottom + 8 + height < innerHeight;
@@ -156,8 +170,11 @@ export function openPanel(
 
 export async function learn(char: string): Promise<void> {
 	try {
-		const { outcome } = await post<{ outcome: string }>("/api/learn", { char });
-		if (outcome === "started" || outcome === "already")
+		const { outcome } = await post<{ outcome: string }>("/api/learn", {
+			char,
+			lang: song?.lang ?? "zh",
+		});
+		if (["started", "already", "added"].includes(outcome))
 			song?.unknown.delete(char);
 		lookedUp.delete(char);
 		recalls.delete(char);
@@ -169,4 +186,42 @@ export async function learn(char: string): Promise<void> {
 			`Couldn't start ${char}: ${(error as Error).message}`,
 		);
 	}
+}
+
+function inLineText(meaning: string | undefined): string {
+	if (meaning) return `In this line: ${meaning}`;
+	return song?.translationStatus === "translating"
+		? "Meaning in this line is coming…"
+		: "";
+}
+
+/** One dictionary form per German word, so it gets a card-like layout, not one row per character. */
+function fillGermanPanel(
+	box: HTMLElement,
+	current: Song,
+	word: WordInfo,
+	meaning: string | undefined,
+): void {
+	const entry = word.chars[0];
+	const base = entry?.char ?? word.text;
+	const head = div("sl-panel-head");
+	head.append(span("sl-panel-word", base), playButton(base, ""));
+	if (entry?.pinyin) head.append(div("sl-panel-level", entry.pinyin));
+	const parts: HTMLElement[] = [head];
+	if (base !== word.text)
+		parts.push(div("sl-panel-muted", `Sung: ${word.text}`));
+	const gloss = entry?.gloss || word.gloss;
+	parts.push(
+		gloss
+			? div("sl-panel-gloss", gloss)
+			: div("sl-panel-muted", "No dictionary meaning"),
+	);
+	const inLine = inLineText(meaning);
+	if (inLine) parts.push(div("sl-panel-muted", inLine));
+	if (entry) {
+		const foot = div("sl-panel-foot");
+		foot.append(...recallAndStart(entry.char, current));
+		parts.push(foot);
+	}
+	box.replaceChildren(...parts);
 }
