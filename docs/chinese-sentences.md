@@ -25,6 +25,4 @@ Good sentences still bore when they all sound alike. Across the deck:
 
 ## Changing sentences
 
-Change a sentence with `uv run anki chinese card set <hanzi> --sentence … --sentence-pinyin … --sentence-english …`. The card loses its sentence audio until `audio` generates the new clip (MiniMax, paid); `audio-clean --apply` then removes the old one.
-
-Sentences for cards not yet unsuspended are rewritten a week at a time, before that week's batch is activated, so audio is only paid for cards that will be studied.
+Change a sentence with `uv run anki chinese card set <hanzi> --sentence … --sentence-pinyin … --sentence-english …`, then run `sops exec-env secrets.sops.yaml uv run anki chinese sync --push` and `uv run anki chinese audio-clean --apply`.
