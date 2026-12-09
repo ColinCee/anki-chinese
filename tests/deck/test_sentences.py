@@ -49,7 +49,7 @@ def test_no_two_sentences_differ_by_a_word(sentences: dict[str, str]) -> None:
     for index, gram_set in enumerate(grams):
         shared = Counter(other for gram in gram_set for other in holders[gram] if other > index)
         for other, overlap in shared.items():
-            if overlap / len(gram_set | grams[other]) >= 0.6:
+            if overlap / len(gram_set | grams[other]) >= 0.45:
                 pairs.append((sentences[keys[index]], sentences[keys[other]]))
     assert pairs == []
 
