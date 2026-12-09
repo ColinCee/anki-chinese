@@ -11,6 +11,7 @@ def run_build(
     runtime: AppRuntime,
     *,
     output: Path | None = None,
+    push: bool = False,
 ) -> Path:
     if not runtime.source_records_path.exists():
         runtime.console.print(f"[red]Source notes not found: {runtime.source_records_path}[/red]")
@@ -23,6 +24,9 @@ def run_build(
         audio_dir=runtime.generated_audio_dir,
     )
     runtime.console.print(f"[green]Built deck ({len(notes)} notes): {built}[/green]")
+    if push:
+        runtime.push_deck(built)
+        runtime.console.print("[green]Imported into Anki Desktop and synced to AnkiWeb.[/green]")
     return built
 
 
@@ -30,6 +34,9 @@ def register(app: typer.Typer, runtime: AppRuntime) -> None:
     @app.command("build")
     def build_cmd(
         output: Path | None = typer.Option(None, "-o", "--output", help="Output .apkg path."),
+        push: bool = typer.Option(
+            False, "--push", help="Import the built .apkg into Anki Desktop and sync AnkiWeb."
+        ),
     ) -> None:
-        """Build the Chinese RSH .apkg deck from enriched notes."""
-        run_build(runtime, output=output)
+        """Build the Chinese RSH .apkg deck from source notes."""
+        run_build(runtime, output=output, push=push)

@@ -96,13 +96,20 @@ class AnkiConnectClient:
         self.activation_template = activation_template
         self.timeout_seconds = timeout_seconds
 
-    def _invoke(self, action: str, params: dict[str, Any] | None = None) -> Any:
+    def _invoke(
+        self,
+        action: str,
+        params: dict[str, Any] | None = None,
+        *,
+        timeout_seconds: float | None = None,
+    ) -> Any:
         payload: dict[str, Any] = {"action": action, "version": 6, "params": params or {}}
         if self.api_key:
             payload["key"] = self.api_key
 
+        timeout = self.timeout_seconds if timeout_seconds is None else timeout_seconds
         try:
-            response = httpx.post(self.url, json=payload, timeout=self.timeout_seconds)
+            response = httpx.post(self.url, json=payload, timeout=timeout)
             response.raise_for_status()
             body = response.json()
         except (httpx.HTTPError, ValueError) as error:
@@ -282,8 +289,24 @@ class AnkiConnectClient:
 
     def import_package(self, path: Path) -> None:
         """Import an APKG; Anki matches notes by GUID and note types by ID."""
-        if self._invoke("importPackage", {"path": str(path)}) is not True:
+        if (
+            self._invoke(
+                "importPackage",
+                {"path": str(path)},
+                timeout_seconds=max(self.timeout_seconds, 120.0),
+            )
+            is not True
+        ):
             raise AnkiConnectError(f"Anki did not import {path}")
+
+    def sync(self) -> None:
+        """Trigger an AnkiWeb sync from the running Anki Desktop."""
+        self._invoke("sync", timeout_seconds=max(self.timeout_seconds, 120.0))
+
+    def push_package(self, path: Path) -> None:
+        """Import an APKG into Anki Desktop and sync it to AnkiWeb."""
+        self.import_package(path)
+        self.sync()
 
     def delete_notes(self, note_ids: list[int]) -> None:
         if note_ids:

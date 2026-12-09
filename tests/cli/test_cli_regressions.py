@@ -71,9 +71,17 @@ def test_run_sync_generates_audio_and_builds_deck(runtime_factory) -> None:
             return output_path
 
     runtime = replace(runtime, build_tts_client=lambda: _FakeTTS())  # type: ignore[arg-type]
-    run_sync(runtime)
+    pushed: list[Path] = []
+    runtime = replace(runtime, push_deck=pushed.append)
+    run_sync(runtime, push=True)
     assert synthesized == ["我喝水。"]
-    assert (runtime.deck_output_dir / "chinese_rsh.apkg").exists()
+    expected = runtime.deck_output_dir / "chinese_rsh.apkg"
+    assert expected.exists()
+    assert pushed == [expected]
+
+    # When already up to date, push=True still pushes the existing deck.
+    run_sync(runtime, push=True)
+    assert pushed == [expected, expected]
 
 
 def test_undo_defaults_tag_removal_and_restoration_and_limit_zero(tmp_path: Path) -> None:

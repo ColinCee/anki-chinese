@@ -69,6 +69,9 @@ def build(
     span: float = typer.Option(1.0, help="How far above your level targets may reach."),
     limit: int | None = typer.Option(None, help="Keep only the easiest N cards."),
     dry_run: bool = typer.Option(False, help="Show the selection without writing the APKG."),
+    push: bool = typer.Option(
+        False, "--push", help="Import the built .apkg into Anki Desktop and sync AnkiWeb."
+    ),
 ) -> None:
     """Pick one sentence per new word for LEVEL, add the phrase lists, and write the APKG."""
     from .analysis import level_label
@@ -95,12 +98,21 @@ def build(
         typer.echo(f"  {card.difficulty:.1f}  {card.target_lemma:<18} {card.german}")
     if not dry_run:
         meanings = {**load_glossary().glosses, **fixes.meanings}
-        typer.echo(f"Wrote {build_deck(cards, DECK_OUTPUT_PATH, meanings)}")
+        built = build_deck(cards, DECK_OUTPUT_PATH, meanings)
+        typer.echo(f"Wrote {built}")
+        if push:
+            from anki_core.ankiconnect import AnkiConnectClient
+
+            AnkiConnectClient().push_package(built)
+            typer.echo("Imported into Anki Desktop and synced to AnkiWeb.")
 
 
 @app.command()
 def topic(
     name: str | None = typer.Argument(None, help="Topic file name, e.g. kampf."),
+    push: bool = typer.Option(
+        False, "--push", help="Import the built .apkg into Anki Desktop and sync AnkiWeb."
+    ),
 ) -> None:
     """Write a separate deck for one topic (German::<title>); without NAME, list topics."""
     from .deck import build_deck
@@ -121,6 +133,11 @@ def topic(
     output = DECKS_DIR / f"german_{name}.apkg"
     path = build_deck(cards, output, deck_id=topic_deck_id(name), deck_name=f"German::{title}")
     typer.echo(f"Wrote {path}")
+    if push:
+        from anki_core.ankiconnect import AnkiConnectClient
+
+        AnkiConnectClient().push_package(path)
+        typer.echo("Imported into Anki Desktop and synced to AnkiWeb.")
 
 
 @app.command("undo-start")

@@ -9,10 +9,10 @@ Each note generates two cards — **Recognition** (read aloud in context) and **
 ```bash
 uv run anki chinese card show 水
 uv run anki chinese card set 水 --meaning "water"
-uv run anki chinese sync
+uv run anki chinese sync --push
 ```
 
-Card HTML/CSS templates live in `packages/anki-chinese/src/anki_chinese/cards/`. After editing templates, run `uv run anki chinese build`.
+Card HTML/CSS templates live in `packages/anki-chinese/src/anki_chinese/cards/`. After editing templates, run `uv run anki chinese build --push`.
 
 ## Audio
 

@@ -9,6 +9,7 @@ import typer
 from rich.console import Console
 
 from anki_core.anki_state import AnkiState
+from anki_core.ankiconnect import AnkiConnectClient
 from anki_core.minimax import MiniMaxClient
 
 from ..config import (
@@ -44,6 +45,9 @@ class AppRuntime:
     build_deck: Callable[..., Path]
     build_tts_client: Callable[[], MiniMaxClient]
     build_anki_state: Callable[[], AnkiState]
+    push_deck: Callable[[Path], None] = field(
+        default=lambda path: AnkiConnectClient().push_package(path)
+    )
     console: Console = field(default_factory=Console)
 
     def load_source_notes(self) -> list[CharacterNote]:
@@ -97,9 +101,9 @@ def create_app(runtime: AppRuntime | None = None) -> typer.Typer:
     )
 
     from ..tutor.cli import register as register_tutor
-    from . import activate, audio, build, card, doctor, songs, status, sync
+    from . import activate, audio, build, card, songs, status, sync
 
-    for module in (sync, audio, build, status, doctor, card, songs, activate):
+    for module in (sync, audio, build, status, card, songs, activate):
         module.register(app, active_runtime)
     register_tutor(app)
 
