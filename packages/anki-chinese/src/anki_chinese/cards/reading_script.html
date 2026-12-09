@@ -34,6 +34,24 @@
     document.querySelectorAll('.study-card').forEach(function(card) {
         // Enlarge authored Chinese usage examples, without guessing word boundaries.
         card.querySelectorAll('.meaning').forEach(function(meaning) {
+            var raw = meaning.textContent || '';
+            var parts = raw.split(' · ').map(function(p) { return p.trim(); }).filter(Boolean);
+            if (parts.length > 1) {
+                var toggle = meaning.closest('.meaning-toggle');
+                var summary = toggle && toggle.querySelector('summary');
+                if (summary) {
+                    summary.textContent = 'Show meaning & usage (' + parts.length + ' common meanings)';
+                }
+                var list = document.createElement('ul');
+                list.className = 'meaning-list';
+                parts.forEach(function(part) {
+                    var li = document.createElement('li');
+                    li.textContent = part;
+                    list.appendChild(li);
+                });
+                meaning.textContent = '';
+                meaning.appendChild(list);
+            }
             wrapText(meaning, /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g, 'vocab-word', 'span');
         });
         var hanzi = card.querySelector('.hanzi');

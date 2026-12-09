@@ -124,6 +124,15 @@
     line-height: 1.85;
 }
 
+.meaning-list {
+    margin: 4px 0 0;
+    padding-left: 1.25em;
+}
+
+.meaning-list li + li {
+    margin-top: 6px;
+}
+
 .vocab-word {
     display: inline-block;
     max-width: 100%;
