@@ -204,7 +204,7 @@
     {
       "hanzi": "口",
       "content": {
-        "meaning": "mouth; classifier for people",
+        "meaning": "mouth (开口) · entrance, intersection (门口, 路口) · classifier for family/bites (一口)",
         "pinyin": "kǒu",
         "jyutping": "hau2",
         "sentence": "我在小区门口等你。",
@@ -824,7 +824,7 @@
     {
       "hanzi": "丸",
       "content": {
-        "meaning": "ball, pellet; in 药丸: pill",
+        "meaning": "ball, pellet; in 牛肉丸: beef ball",
         "pinyin": "wán",
         "jyutping": "jyun2",
         "sentence": "火锅里再加一份牛肉丸吧。",
@@ -884,7 +884,7 @@
     {
       "hanzi": "上",
       "content": {
-        "meaning": "above, on top; in 早上: morning",
+        "meaning": "on top, up (上面) · attend, go to (上班, 上课) · previous (上周)",
         "pinyin": "shang",
         "jyutping": "soeng6",
         "sentence": "我明天早上要去学校。",
@@ -904,7 +904,7 @@
     {
       "hanzi": "下",
       "content": {
-        "meaning": "below, down; in 下午: afternoon",
+        "meaning": "below, down (下面) · finish work/class (下班, 下课) · next (下周) · fall (下雨)",
         "pinyin": "xià",
         "jyutping": "haa6",
         "sentence": "我们下午去喝咖啡吧",
@@ -1004,7 +1004,7 @@
     {
       "hanzi": "只",
       "content": {
-        "meaning": "only, merely",
+        "meaning": "zhǐ: only, just (只有, 只要) · zhī: classifier for animals/single items (一只猫)",
         "pinyin": "zhǐ",
         "jyutping": "zi2",
         "sentence": "我家里只有一只猫",
@@ -1464,7 +1464,7 @@
     {
       "hanzi": "具",
       "content": {
-        "meaning": "tool; device; utensil; as in 工具",
+        "meaning": "tool, utensil; in 家具: furniture",
         "pinyin": "jù",
         "jyutping": "geoi6",
         "sentence": "家具太贵了，先买张床吧。",
@@ -1584,7 +1584,7 @@
     {
       "hanzi": "贿",
       "content": {
-        "meaning": "bribe; bribery; in 贿赂: bribe",
+        "meaning": "bribe, bribery; in 受贿: to take bribes",
         "pinyin": "huì",
         "jyutping": "kui2",
         "sentence": "他因为受贿被抓了。",
@@ -1724,7 +1724,7 @@
     {
       "hanzi": "昭",
       "content": {
-        "meaning": "bright, clear; in 昭君: Zhaojun (proper noun)",
+        "meaning": "bright, obvious; in 臭名昭著: notorious",
         "pinyin": "zhāo",
         "jyutping": "ciu1",
         "sentence": "那家公司臭名昭著，别去。",
@@ -1784,7 +1784,7 @@
     {
       "hanzi": "丁",
       "content": {
-        "meaning": "fourth heavenly stem; in 丁字路口: t-shaped intersection",
+        "meaning": "cube, diced piece; in 宫保鸡丁: kung pao chicken",
         "pinyin": "dīng",
         "jyutping": "ding1",
         "sentence": "来一份宫保鸡丁吧。",
@@ -1964,7 +1964,7 @@
     {
       "hanzi": "吼",
       "content": {
-        "meaning": "to roar, to howl; in 吼叫: to yell",
+        "meaning": "to roar, to yell at",
         "pinyin": "hǒu",
         "jyutping": "haau1",
         "sentence": "有话好好说，别吼孩子。",
@@ -2044,7 +2044,7 @@
     {
       "hanzi": "好",
       "content": {
-        "meaning": "good; well",
+        "meaning": "good, okay (好的) · very, so (好困, 好吃) · finished (准备好了) · hào: fond of (爱好)",
         "pinyin": "hǎo",
         "jyutping": "hou2",
         "sentence": "今天天气真的很好",
@@ -2084,7 +2084,7 @@
     {
       "hanzi": "母",
       "content": {
-        "meaning": "mother; female (of animals); in 母亲: mother",
+        "meaning": "mother; in 父母: parents",
         "pinyin": "mǔ",
         "jyutping": "mou5",
         "sentence": "春节你回家看父母吗？",
@@ -2104,7 +2104,7 @@
     {
       "hanzi": "贯",
       "content": {
-        "meaning": "to pierce; to string together; as in 全神贯注: fully focused",
+        "meaning": "to pass through, consistent; in 一贯: consistently, always",
         "pinyin": "guàn",
         "jyutping": "gun3",
         "sentence": "他一贯这样，别理他。",
@@ -2144,7 +2144,7 @@
     {
       "hanzi": "克",
       "content": {
-        "meaning": "to overcome; to subdue; gram; in 克服: to overcome",
+        "meaning": "gram (unit of weight); to overcome",
         "pinyin": "kè",
         "jyutping": "hak1",
         "sentence": "这袋咖啡豆才五百克吗？",
@@ -2384,7 +2384,7 @@
     {
       "hanzi": "罗",
       "content": {
-        "meaning": "to collect; gauze; phonetic; in 罗伯特: Robert",
+        "meaning": "to collect; phonetic in 罗马: Rome",
         "pinyin": "luó",
         "jyutping": "lo4",
         "sentence": "下个月去意大利，第一站是罗马。",
@@ -2764,7 +2764,7 @@
     {
       "hanzi": "脉",
       "content": {
-        "meaning": "arteries and veins; in 脉搏: pulse",
+        "meaning": "veins, pulse (脉搏) · network, connections (人脉)",
         "pinyin": "mài",
         "jyutping": "mak6",
         "sentence": "做销售最重要的是人脉。",
@@ -2904,7 +2904,7 @@
     {
       "hanzi": "沙",
       "content": {
-        "meaning": "sand; in 沙滩: beach",
+        "meaning": "sand (沙滩) · phonetic in 沙发: sofa",
         "pinyin": "shā",
         "jyutping": "saa1",
         "sentence": "你先在沙发上坐坐。",
@@ -3524,7 +3524,7 @@
     {
       "hanzi": "点",
       "content": {
-        "meaning": "point; dot; drop; o'clock",
+        "meaning": "o'clock (三点) · order food (点菜) · a little (一点) · dot, point (重点)",
         "pinyin": "diǎn",
         "jyutping": "dim2",
         "sentence": "现在是下午三点钟",
@@ -3644,7 +3644,7 @@
     {
       "hanzi": "墨",
       "content": {
-        "meaning": "ink stick; in 墨水: ink",
+        "meaning": "ink (墨水) · dark, as in 墨镜: sunglasses",
         "pinyin": "mò",
         "jyutping": "mak6",
         "sentence": "太阳太大，记得戴墨镜。",
@@ -4024,7 +4024,7 @@
     {
       "hanzi": "木",
       "content": {
-        "meaning": "tree; wood; in 木头: wood",
+        "meaning": "tree, wood (木头); in 木耳: wood-ear mushroom",
         "pinyin": "mù",
         "jyutping": "muk6",
         "sentence": "凉拌木耳来一份。",
@@ -4144,7 +4144,7 @@
     {
       "hanzi": "杏",
       "content": {
-        "meaning": "apricot; in 杏子: apricot fruit",
+        "meaning": "apricot",
         "pinyin": "xìng",
         "jyutping": "hang6",
         "sentence": "超市的杏挺甜的，买点吧。",
@@ -4804,7 +4804,7 @@
     {
       "hanzi": "厌",
       "content": {
-        "meaning": "to loathe; in 厌倦: tired of",
+        "meaning": "to dislike, loathe; in 讨厌: annoying, to dislike",
         "pinyin": "yàn",
         "jyutping": "jim3",
         "sentence": "又堵车了，真讨厌！",
@@ -5724,7 +5724,7 @@
     {
       "hanzi": "道",
       "content": {
-        "meaning": "road; path; principle; in 知道: to know",
+        "meaning": "road, way (道路) · know (知道) · classifier for dishes/questions (这道菜)",
         "pinyin": "dào",
         "jyutping": "dou6",
         "sentence": "我不知道他在哪里",
@@ -5804,7 +5804,7 @@
     {
       "hanzi": "过",
       "content": {
-        "meaning": "to cross; to pass; aspect particle; marks past experience",
+        "meaning": "past experience (去过) · pass, spend time (过年, 过马路) · overly (过分)",
         "pinyin": "guò",
         "jyutping": "gwo3",
         "sentence": "我没有去过那个地方",
@@ -6304,7 +6304,7 @@
     {
       "hanzi": "落",
       "content": {
-        "meaning": "to fall or drop",
+        "meaning": "luò: fall, drop (落后, 降落) · là: leave behind, miss (落下)",
         "pinyin": "luò",
         "jyutping": "lok6",
         "sentence": "树叶从树上落下来了",
@@ -6624,7 +6624,7 @@
     {
       "hanzi": "就",
       "content": {
-        "meaning": "at once, right away, just",
+        "meaning": "then, right away (马上就来) · just, only (就这些) · emphasis (就是)",
         "pinyin": "jiù",
         "jyutping": "zau6",
         "sentence": "我马上就去吃饭了",
@@ -6744,7 +6744,7 @@
     {
       "hanzi": "觉",
       "content": {
-        "meaning": "to feel, to become aware",
+        "meaning": "jué: feel, think (觉得, 感觉) · jiào: sleep (睡觉)",
         "pinyin": "jué",
         "jyutping": "gok3",
         "sentence": "我感觉今天很累",
@@ -6784,7 +6784,7 @@
     {
       "hanzi": "敌",
       "content": {
-        "meaning": "enemy; opponent; as in 敌人",
+        "meaning": "enemy, opponent; in 无敌: unbeatable",
         "pinyin": "dí",
         "jyutping": "dik6",
         "sentence": "他们队太强了，简直无敌。",
@@ -6864,7 +6864,7 @@
     {
       "hanzi": "敬",
       "content": {
-        "meaning": "to respect; in 尊敬: to respect",
+        "meaning": "to respect (尊敬) · to toast (敬一杯)",
         "pinyin": "jìng",
         "jyutping": "ging3",
         "sentence": "我敬大家一杯！",
@@ -6964,7 +6964,7 @@
     {
       "hanzi": "让",
       "content": {
-        "meaning": "to yield; to let; to permit",
+        "meaning": "let, make (让我看看) · yield, give way (让座) · passive 'by' (让人担心)",
         "pinyin": "ràng",
         "jyutping": "joeng6",
         "sentence": "请让我看一看你的书",
@@ -7384,7 +7384,7 @@
     {
       "hanzi": "诚",
       "content": {
-        "meaning": "honest; sincere; in 诚实: honest",
+        "meaning": "honest, sincere; in 诚心: sincerely",
         "pinyin": "chéng",
         "jyutping": "sing4",
         "sentence": "诚心想买的话，可以便宜点。",
@@ -7524,7 +7524,7 @@
     {
       "hanzi": "烧",
       "content": {
-        "meaning": "to burn; to cook; in 烧鸡: roast chicken",
+        "meaning": "to burn, cook (烧菜) · fever (发烧)",
         "pinyin": "shāo",
         "jyutping": "siu1",
         "sentence": "有点发烧，今天不去上班了。",
@@ -7804,7 +7804,7 @@
     {
       "hanzi": "走",
       "content": {
-        "meaning": "to walk; to leave",
+        "meaning": "walk (走路) · leave, go (走了, 走吧)",
         "pinyin": "zǒu",
         "jyutping": "zau2",
         "sentence": "我们现在走吧，好吗？",
@@ -7944,7 +7944,7 @@
     {
       "hanzi": "建",
       "content": {
-        "meaning": "to build; to establish; as in 建设",
+        "meaning": "to build (建设) · to suggest (建议)",
         "pinyin": "jiàn",
         "jyutping": "gin3",
         "sentence": "我建议你先去看医生。",
@@ -8144,7 +8144,7 @@
     {
       "hanzi": "农",
       "content": {
-        "meaning": "peasant, to farm; in 农民: farmer",
+        "meaning": "farming, agriculture; in 农贸市场: farmers' market",
         "pinyin": "nóng",
         "jyutping": "nung4",
         "sentence": "周末去农贸市场买点新鲜菜吧。",
@@ -8704,7 +8704,7 @@
     {
       "hanzi": "天",
       "content": {
-        "meaning": "day; sky",
+        "meaning": "day (今天, 三天) · sky, weather (天气)",
         "pinyin": "tiān",
         "jyutping": "tin1",
         "sentence": "这几天忙死了。",
@@ -8944,7 +8944,7 @@
     {
       "hanzi": "竞",
       "content": {
-        "meaning": "to compete; in 竞赛: competition",
+        "meaning": "to compete; in 竞争: competition",
         "pinyin": "jìng",
         "jyutping": "ging6",
         "sentence": "现在找工作竞争好大。",
@@ -9064,7 +9064,7 @@
     {
       "hanzi": "北",
       "content": {
-        "meaning": "north; in 北京: Beijing",
+        "meaning": "north; in 北方: northern China",
         "pinyin": "Běi",
         "jyutping": "bak1",
         "sentence": "你是北方人还是南方人？",
@@ -9084,7 +9084,7 @@
     {
       "hanzi": "背",
       "content": {
-        "meaning": "the back of a body or object; in 靠背: backrest",
+        "meaning": "bèi: back of body/object · bēi: carry on one's back (背包)",
         "pinyin": "bèi",
         "jyutping": "bui3",
         "sentence": "背有点疼，坐太久了。",
@@ -9184,7 +9184,7 @@
     {
       "hanzi": "此",
       "content": {
-        "meaning": "this; therefore; as in 因此",
+        "meaning": "this (formal); in 彼此彼此: likewise, same to you",
         "pinyin": "cǐ",
         "jyutping": "ci2",
         "sentence": "你中文真好！——彼此彼此。",
@@ -9304,7 +9304,7 @@
     {
       "hanzi": "轮",
       "content": {
-        "meaning": "wheel; in 轮船: ship",
+        "meaning": "wheel (车轮) · take turns (轮到: it's one's turn)",
         "pinyin": "lún",
         "jyutping": "leon4",
         "sentence": "轮到你了，快去吧。",
@@ -9444,7 +9444,7 @@
     {
       "hanzi": "腹",
       "content": {
-        "meaning": "abdomen; belly; as in 小腹",
+        "meaning": "abdomen, stomach; in 空腹: on an empty stomach",
         "pinyin": "fù",
         "jyutping": "fuk1",
         "sentence": "这药不能空腹吃。",
@@ -9864,7 +9864,7 @@
     {
       "hanzi": "方",
       "content": {
-        "meaning": "direction; side; square; as in 东方",
+        "meaning": "convenient (方便) · place (地方) · direction, side (东方, 方面) · method (方法)",
         "pinyin": "fāng",
         "jyutping": "fong1",
         "sentence": "现在说话方便吗？——方便，你说吧。",
@@ -10124,7 +10124,7 @@
     {
       "hanzi": "地",
       "content": {
-        "meaning": "earth, ground",
+        "meaning": "dì: earth, ground, place (地址, 地方) · de: adverb marker (慢慢地)",
         "pinyin": "dì",
         "jyutping": "dei6",
         "sentence": "地址发我一下。",
@@ -10304,7 +10304,7 @@
     {
       "hanzi": "起",
       "content": {
-        "meaning": "to rise/get up; as in 起床: to get up",
+        "meaning": "get up, rise (起床) · together (一起) · afford / can bear (买不起, 对不起)",
         "pinyin": "qǐ",
         "jyutping": "hei2",
         "sentence": "你每天早上几点起床？",
@@ -10404,7 +10404,7 @@
     {
       "hanzi": "泡",
       "content": {
-        "meaning": "bubble; to soak; in 泡茶: to brew",
+        "meaning": "bubble (泡沫) · to soak, steep, make instant food (泡茶, 泡面)",
         "pinyin": "pào",
         "jyutping": "paau1",
         "sentence": "太晚了，泡碗面吃吧。",
@@ -10484,7 +10484,7 @@
     {
       "hanzi": "家",
       "content": {
-        "meaning": "home; family",
+        "meaning": "home, family (回家, 家人) · classifier for shops (这家店) · specialist (专家)",
         "pinyin": "jiā",
         "jyutping": "gaa1",
         "sentence": "到家了吗？——刚到，你早点睡吧。",
@@ -10564,7 +10564,7 @@
     {
       "hanzi": "美",
       "content": {
-        "meaning": "beautiful; in 美国: USA",
+        "meaning": "beautiful; America (美国)",
         "pinyin": "měi",
         "jyutping": "mei5",
         "sentence": "这朵花真的很美",
@@ -10644,7 +10644,7 @@
     {
       "hanzi": "兰",
       "content": {
-        "meaning": "orchid; in 兰花: orchid",
+        "meaning": "orchid; in 兰州拉面: Lanzhou hand-pulled noodles",
         "pinyin": "lán",
         "jyutping": "laan4",
         "sentence": "楼下那家兰州拉面挺好吃的。",
@@ -10684,7 +10684,7 @@
     {
       "hanzi": "差",
       "content": {
-        "meaning": "to differ; lacking; inferior",
+        "meaning": "chà: bad, short of (差不多, 还差两个) · chāi: errand, trip (出差)",
         "pinyin": "chà",
         "jyutping": "caa1",
         "sentence": "我的中文还差得很远",
@@ -10704,7 +10704,7 @@
     {
       "hanzi": "着",
       "content": {
-        "meaning": "aspect particle (-ing); marks ongoing action or state",
+        "meaning": "zhe: ongoing state (坐着, 穿着) · zháo: catch, succeed (睡着, 着急)",
         "pinyin": "zhe",
         "jyutping": "zoek6",
         "sentence": "你先坐着，我去倒杯水。",
@@ -10744,7 +10744,7 @@
     {
       "hanzi": "集",
       "content": {
-        "meaning": "to gather; in 收集: to collect",
+        "meaning": "to gather, collect (收集) · episode of a show (第十集)",
         "pinyin": "jí",
         "jyutping": "zaap6",
         "sentence": "这部剧我看到第十集了。",
@@ -10944,7 +10944,7 @@
     {
       "hanzi": "固",
       "content": {
-        "meaning": "firm; solid; as in 稳固",
+        "meaning": "firm, solid; in 固定: fixed, regular",
         "pinyin": "gù",
         "jyutping": "gu3",
         "sentence": "你有固定的工作时间吗？",
@@ -11064,7 +11064,7 @@
     {
       "hanzi": "回",
       "content": {
-        "meaning": "to return; to go back",
+        "meaning": "return, go back (回家) · reply (回消息) · time, occasion (这一回)",
         "pinyin": "huí",
         "jyutping": "wui4",
         "sentence": "我下午五点回家吃饭",
@@ -11244,7 +11244,7 @@
     {
       "hanzi": "心",
       "content": {
-        "meaning": "heart; mind; in 心情: mood",
+        "meaning": "heart, mind (心里) · feeling, mood (开心, 心情) · careful (小心, 放心)",
         "pinyin": "xīn",
         "jyutping": "sam1",
         "sentence": "看你挺开心的，有啥好事？",
@@ -11304,7 +11304,7 @@
     {
       "hanzi": "总",
       "content": {
-        "meaning": "always; total; in 总算: finally",
+        "meaning": "total, altogether (总共) · always (总是) · chief, boss (孟总, 总裁)",
         "pinyin": "zǒng",
         "jyutping": "zung2",
         "sentence": "总共多少钱？——一百二，扫这儿。",
@@ -11344,7 +11344,7 @@
     {
       "hanzi": "志",
       "content": {
-        "meaning": "aspiration; ambition; in 志气: ambition",
+        "meaning": "aspiration, will; in 志愿者: volunteer",
         "pinyin": "zhì",
         "jyutping": "zi3",
         "sentence": "他周末去当志愿者。",
@@ -11364,7 +11364,7 @@
     {
       "hanzi": "思",
       "content": {
-        "meaning": "to think; to consider",
+        "meaning": "think, consider (思考, 思想) · meaning (意思) · sorry (不好意思)",
         "pinyin": "sī",
         "jyutping": "si1",
         "sentence": "不好意思，我来晚了。——没事，我也刚到。",
@@ -11424,7 +11424,7 @@
     {
       "hanzi": "意",
       "content": {
-        "meaning": "idea; meaning; in 同意: to agree",
+        "meaning": "meaning, idea (意思, 意见) · agree (同意) · sorry (不好意思)",
         "pinyin": "yì",
         "jyutping": "ji3",
         "sentence": "我同意你的看法。",
@@ -11444,7 +11444,7 @@
     {
       "hanzi": "想",
       "content": {
-        "meaning": "to think; to want",
+        "meaning": "want to (想去) · think, suppose (我想) · miss someone (想你)",
         "pinyin": "xiǎng",
         "jyutping": "soeng2",
         "sentence": "想吃什么？——随便，你定吧。",
@@ -11664,7 +11664,7 @@
     {
       "hanzi": "手",
       "content": {
-        "meaning": "hand",
+        "meaning": "hand (洗手) · phone, handheld (手机) · skilled person (人手, 歌手)",
         "pinyin": "shǒu",
         "jyutping": "sau2",
         "sentence": "先洗手再吃饭。",
@@ -11684,7 +11684,7 @@
     {
       "hanzi": "看",
       "content": {
-        "meaning": "to see; to look at; to watch",
+        "meaning": "look, watch (看电影) · read (看书) · see a doctor (看病) · think, judge (我看)",
         "pinyin": "kàn",
         "jyutping": "hon3",
         "sentence": "我想去电影院看电影",
@@ -11844,7 +11844,7 @@
     {
       "hanzi": "打",
       "content": {
-        "meaning": "to hit; to play; to make (a call); as in 打电话",
+        "meaning": "hit, play (打球) · make a call (打电话) · take a taxi (打车) · discount (打折)",
         "pinyin": "dǎ",
         "jyutping": "daa2",
         "sentence": "我正在打电话，等一下。",
@@ -11884,7 +11884,7 @@
     {
       "hanzi": "持",
       "content": {
-        "meaning": "to hold; to maintain; in 坚持: to persist",
+        "meaning": "to hold, maintain; in 保持: to keep, maintain",
         "pinyin": "chí",
         "jyutping": "ci4",
         "sentence": "我们保持联系，有事微信说。",
@@ -12244,7 +12244,7 @@
     {
       "hanzi": "开",
       "content": {
-        "meaning": "to open; to start",
+        "meaning": "open, turn on (开门, 开灯) · drive (开车) · hold a meeting (开会) · start (开始)",
         "pinyin": "kāi",
         "jyutping": "hoi1",
         "sentence": "请把窗户打开一下。",
@@ -12384,7 +12384,7 @@
     {
       "hanzi": "才",
       "content": {
-        "meaning": "only; just; not until; talent/ability",
+        "meaning": "only then, late (九点才下班) · only, just (才五十块) · talent (人才)",
         "pinyin": "cái",
         "jyutping": "coi4",
         "sentence": "你怎么现在才来？",
@@ -12544,7 +12544,7 @@
     {
       "hanzi": "吸",
       "content": {
-        "meaning": "to breathe, to suck in; in 吸烟: to smoke",
+        "meaning": "to breathe in, suck; in 吸管: drinking straw",
         "pinyin": "xī",
         "jyutping": "kap1",
         "sentence": "这杯奶茶没给吸管。",
@@ -12824,7 +12824,7 @@
     {
       "hanzi": "对",
       "content": {
-        "meaning": "right; correct",
+        "meaning": "right, correct (对啊) · toward, to (对你很好) · pair (一对)",
         "pinyin": "duì",
         "jyutping": "deoi3",
         "sentence": "你说得很对。",
@@ -12864,7 +12864,7 @@
     {
       "hanzi": "难",
       "content": {
-        "meaning": "difficult",
+        "meaning": "nán: hard, difficult (好难, 难过) · nàn: disaster, blame (困难, 难民)",
         "pinyin": "nán",
         "jyutping": "naan4",
         "sentence": "这个问题真的很难。",
@@ -13164,7 +13164,7 @@
     {
       "hanzi": "后",
       "content": {
-        "meaning": "back, behind; in 以后: after",
+        "meaning": "after, behind (十分钟后, 以后)",
         "pinyin": "hòu",
         "jyutping": "hau6",
         "sentence": "我十分钟后去吃饭",
@@ -13224,7 +13224,7 @@
     {
       "hanzi": "乐",
       "content": {
-        "meaning": "happy, cheerful",
+        "meaning": "lè: happy (快乐, 乐观) · yuè: music (音乐, 乐队)",
         "pinyin": "lè",
         "jyutping": "lok6",
         "sentence": "周末快乐，下周见！",
@@ -13444,7 +13444,7 @@
     {
       "hanzi": "治",
       "content": {
-        "meaning": "to rule; in 治病: to treat an illness",
+        "meaning": "to treat an illness (治病); to govern",
         "pinyin": "zhì",
         "jyutping": "zi6",
         "sentence": "这病得去大医院治。",
@@ -13524,7 +13524,7 @@
     {
       "hanzi": "会",
       "content": {
-        "meaning": "can, will; to be likely to",
+        "meaning": "can, know how to (会开车) · will, likely to (会下雨) · meeting (开会)",
         "pinyin": "huì",
         "jyutping": "wui6",
         "sentence": "你会开车吗？——会，不过开得不好。",
@@ -13584,7 +13584,7 @@
     {
       "hanzi": "到",
       "content": {
-        "meaning": "to arrive",
+        "meaning": "arrive, reach (到了) · until, to (到明天) · succeeded in (找到, 买到)",
         "pinyin": "dào",
         "jyutping": "dou3",
         "sentence": "你到了吗？——快到了，还有五分钟。",
@@ -13724,7 +13724,7 @@
     {
       "hanzi": "构",
       "content": {
-        "meaning": "to construct; structure, as in 结构",
+        "meaning": "to construct, structure (结构); in 机构: agency, organization",
         "pinyin": "gòu",
         "jyutping": "kau3",
         "sentence": "这家机构靠谱吗？",
@@ -13764,7 +13764,7 @@
     {
       "hanzi": "出",
       "content": {
-        "meaning": "to go out",
+        "meaning": "go out, exit (出门, 出去) · happen, appear (出事, 出来) · business trip (出差)",
         "pinyin": "chū",
         "jyutping": "ceot1",
         "sentence": "我明天想出去走走",
@@ -13864,7 +13864,7 @@
     {
       "hanzi": "分",
       "content": {
-        "meaning": "to divide; in time: minute",
+        "meaning": "minute (十分) · divide, split (分开) · score, points (分数)",
         "pinyin": "fēn",
         "jyutping": "fan1",
         "sentence": "现在是三点十分。",
@@ -14064,7 +14064,7 @@
     {
       "hanzi": "党",
       "content": {
-        "meaning": "party; in 政党: political party",
+        "meaning": "political party; in 党员: Party member",
         "pinyin": "dǎng",
         "jyutping": "dong2",
         "sentence": "他爸是老党员了。",
@@ -14104,7 +14104,7 @@
     {
       "hanzi": "堂",
       "content": {
-        "meaning": "hall; classifier for classes; as in 课堂/一堂课",
+        "meaning": "hall; classifier for classes (这堂课)",
         "pinyin": "táng",
         "jyutping": "tong4",
         "sentence": "这堂课很有意思。",
@@ -14144,7 +14144,7 @@
     {
       "hanzi": "波",
       "content": {
-        "meaning": "wave; in 波浪: wave",
+        "meaning": "wave; in 微波炉: microwave oven",
         "pinyin": "bō",
         "jyutping": "bo1",
         "sentence": "饭凉了，放微波炉热一下。",
@@ -14404,7 +14404,7 @@
     {
       "hanzi": "职",
       "content": {
-        "meaning": "office; duty; in 职业: occupation",
+        "meaning": "job, post, duty; in 辞职: to resign, quit",
         "pinyin": "zhí",
         "jyutping": "zik1",
         "sentence": "听说小王要辞职了？",
@@ -14524,7 +14524,7 @@
     {
       "hanzi": "规",
       "content": {
-        "meaning": "compass; rule; in 规则: rules",
+        "meaning": "rule, regulation; in 规定: rule, stipulation",
         "pinyin": "guī",
         "jyutping": "kwai1",
         "sentence": "按规定，这里不能停车。",
@@ -14664,7 +14664,7 @@
     {
       "hanzi": "势",
       "content": {
-        "meaning": "power; influence; in 形势: situation",
+        "meaning": "power, trend; in 优势: advantage, strength",
         "pinyin": "shì",
         "jyutping": "sai3",
         "sentence": "你觉得自己有什么优势？",
@@ -14684,7 +14684,7 @@
     {
       "hanzi": "动",
       "content": {
-        "meaning": "to move; in 运动: exercise",
+        "meaning": "to move (别动) · exercise, activity (运动)",
         "pinyin": "dòng",
         "jyutping": "dung6",
         "sentence": "别动，我给你拍张照。",
@@ -14964,7 +14964,7 @@
     {
       "hanzi": "加",
       "content": {
-        "meaning": "to add; in 加拿大: Canada",
+        "meaning": "to add, plus (加一点儿水, 加班)",
         "pinyin": "jiā",
         "jyutping": "gaa1",
         "sentence": "请帮我加一点儿水",
@@ -15024,7 +15024,7 @@
     {
       "hanzi": "务",
       "content": {
-        "meaning": "affair, business; in 任务: task",
+        "meaning": "affair, service; in 服务员: waiter, staff",
         "pinyin": "wù",
         "jyutping": "mou6",
         "sentence": "服务员，再来一壶茶！",
@@ -15064,7 +15064,7 @@
     {
       "hanzi": "行",
       "content": {
-        "meaning": "to walk, to go; okay, capable",
+        "meaning": "xíng: okay, works (行, 不行) · xíng: walk, travel (旅行) · háng: bank, trade (银行)",
         "pinyin": "xíng",
         "jyutping": "haang4",
         "sentence": "这样写可以吗？行。",
@@ -15084,7 +15084,7 @@
     {
       "hanzi": "律",
       "content": {
-        "meaning": "law; in 规律: regular",
+        "meaning": "law, rule; in 律师: lawyer",
         "pinyin": "lǜ",
         "jyutping": "leot6",
         "sentence": "有问题就找律师吧。",
@@ -15104,7 +15104,7 @@
     {
       "hanzi": "得",
       "content": {
-        "meaning": "structural particle; marks degree or result",
+        "meaning": "de: degree/result (说得很好) · děi: must, have to (得走了) · dé: get (得到)",
         "pinyin": "de",
         "jyutping": "dak1",
         "sentence": "你中文说得很好",
@@ -15184,7 +15184,7 @@
     {
       "hanzi": "微",
       "content": {
-        "meaning": "slight; tiny; as in 微辣",
+        "meaning": "tiny, slight (微辣) · in 微信: WeChat",
         "pinyin": "wēi",
         "jyutping": "mei4",
         "sentence": "我们加个微信吧，方便联系。",
@@ -15484,7 +15484,7 @@
     {
       "hanzi": "秀",
       "content": {
-        "meaning": "handsome; elegant; in 秀气: delicate",
+        "meaning": "elegant, outstanding; in 优秀: excellent",
         "pinyin": "xiù",
         "jyutping": "sau3",
         "sentence": "你家孩子真优秀！",
@@ -15664,7 +15664,7 @@
     {
       "hanzi": "数",
       "content": {
-        "meaning": "to count",
+        "meaning": "shù: number, data (数学, 分数) · shǔ: count (数一下)",
         "pinyin": "shǔ",
         "jyutping": "sou3",
         "sentence": "我数一数有多少人",
@@ -15824,7 +15824,7 @@
     {
       "hanzi": "策",
       "content": {
-        "meaning": "policy, plan; in 对策: strategy",
+        "meaning": "policy, plan; in 政策: policy",
         "pinyin": "cè",
         "jyutping": "caak3",
         "sentence": "新政策你看了吗？",
@@ -15864,7 +15864,7 @@
     {
       "hanzi": "认",
       "content": {
-        "meaning": "to recognize/know; as in 认识",
+        "meaning": "to recognize, know (认识, 认错人)",
         "pinyin": "rèn",
         "jyutping": "jing6",
         "sentence": "我认错人了，不好意思。",
@@ -16064,7 +16064,7 @@
     {
       "hanzi": "做",
       "content": {
-        "meaning": "to do; to make",
+        "meaning": "do, make (做饭, 做事) · work as (做金融)",
         "pinyin": "zuò",
         "jyutping": "zou6",
         "sentence": "你在做什么呢？",
@@ -16284,7 +16284,7 @@
     {
       "hanzi": "依",
       "content": {
-        "meaning": "to depend on; according to; in 依然: still",
+        "meaning": "according to (依我看: in my view); to depend on",
         "pinyin": "yī",
         "jyutping": "ji1",
         "sentence": "依我看，这件事明天再说吧。",
@@ -16364,7 +16364,7 @@
     {
       "hanzi": "倒",
       "content": {
-        "meaning": "to pour; to place upside down; to fall over",
+        "meaning": "dǎo: fall over (摔倒) · dào: pour, upside down (倒水, 倒霉)",
         "pinyin": "dào",
         "jyutping": "dou2",
         "sentence": "我倒了一杯水给你。",
@@ -16604,7 +16604,7 @@
     {
       "hanzi": "华",
       "content": {
-        "meaning": "magnificent; Chinese, as in 中华",
+        "meaning": "magnificent, luxurious (豪华) · China, Chinese (中华)",
         "pinyin": "huá",
         "jyutping": "waa4",
         "sentence": "那家酒店装修得太豪华了。",
@@ -16704,7 +16704,7 @@
     {
       "hanzi": "便",
       "content": {
-        "meaning": "convenient; in 便宜: cheap",
+        "meaning": "biàn: convenient (方便, 随便) · pián: cheap (便宜)",
         "pinyin": "pián",
         "jyutping": "bin6",
         "sentence": "这家超市的东西很便宜",
@@ -16924,7 +16924,7 @@
     {
       "hanzi": "众",
       "content": {
-        "meaning": "many; crowd; in 观众: audience",
+        "meaning": "many, public, crowd; in 大众点评: Dianping (review app)",
         "pinyin": "zhòng",
         "jyutping": "zung3",
         "sentence": "去大众点评上看看评分。",
@@ -17084,7 +17084,7 @@
     {
       "hanzi": "庭",
       "content": {
-        "meaning": "courtyard; in 庭院: courtyard",
+        "meaning": "courtyard; in 家庭: family, household",
         "pinyin": "tíng",
         "jyutping": "ting4",
         "sentence": "他家庭条件挺好的。",
@@ -17104,7 +17104,7 @@
     {
       "hanzi": "头",
       "content": {
-        "meaning": "head; hair (in 洗头); top; end",
+        "meaning": "head (头发, 头痛) · front, end (前头, 回头) · classifier for large animals",
         "pinyin": "tóu",
         "jyutping": "tau4",
         "sentence": "出门前我先洗了头。",
@@ -17564,7 +17564,7 @@
     {
       "hanzi": "物",
       "content": {
-        "meaning": "thing; object; in 食物: food",
+        "meaning": "thing, object (食物); in 物业: property management",
         "pinyin": "wù",
         "jyutping": "mat6",
         "sentence": "物业说明天停水。",
@@ -17684,7 +17684,7 @@
     {
       "hanzi": "泥",
       "content": {
-        "meaning": "mud, clay; in 泥巴: mud",
+        "meaning": "mud, clay",
         "pinyin": "ní",
         "jyutping": "nai4",
         "sentence": "下雨了，路上全是泥，换双鞋吧。",
@@ -17744,7 +17744,7 @@
     {
       "hanzi": "居",
       "content": {
-        "meaning": "to reside; in 居住: to live",
+        "meaning": "to reside, live; in 邻居: neighbor",
         "pinyin": "jū",
         "jyutping": "geoi1",
         "sentence": "楼下邻居又来说太吵了。",
@@ -17784,7 +17784,7 @@
     {
       "hanzi": "剧",
       "content": {
-        "meaning": "theatrical work; in 电视剧: television drama",
+        "meaning": "drama, TV series (追剧, 电视剧)",
         "pinyin": "jù",
         "jyutping": "kek6",
         "sentence": "这部剧口碑不错，挺好看的。",
@@ -17964,7 +17964,7 @@
     {
       "hanzi": "护",
       "content": {
-        "meaning": "to protect; in 保护: to protect",
+        "meaning": "to protect (保护); in 护照: passport",
         "pinyin": "hù",
         "jyutping": "wu6",
         "sentence": "护照快过期了，得去换一本。",
@@ -17984,7 +17984,7 @@
     {
       "hanzi": "示",
       "content": {
-        "meaning": "to show, to reveal; in 展示: to show",
+        "meaning": "to show, indicate; in 显示: to display, show",
         "pinyin": "shì",
         "jyutping": "si6",
         "sentence": "手机上显示已经送到了。",
@@ -18044,7 +18044,7 @@
     {
       "hanzi": "视",
       "content": {
-        "meaning": "to look at; in 电视: television",
+        "meaning": "to look at, view; in 视频: video, video call",
         "pinyin": "shì",
         "jyutping": "si6",
         "sentence": "晚上给妈打个视频吧。",
@@ -18404,7 +18404,7 @@
     {
       "hanzi": "果",
       "content": {
-        "meaning": "fruit; result; in 水果: fruit",
+        "meaning": "result, outcome (结果, 如果) · fruit (水果)",
         "pinyin": "guǒ",
         "jyutping": "gwo2",
         "sentence": "结果他又没来，白等了。",
@@ -18844,7 +18844,7 @@
     {
       "hanzi": "妇",
       "content": {
-        "meaning": "woman; in 家庭主妇: housewife",
+        "meaning": "woman, married woman; in 孕妇: pregnant woman",
         "pinyin": "fù",
         "jyutping": "fu5",
         "sentence": "地铁上请给孕妇让座。",
@@ -18924,7 +18924,7 @@
     {
       "hanzi": "当",
       "content": {
-        "meaning": "to be, to act as; in 当时: at that time",
+        "meaning": "dāng: of course (当然) · dāng: work as, act as (当老师) · dàng: treat as (当真)",
         "pinyin": "dāng",
         "jyutping": "dong1",
         "sentence": "能帮我个忙吗？——当然可以！",
@@ -19424,7 +19424,7 @@
     {
       "hanzi": "确",
       "content": {
-        "meaning": "authenticated, solid; in 确实: indeed",
+        "meaning": "certain, true; in 确定: to be sure, confirm",
         "pinyin": "què",
         "jyutping": "kok3",
         "sentence": "你确定是明天出发吗？",
@@ -19564,7 +19564,7 @@
     {
       "hanzi": "席",
       "content": {
-        "meaning": "seat; place; banquet; as in 席位",
+        "meaning": "seat, banquet; in 缺席: absent",
         "pinyin": "xí",
         "jyutping": "zik6",
         "sentence": "今天的会他又缺席了。",
@@ -19944,7 +19944,7 @@
     {
       "hanzi": "还",
       "content": {
-        "meaning": "still; yet",
+        "meaning": "hái: still, yet, also (还有, 还是) · huán: return, pay back (还钱, 还书)",
         "pinyin": "hái",
         "jyutping": "waan4",
         "sentence": "我还有很多工作要做",
@@ -20384,7 +20384,7 @@
     {
       "hanzi": "单",
       "content": {
-        "meaning": "bill, list, single; in 简单: simple",
+        "meaning": "bill, order (买单, 点单) · list, form (菜单) · single, simple (简单, 单独)",
         "pinyin": "dān",
         "jyutping": "daan1",
         "sentence": "今天我买单，你们别客气。",
@@ -20444,7 +20444,7 @@
     {
       "hanzi": "佛",
       "content": {
-        "meaning": "Buddha; in 佛教: Buddhism",
+        "meaning": "Buddha (佛教) · laid-back, chill (佛系)",
         "pinyin": "fó",
         "jyutping": "fat6",
         "sentence": "他现在很佛系，什么都不争。",
@@ -20544,7 +20544,7 @@
     {
       "hanzi": "身",
       "content": {
-        "meaning": "body; in 身体: health",
+        "meaning": "body, health (身体) · identity (身份证) · oneself (身边, 亲自)",
         "pinyin": "shēn",
         "jyutping": "san1",
         "sentence": "带身份证了吗？",
@@ -20604,7 +20604,7 @@
     {
       "hanzi": "老",
       "content": {
-        "meaning": "old; in 老师: teacher",
+        "meaning": "old (老人) · always, constantly (老迟到) · familiar prefix (老板, 老婆, 老师)",
         "pinyin": "lǎo",
         "jyutping": "lou5",
         "sentence": "我的老师是中国人",
@@ -20664,7 +20664,7 @@
     {
       "hanzi": "与",
       "content": {
-        "meaning": "and; with; to participate in, as in 参与",
+        "meaning": "with, and (formal: 与你没关系); to participate in (参与)",
         "pinyin": "yǔ",
         "jyutping": "jyu5",
         "sentence": "这事与你没关系，别管了。",
@@ -20744,7 +20744,7 @@
     {
       "hanzi": "教",
       "content": {
-        "meaning": "to teach",
+        "meaning": "jiāo: teach (教中文) · jiào: education, classroom (教室, 教练)",
         "pinyin": "jiāo",
         "jyutping": "gaau3",
         "sentence": "老师在教我们说汉语",
@@ -20844,7 +20844,7 @@
     {
       "hanzi": "官",
       "content": {
-        "meaning": "government official; in 官员: official",
+        "meaning": "official; in 官网: official website",
         "pinyin": "guān",
         "jyutping": "gun1",
         "sentence": "去官网上买更便宜。",
@@ -21024,7 +21024,7 @@
     {
       "hanzi": "跳",
       "content": {
-        "meaning": "to jump; in 跳舞: to dance",
+        "meaning": "to jump (跳起来) · dance (跳舞) · switch jobs (跳槽)",
         "pinyin": "tiào",
         "jyutping": "tiu3",
         "sentence": "你真的要跳槽啊？",
@@ -21284,7 +21284,7 @@
     {
       "hanzi": "际",
       "content": {
-        "meaning": "border; edge; in 国际: international",
+        "meaning": "border, between; in 实际上: actually, in fact",
         "pinyin": "jì",
         "jyutping": "zai3",
         "sentence": "实际上，他根本没来。",
@@ -21324,7 +21324,7 @@
     {
       "hanzi": "院",
       "content": {
-        "meaning": "courtyard; institution; in 医院: hospital",
+        "meaning": "courtyard, institution; in 住院: be hospitalized",
         "pinyin": "yuàn",
         "jyutping": "jyun2",
         "sentence": "他住院了，我们去看看他吧。",
@@ -21484,7 +21484,7 @@
     {
       "hanzi": "空",
       "content": {
-        "meaning": "empty; air; sky",
+        "meaning": "kōng: empty, sky (空调, 空腹) · kòng: free time, spare (有空, 空间)",
         "pinyin": "kōng",
         "jyutping": "hung1",
         "sentence": "我的杯子现在是空的",
@@ -21584,7 +21584,7 @@
     {
       "hanzi": "兵",
       "content": {
-        "meaning": "soldiers; army; as in 士兵: soldier",
+        "meaning": "soldier; in 当兵: to serve in the army",
         "pinyin": "bīng",
         "jyutping": "bing1",
         "sentence": "他弟弟去当兵了。",
@@ -21664,7 +21664,7 @@
     {
       "hanzi": "维",
       "content": {
-        "meaning": "to preserve; to maintain; dimension; in 维持: maintain",
+        "meaning": "to maintain, preserve; in 维修: to repair, maintain",
         "pinyin": "wéi",
         "jyutping": "wai4",
         "sentence": "电梯坏了，在维修呢。",
@@ -21704,7 +21704,7 @@
     {
       "hanzi": "给",
       "content": {
-        "meaning": "to give; to; for",
+        "meaning": "give (给你) · for, to (给我发消息) · passive marker (给忘了)",
         "pinyin": "gěi",
         "jyutping": "kap1",
         "sentence": "请给我一杯热咖啡",
@@ -22004,7 +22004,7 @@
     {
       "hanzi": "系",
       "content": {
-        "meaning": "to connect; in 中文系: department",
+        "meaning": "xì: system, relation (关系, 联系, 佛系) · jì: tie, fasten (系鞋带)",
         "pinyin": "xì",
         "jyutping": "hai6",
         "sentence": "我是中文系的学生。",
@@ -22104,7 +22104,7 @@
     {
       "hanzi": "报",
       "content": {
-        "meaning": "to report; in 报纸: newspaper",
+        "meaning": "reimburse (报销) · report, sign up (报名, 报告) · newspaper (报纸)",
         "pinyin": "bào",
         "jyutping": "bou3",
         "sentence": "打车的钱能报销吗？",
@@ -22644,7 +22644,7 @@
     {
       "hanzi": "豆",
       "content": {
-        "meaning": "bean; in 豆浆: soy milk",
+        "meaning": "bean (豆浆); in 土豆: potato",
         "pinyin": "dòu",
         "jyutping": "dau2",
         "sentence": "土豆丝来一份，少放辣。",
@@ -22824,7 +22824,7 @@
     {
       "hanzi": "篮",
       "content": {
-        "meaning": "basket; in 投篮: to shoot a basket",
+        "meaning": "basket; in 篮球: basketball",
         "pinyin": "lán",
         "jyutping": "laam4",
         "sentence": "下班一起打篮球吗？",
@@ -22844,7 +22844,7 @@
     {
       "hanzi": "蓝",
       "content": {
-        "meaning": "blue; in 蓝色: blue color",
+        "meaning": "blue (蓝色); in 蓝牙: Bluetooth",
         "pinyin": "lán",
         "jyutping": "laam4",
         "sentence": "蓝牙连不上了。",
@@ -23024,7 +23024,7 @@
     {
       "hanzi": "眼",
       "content": {
-        "meaning": "eye; in 眼睛: eye",
+        "meaning": "eye (眼睛); in 眼镜: glasses",
         "pinyin": "yǎn",
         "jyutping": "ngaan5",
         "sentence": "我眼镜找不到了。",
@@ -23044,7 +23044,7 @@
     {
       "hanzi": "良",
       "content": {
-        "meaning": "good; kind; as in 善良",
+        "meaning": "good, fine (善良); in 良心: conscientious, fair",
         "pinyin": "liáng",
         "jyutping": "loeng4",
         "sentence": "这价格太良心了！",
@@ -23144,7 +23144,7 @@
     {
       "hanzi": "餐",
       "content": {
-        "meaning": "meal; in 西餐: Western food",
+        "meaning": "meal; in 点餐: to order food",
         "pinyin": "cān",
         "jyutping": "caan1",
         "sentence": "扫码点餐，付完钱就行。",
@@ -23164,7 +23164,7 @@
     {
       "hanzi": "馆",
       "content": {
-        "meaning": "building; establishment; in 图书馆: library",
+        "meaning": "building, shop; in 饭馆: restaurant",
         "pinyin": "guǎn",
         "jyutping": "gun2",
         "sentence": "那家饭馆排队的人太多了。",
@@ -23464,7 +23464,7 @@
     {
       "hanzi": "网",
       "content": {
-        "meaning": "net; network; in 上网: to go on the internet",
+        "meaning": "net, internet (网太慢, 上网)",
         "pinyin": "wǎng",
         "jyutping": "mong5",
         "sentence": "家里网太慢了，什么都打不开。",
@@ -23624,7 +23624,7 @@
     {
       "hanzi": "义",
       "content": {
-        "meaning": "justice; righteousness; in 义气: loyalty",
+        "meaning": "meaning, justice; in 意义: meaning, point",
         "pinyin": "yì",
         "jyutping": "ji6",
         "sentence": "这么做有什么意义啊？",
@@ -23644,7 +23644,7 @@
     {
       "hanzi": "议",
       "content": {
-        "meaning": "discuss; in 会议: meeting",
+        "meaning": "to discuss (会议); in 建议: to suggest",
         "pinyin": "yì",
         "jyutping": "ji5",
         "sentence": "我建议你早点去医院看看。",
@@ -23784,7 +23784,7 @@
     {
       "hanzi": "亲",
       "content": {
-        "meaning": "parent; relative; in 亲人: relatives",
+        "meaning": "parent, close; in 亲戚: relatives",
         "pinyin": "qīn",
         "jyutping": "can1",
         "sentence": "这周末家里来亲戚了。",
@@ -24004,7 +24004,7 @@
     {
       "hanzi": "术",
       "content": {
-        "meaning": "method; technique; art; as in 美术",
+        "meaning": "technique, art (美术); in 手术: surgery, operation",
         "pinyin": "shù",
         "jyutping": "seot6",
         "sentence": "我爸下周要做个小手术。",
@@ -24024,7 +24024,7 @@
     {
       "hanzi": "述",
       "content": {
-        "meaning": "to state, to tell; in 简述: briefly describe",
+        "meaning": "to state, narrate; in 讲述: to tell, recount",
         "pinyin": "shù",
         "jyutping": "seot6",
         "sentence": "这部电影讲述了一个真实的故事。",
@@ -24084,7 +24084,7 @@
     {
       "hanzi": "寒",
       "content": {
-        "meaning": "cold; chilly; as in 寒冷",
+        "meaning": "cold, winter; in 寒假: winter break",
         "pinyin": "hán",
         "jyutping": "hon4",
         "sentence": "听说寒假机票涨了不少。",
@@ -24144,7 +24144,7 @@
     {
       "hanzi": "麦",
       "content": {
-        "meaning": "wheat, barley; in 麦片: oat cereal",
+        "meaning": "wheat; in 麦当劳: McDonald's",
         "pinyin": "mài",
         "jyutping": "mak6",
         "sentence": "附近有麦当劳吗？",
@@ -24244,7 +24244,7 @@
     {
       "hanzi": "情",
       "content": {
-        "meaning": "feeling, emotion; in 心情: mood",
+        "meaning": "matter, thing (事情) · feeling, mood (心情, 感情) · situation (情况)",
         "pinyin": "qíng",
         "jyutping": "cing4",
         "sentence": "我有点事情，晚点回你。",
@@ -24364,7 +24364,7 @@
     {
       "hanzi": "表",
       "content": {
-        "meaning": "exterior surface; in 手表: watch",
+        "meaning": "form, chart (填表) · watch (手表) · express, show (表示, 表现)",
         "pinyin": "biǎo",
         "jyutping": "biu2",
         "sentence": "这张表填好交给我。",
@@ -24384,7 +24384,7 @@
     {
       "hanzi": "生",
       "content": {
-        "meaning": "to be born, life; in 大学生: university student",
+        "meaning": "birth, life (生日, 生活) · raw, unfamiliar (生鱼, 陌生) · student, Mr. (学生, 先生)",
         "pinyin": "shēng",
         "jyutping": "saang1",
         "sentence": "我是一个大学生",
@@ -24444,7 +24444,7 @@
     {
       "hanzi": "性",
       "content": {
-        "meaning": "nature; character; property; in 挑战性: challenging",
+        "meaning": "nature, gender; in 性格: personality",
         "pinyin": "xìng",
         "jyutping": "sing3",
         "sentence": "她性格挺好的，很好相处。",
@@ -24464,7 +24464,7 @@
     {
       "hanzi": "胜",
       "content": {
-        "meaning": "victory; success; to surpass; in 胜利: victory",
+        "meaning": "to win, victory (胜利)",
         "pinyin": "shèng",
         "jyutping": "saang1",
         "sentence": "中国队三比一胜了。",
@@ -24784,7 +24784,7 @@
     {
       "hanzi": "转",
       "content": {
-        "meaning": "to turn; to change direction",
+        "meaning": "zhuǎn: turn, transfer (转地铁, 转账, 右转) · zhuàn: spin, stroll (转一圈)",
         "pinyin": "zhuǎn",
         "jyutping": "zyun2",
         "sentence": "去机场得在东站转地铁。",
@@ -25084,7 +25084,7 @@
     {
       "hanzi": "西",
       "content": {
-        "meaning": "west; in 西瓜: watermelon",
+        "meaning": "west (西边) · thing, stuff (东西) · Western (西餐)",
         "pinyin": "xī",
         "jyutping": "sai1",
         "sentence": "你东西都收拾好了吗？",
@@ -25104,7 +25104,7 @@
     {
       "hanzi": "要",
       "content": {
-        "meaning": "to want, to need; will (future marker)",
+        "meaning": "want, need (要一杯) · going to, will (要下雨了) · important (重要)",
         "pinyin": "yào",
         "jyutping": "jiu3",
         "sentence": "要不要加冰？——不要，谢谢。",
@@ -25164,7 +25164,7 @@
     {
       "hanzi": "漂",
       "content": {
-        "meaning": "elegant; in 漂亮: pretty",
+        "meaning": "piào: pretty (漂亮) · piāo: float (漂流)",
         "pinyin": "piào",
         "jyutping": "piu1",
         "sentence": "她长得非常漂亮。",
@@ -25404,7 +25404,7 @@
     {
       "hanzi": "罪",
       "content": {
-        "meaning": "guilt, crime; in 受罪: to endure suffering",
+        "meaning": "crime, guilt; in 得罪: to offend",
         "pinyin": "zuì",
         "jyutping": "zeoi6",
         "sentence": "这话可能会得罪人。",
@@ -25464,7 +25464,7 @@
     {
       "hanzi": "候",
       "content": {
-        "meaning": "to wait; in 什么时候: what time",
+        "meaning": "time, season (小时候: when young) · to wait (等候)",
         "pinyin": "hòu",
         "jyutping": "hau6",
         "sentence": "我小时候最怕打针。",
@@ -25504,7 +25504,7 @@
     {
       "hanzi": "快",
       "content": {
-        "meaning": "rapid, quick",
+        "meaning": "fast, quick (快点) · soon, almost (快到了) · happy (快乐)",
         "pinyin": "kuài",
         "jyutping": "faai3",
         "sentence": "请你快一点，我们要迟到了。",
@@ -25564,7 +25564,7 @@
     {
       "hanzi": "干",
       "content": {
-        "meaning": "to work, to do",
+        "meaning": "gàn: do, work (干嘛, 干活) · gān: dry, clean (干净, 饼干)",
         "pinyin": "gàn",
         "jyutping": "gon1",
         "sentence": "你周末干嘛了？",
@@ -25724,7 +25724,7 @@
     {
       "hanzi": "途",
       "content": {
-        "meaning": "route; in 旅途: journey",
+        "meaning": "route, journey; in 长途: long-distance",
         "pinyin": "tú",
         "jyutping": "tou4",
         "sentence": "坐长途汽车要六个小时。",
@@ -25824,7 +25824,7 @@
     {
       "hanzi": "重",
       "content": {
-        "meaning": "heavy",
+        "meaning": "zhòng: heavy, important (重要, 体重) · chóng: again, repeat (重新, 重复)",
         "pinyin": "zhòng",
         "jyutping": "cung5",
         "sentence": "这个箱子非常重",
@@ -25884,7 +25884,7 @@
     {
       "hanzi": "痛",
       "content": {
-        "meaning": "pain; ache; as in 头痛",
+        "meaning": "pain, ache (肚子痛, 头痛)",
         "pinyin": "tòng",
         "jyutping": "tung3",
         "sentence": "肚子痛得厉害，帮我请个假吧。",
@@ -26064,7 +26064,7 @@
     {
       "hanzi": "发",
       "content": {
-        "meaning": "to send out; to issue; as in 发邮件",
+        "meaning": "send, post (发消息, 发邮件) · happen, develop (发生, 发展) · fà: hair (头发)",
         "pinyin": "fā",
         "jyutping": "faat3",
         "sentence": "我刚刚发了一封邮件。",
@@ -26104,7 +26104,7 @@
     {
       "hanzi": "形",
       "content": {
-        "meaning": "form; shape; in 形状: shape",
+        "meaning": "form, shape (形状); in 形容: to describe",
         "pinyin": "xíng",
         "jyutping": "jing4",
         "sentence": "那种感觉很难形容。",
@@ -26144,7 +26144,7 @@
     {
       "hanzi": "彩",
       "content": {
-        "meaning": "color; in 色彩: color",
+        "meaning": "color, variety; in 精彩: exciting, brilliant",
         "pinyin": "cǎi",
         "jyutping": "coi2",
         "sentence": "昨晚的球赛太精彩了！",
@@ -26384,7 +26384,7 @@
     {
       "hanzi": "齐",
       "content": {
-        "meaning": "neat; even; in 整齐: neat",
+        "meaning": "neat, complete; in 到齐: everyone has arrived",
         "pinyin": "qí",
         "jyutping": "cai4",
         "sentence": "人到齐了吗？——还差两个。",
@@ -26564,7 +26564,7 @@
     {
       "hanzi": "把",
       "content": {
-        "meaning": "to hold; handle; grammatical particle marking an object",
+        "meaning": "disposal marker (把门关上) · classifier for handheld things (一把伞)",
         "pinyin": "bǎ",
         "jyutping": "baa2",
         "sentence": "把手机给我，我帮你看看。",
@@ -26804,7 +26804,7 @@
     {
       "hanzi": "斯",
       "content": {
-        "meaning": "refined/gentle; phonetic in names; as in 斯文",
+        "meaning": "phonetic in 俄罗斯: Russia; refined (斯文)",
         "pinyin": "sī",
         "jyutping": "si1",
         "sentence": "俄罗斯冬天冷不冷？",
@@ -27644,7 +27644,7 @@
     {
       "hanzi": "都",
       "content": {
-        "meaning": "all; both",
+        "meaning": "dōu: all, both (都来了) · dōu: already, even (都十点了) · dū: capital (首都)",
         "pinyin": "dōu",
         "jyutping": "dou1",
         "sentence": "大家都到了，就差你了。",
@@ -27924,7 +27924,7 @@
     {
       "hanzi": "盘",
       "content": {
-        "meaning": "plate; dish; in 盘子: plate",
+        "meaning": "plate, dish (这盘鱼)",
         "pinyin": "pán",
         "jyutping": "pun4",
         "sentence": "这盘鱼是谁点的？",
@@ -28024,7 +28024,7 @@
     {
       "hanzi": "假",
       "content": {
-        "meaning": "fake, false",
+        "meaning": "jiǎ: fake, false (假的) · jià: holiday, leave (请假, 放假, 寒假)",
         "pinyin": "jiǎ",
         "jyutping": "gaa2",
         "sentence": "这个消息是真的还是假的",
@@ -28064,7 +28064,7 @@
     {
       "hanzi": "气",
       "content": {
-        "meaning": "gas, air; in 天气: weather",
+        "meaning": "air, gas (空气) · weather (天气) · polite (客气) · angry (生气)",
         "pinyin": "qì",
         "jyutping": "hei3",
         "sentence": "太麻烦你了！——客气什么啊。",
@@ -28104,7 +28104,7 @@
     {
       "hanzi": "面",
       "content": {
-        "meaning": "face, side; in 面条: noodles",
+        "meaning": "face, meet (见面) · noodles (面条) · side, surface (前面, 方面)",
         "pinyin": "miàn",
         "jyutping": "min6",
         "sentence": "明天在哪儿见面？",
@@ -28124,7 +28124,7 @@
     {
       "hanzi": "革",
       "content": {
-        "meaning": "animal hide, leather; in 改革: reform",
+        "meaning": "leather (人造革: faux leather) · reform (改革)",
         "pinyin": "gé",
         "jyutping": "gaak3",
         "sentence": "这包是真皮还是人造革？",
@@ -28384,7 +28384,7 @@
     {
       "hanzi": "播",
       "content": {
-        "meaning": "to sow, to spread; in 广播: broadcast",
+        "meaning": "to broadcast, spread; in 直播: livestream",
         "pinyin": "bō",
         "jyutping": "bo3",
         "sentence": "你看过他的直播吗？",
@@ -28544,7 +28544,7 @@
     {
       "hanzi": "长",
       "content": {
-        "meaning": "length, long",
+        "meaning": "cháng: long (好长, 长短) · zhǎng: grow, chief (长大, 校长)",
         "pinyin": "cháng",
         "jyutping": "coeng4",
         "sentence": "队排得好长啊，换一家吧。",
@@ -29324,7 +29324,7 @@
     {
       "hanzi": "辰",
       "content": {
-        "meaning": "5th earthly branch; in 星辰: stars",
+        "meaning": "time, celestial body; in 时辰: time of day, hour",
         "pinyin": "chén",
         "jyutping": "san4",
         "sentence": "这都什么时辰了，还不睡？",
@@ -29444,7 +29444,7 @@
     {
       "hanzi": "魔",
       "content": {
-        "meaning": "devil; in 魔术师: magician",
+        "meaning": "magic, devil; in 魔术: magic tricks",
         "pinyin": "mó",
         "jyutping": "mo1",
         "sentence": "他会变魔术，可厉害了。",
@@ -29664,7 +29664,7 @@
     {
       "hanzi": "电",
       "content": {
-        "meaning": "electricity; in 手机: power",
+        "meaning": "electricity, power (停电: power outage, 手机没电)",
         "pinyin": "diàn",
         "jyutping": "din6",
         "sentence": "停电了，空调也开不了。",
@@ -29924,7 +29924,7 @@
     {
       "hanzi": "牌",
       "content": {
-        "meaning": "signboard; playing card; in 扑克牌: poker cards",
+        "meaning": "brand (牌子) · card, signboard (扑克牌, 车牌)",
         "pinyin": "pái",
         "jyutping": "paai4",
         "sentence": "你这件衣服什么牌子的？",
@@ -31804,7 +31804,7 @@
     {
       "hanzi": "燃",
       "content": {
-        "meaning": "to burn; in 燃烧: burning",
+        "meaning": "to burn, fuel; in 燃气: natural gas",
         "pinyin": "rán",
         "jyutping": "jin4",
         "sentence": "燃气费交了没有？",
@@ -32444,7 +32444,7 @@
     {
       "hanzi": "轨",
       "content": {
-        "meaning": "course, path, track; in 铁轨: rail",
+        "meaning": "track, rail; in 正轨: the right track",
         "pinyin": "guǐ",
         "jyutping": "gwai2",
         "sentence": "一切都走上正轨了。",
@@ -33624,7 +33624,7 @@
     {
       "hanzi": "币",
       "content": {
-        "meaning": "money, currency; in 货币: currency",
+        "meaning": "currency, coin; in 人民币: RMB",
         "pinyin": "bì",
         "jyutping": "bai6",
         "sentence": "这里能用人民币吗？",
@@ -34244,7 +34244,7 @@
     {
       "hanzi": "敏",
       "content": {
-        "meaning": "quick/sharp; as in 敏感: sensitive",
+        "meaning": "sensitive (敏感); in 过敏: allergic",
         "pinyin": "mǐn",
         "jyutping": "man5",
         "sentence": "我对海鲜过敏，这个不能吃。",
@@ -34564,7 +34564,7 @@
     {
       "hanzi": "芳",
       "content": {
-        "meaning": "fragrant; in 芬芳: fragrant",
+        "meaning": "fragrant; common in female names (小芳)",
         "pinyin": "fāng",
         "jyutping": "fong1",
         "sentence": "小芳是我同事，人挺好的。",
@@ -35064,7 +35064,7 @@
     {
       "hanzi": "肠",
       "content": {
-        "meaning": "intestines; in 香肠: sausage",
+        "meaning": "intestines, sausage; in 肠胃: stomach and digestion",
         "pinyin": "cháng",
         "jyutping": "coeng4",
         "sentence": "我肠胃不好，不吃辣的。",
@@ -36664,7 +36664,7 @@
     {
       "hanzi": "拓",
       "content": {
-        "meaning": "to expand; in 开拓: to develop",
+        "meaning": "to expand, open up; in 拓展: to expand",
         "pinyin": "tuò",
         "jyutping": "tok3",
         "sentence": "公司想拓展南方的市场。",
@@ -36924,7 +36924,7 @@
     {
       "hanzi": "挑",
       "content": {
-        "meaning": "to carry on a shoulder pole; to choose",
+        "meaning": "tiāo: pick, choose (挑礼物) · tiǎo: provoke, challenge (挑衅, 挑战)",
         "pinyin": "tiāo",
         "jyutping": "tiu1",
         "sentence": "我不想挑这个红色的",
@@ -37824,7 +37824,7 @@
     {
       "hanzi": "歧",
       "content": {
-        "meaning": "divergent; in 歧视: discrimination",
+        "meaning": "divergent, fork; in 分歧: disagreement, divergence",
         "pinyin": "qí",
         "jyutping": "kei4",
         "sentence": "在买房的事上，我们有分歧。",
@@ -39244,7 +39244,7 @@
     {
       "hanzi": "歼",
       "content": {
-        "meaning": "to annihilate; in 歼灭: to annihilate",
+        "meaning": "to annihilate; in 歼二十: J-20 fighter jet",
         "pinyin": "jiān",
         "jyutping": "cim1",
         "sentence": "你看了歼二十的视频吗？",
@@ -39844,7 +39844,7 @@
     {
       "hanzi": "征",
       "content": {
-        "meaning": "journey; in 特征: characteristic",
+        "meaning": "to seek, levy (征求: solicit) · characteristic (特征)",
         "pinyin": "zhēng",
         "jyutping": "zing1",
         "sentence": "我想征求一下你的意见。",
@@ -40304,7 +40304,7 @@
     {
       "hanzi": "秘",
       "content": {
-        "meaning": "secret; in 秘书: secretary",
+        "meaning": "secret, mysterious (神秘, 秘密)",
         "pinyin": "mì",
         "jyutping": "bei3",
         "sentence": "这件事非常神秘",
@@ -41784,7 +41784,7 @@
     {
       "hanzi": "悠",
       "content": {
-        "meaning": "leisurely; in 悠闲: leisurely",
+        "meaning": "leisurely, unhurried; in 慢悠悠: unhurriedly",
         "pinyin": "yōu",
         "jyutping": "jau4",
         "sentence": "他慢悠悠的，一点也不急。",
@@ -42004,7 +42004,7 @@
     {
       "hanzi": "荷",
       "content": {
-        "meaning": "lotus; in 荷兰: Holland",
+        "meaning": "lotus (荷花); Holland (荷兰)",
         "pinyin": "hé",
         "jyutping": "ho4",
         "sentence": "池塘里有几朵荷花。",
@@ -44464,7 +44464,7 @@
     {
       "hanzi": "筝",
       "content": {
-        "meaning": "guzheng; in 古筝: guzheng zither",
+        "meaning": "kite (风筝) · guzheng zither (古筝)",
         "pinyin": "zhēng",
         "jyutping": "zang1",
         "sentence": "周末带孩子去放风筝吧。",
@@ -44704,7 +44704,7 @@
     {
       "hanzi": "遭",
       "content": {
-        "meaning": "to suffer; to encounter misfortune; as in 遭遇",
+        "meaning": "to suffer, encounter; in 遭罪: to endure hardship",
         "pinyin": "zāo",
         "jyutping": "zou1",
         "sentence": "坐了十个小时硬座，太遭罪了。",
@@ -44844,7 +44844,7 @@
     {
       "hanzi": "猎",
       "content": {
-        "meaning": "hunting; as in 猎豹: cheetah",
+        "meaning": "hunting; in 猎头: headhunter, recruiter",
         "pinyin": "liè",
         "jyutping": "lip6",
         "sentence": "有猎头找我跳槽。",
@@ -45024,7 +45024,7 @@
     {
       "hanzi": "芝",
       "content": {
-        "meaning": "Zoysia pungens; in 芝麻: sesame",
+        "meaning": "sesame (芝麻); phonetic in 芝士: cheese",
         "pinyin": "zhī",
         "jyutping": "zi1",
         "sentence": "芝士蛋糕还有吗？",
@@ -45284,7 +45284,7 @@
     {
       "hanzi": "览",
       "content": {
-        "meaning": "to view; in 浏览: to browse",
+        "meaning": "to view, look over; in 展览: exhibition",
         "pinyin": "lǎn",
         "jyutping": "laam5",
         "sentence": "展览到下个月底结束。",
@@ -46684,7 +46684,7 @@
     {
       "hanzi": "操",
       "content": {
-        "meaning": "to grasp, to operate; in 做操: to do exercises",
+        "meaning": "to handle, worry (操心: worry) · exercise (做操)",
         "pinyin": "cāo",
         "jyutping": "cou1",
         "sentence": "别为我操心了，我挺好的。",
@@ -47004,7 +47004,7 @@
     {
       "hanzi": "融",
       "content": {
-        "meaning": "to melt, to blend; in 融入: to integrate",
+        "meaning": "to melt, blend; in 金融: finance",
         "pinyin": "róng",
         "jyutping": "jung4",
         "sentence": "他是做金融的。",
@@ -47624,7 +47624,7 @@
     {
       "hanzi": "缔",
       "content": {
-        "meaning": "closely joined; in 缔结: to establish",
+        "meaning": "to establish, ban; in 取缔: to ban, shut down",
         "pinyin": "dì",
         "jyutping": "dai3",
         "sentence": "路边摊被取缔了。",
@@ -47904,7 +47904,7 @@
     {
       "hanzi": "暖",
       "content": {
-        "meaning": "warm; in 暖和: warm",
+        "meaning": "warm (暖和); in 暖气: heating",
         "pinyin": "nuǎn",
         "jyutping": "nyun5",
         "sentence": "暖气开了吗？屋里好冷。",
@@ -47924,7 +47924,7 @@
     {
       "hanzi": "援",
       "content": {
-        "meaning": "to help; in 援助: aid",
+        "meaning": "to help, support; in 支援: to assist, back up",
         "pinyin": "yuán",
         "jyutping": "wun4",
         "sentence": "人手不够，能来支援一下吗？",
@@ -48124,7 +48124,7 @@
     {
       "hanzi": "劲",
       "content": {
-        "meaning": "strength; energy; as in 有劲儿: to have strength",
+        "meaning": "strength, energy; in 没劲儿: have no strength / boring",
         "pinyin": "jìn",
         "jyutping": "ging6",
         "sentence": "这瓶盖太紧，我没劲儿拧开。",
@@ -48364,7 +48364,7 @@
     {
       "hanzi": "螺",
       "content": {
-        "meaning": "spiral shell; snail; in 螺蛳粉: snail rice noodles",
+        "meaning": "spiral, snail; in 螺丝刀: screwdriver",
         "pinyin": "luó",
         "jyutping": "lo4",
         "sentence": "有螺丝刀吗？借我用一下。",
@@ -48704,7 +48704,7 @@
     {
       "hanzi": "凝",
       "content": {
-        "meaning": "to stare/gaze; as in 凝视",
+        "meaning": "to congeal, solidify (凝固) · to gaze (凝视)",
         "pinyin": "níng",
         "jyutping": "jing4",
         "sentence": "汤凉了，上面的油都凝固了。",
@@ -49284,7 +49284,7 @@
     {
       "hanzi": "酱",
       "content": {
-        "meaning": "sauce; paste; jam; as in 果酱",
+        "meaning": "sauce, paste; in 酱油: soy sauce",
         "pinyin": "jiàng",
         "jyutping": "zoeng3",
         "sentence": "酱油没了，下楼买一瓶。",
@@ -49664,7 +49664,7 @@
     {
       "hanzi": "盟",
       "content": {
-        "meaning": "oath, pledge; in 联盟: alliance",
+        "meaning": "alliance; in 加盟: to franchise, join",
         "pinyin": "méng",
         "jyutping": "mang4",
         "sentence": "这家奶茶店是加盟的。",
@@ -49684,7 +49684,7 @@
     {
       "hanzi": "孟",
       "content": {
-        "meaning": "first month of a season, eldest; in 孟先生: Mr. Meng",
+        "meaning": "surname Meng (孟总: Director Meng); eldest",
         "pinyin": "Mèng",
         "jyutping": "maang6",
         "sentence": "孟总出差了，下周一回来。",
@@ -50244,7 +50244,7 @@
     {
       "hanzi": "朗",
       "content": {
-        "meaning": "clear; bright; in 晴朗: bright",
+        "meaning": "clear, bright; in 开朗: outgoing, cheerful",
         "pinyin": "lǎng",
         "jyutping": "long5",
         "sentence": "她性格很开朗，大家都喜欢她。",
@@ -50464,7 +50464,7 @@
     {
       "hanzi": "饼",
       "content": {
-        "meaning": "round flat cake; in 大饼: flatbread",
+        "meaning": "flatbread, pancake; in 煎饼: savory crepe",
         "pinyin": "bǐng",
         "jyutping": "beng2",
         "sentence": "来个煎饼，加个蛋。",
@@ -50884,7 +50884,7 @@
     {
       "hanzi": "纯",
       "content": {
-        "meaning": "pure; in 纯净水: pure water",
+        "meaning": "pure; in 纯棉: pure cotton",
         "pinyin": "chún",
         "jyutping": "seon4",
         "sentence": "这是纯棉的吗？",
@@ -51684,7 +51684,7 @@
     {
       "hanzi": "缝",
       "content": {
-        "meaning": "to sew; to stitch; as in 缝补",
+        "meaning": "féng: to sew, stitch · fèng: crack, seam",
         "pinyin": "féng",
         "jyutping": "fung4",
         "sentence": "我把衣服上的洞缝好了。",
@@ -51844,7 +51844,7 @@
     {
       "hanzi": "韩",
       "content": {
-        "meaning": "Han state; in 韩国: Korea",
+        "meaning": "Korea, Korean (韩国, 韩剧)",
         "pinyin": "Hán",
         "jyutping": "hon4",
         "sentence": "你最近在追什么韩剧？",
@@ -52744,7 +52744,7 @@
     {
       "hanzi": "肝",
       "content": {
-        "meaning": "liver; as in 肝脏",
+        "meaning": "liver",
         "pinyin": "gān",
         "jyutping": "gon1",
         "sentence": "熬夜对肝不好。",
@@ -53304,7 +53304,7 @@
     {
       "hanzi": "疲",
       "content": {
-        "meaning": "weary; exhausted; as in 疲惫",
+        "meaning": "weary, exhausted; in 疲劳: fatigued, worn out",
         "pinyin": "pí",
         "jyutping": "pei4",
         "sentence": "最近总觉得很疲劳。",
@@ -53924,7 +53924,7 @@
     {
       "hanzi": "拨",
       "content": {
-        "meaning": "to dial; to move aside; as in 拨号",
+        "meaning": "to dial (拨打); to push aside",
         "pinyin": "bō",
         "jyutping": "but6",
         "sentence": "有事请拨打这个电话。",
@@ -55004,7 +55004,7 @@
     {
       "hanzi": "桑",
       "content": {
-        "meaning": "mulberry tree; in 桑葚: mulberry fruit",
+        "meaning": "mulberry; phonetic in 桑拿: sauna",
         "pinyin": "sāng",
         "jyutping": "song1",
         "sentence": "下班一起去蒸桑拿吧？",
@@ -55844,7 +55844,7 @@
     {
       "hanzi": "薄",
       "content": {
-        "meaning": "thin/light; as in 薄外套: thin jacket",
+        "meaning": "báo: thin, light (太薄了) · bó: weak, slight (薄弱)",
         "pinyin": "báo",
         "jyutping": "bok6",
         "sentence": "这件外套太薄了，穿着很冷。",
@@ -56124,7 +56124,7 @@
     {
       "hanzi": "邮",
       "content": {
-        "meaning": "post, mail; in 邮局: post office",
+        "meaning": "mail, shipping (包邮: free shipping, 邮局: post office)",
         "pinyin": "yóu",
         "jyutping": "jau4",
         "sentence": "买两件包邮吗？",
@@ -57044,7 +57044,7 @@
     {
       "hanzi": "畏",
       "content": {
-        "meaning": "to fear; as in 畏高: afraid of heights",
+        "meaning": "to fear, shrink from; in 畏难: afraid of difficulty",
         "pinyin": "wèi",
         "jyutping": "wai3",
         "sentence": "遇到困难别畏难，先试试看。",
@@ -57664,7 +57664,7 @@
     {
       "hanzi": "淘",
       "content": {
-        "meaning": "to wash, to clean out; in 淘东西: to hunt for things",
+        "meaning": "to wash, hunt for bargains; in 淘宝: Taobao",
         "pinyin": "táo",
         "jyutping": "tou4",
         "sentence": "这件是在淘宝上买的。",
@@ -57784,7 +57784,7 @@
     {
       "hanzi": "馋",
       "content": {
-        "meaning": "to crave; greedy for food; as in 嘴馋",
+        "meaning": "to crave food, greedy for",
         "pinyin": "chán",
         "jyutping": "caam4",
         "sentence": "我看到蛋糕就馋了。",
@@ -57944,7 +57944,7 @@
     {
       "hanzi": "驰",
       "content": {
-        "meaning": "to run fast, to gallop; in 驰骋: to gallop",
+        "meaning": "to speed, gallop; in 奔驰: Mercedes-Benz",
         "pinyin": "chí",
         "jyutping": "ci4",
         "sentence": "他新买了一辆奔驰。",
@@ -58424,7 +58424,7 @@
     {
       "hanzi": "郑",
       "content": {
-        "meaning": "Zheng state; in 郑明: Zheng (surname)",
+        "meaning": "surname Zheng; in 郑州: Zhengzhou",
         "pinyin": "Zhèng",
         "jyutping": "zeng6",
         "sentence": "下周我要去郑州出差。",
@@ -58444,7 +58444,7 @@
     {
       "hanzi": "掷",
       "content": {
-        "meaning": "to throw/toss; as in 投掷",
+        "meaning": "to throw, toss",
         "pinyin": "zhì",
         "jyutping": "zaak6",
         "sentence": "请不要从楼上掷东西。",
@@ -59004,7 +59004,7 @@
     {
       "hanzi": "迹",
       "content": {
-        "meaning": "trace/mark; as in 痕迹",
+        "meaning": "trace, mark (痕迹); in 奇迹: miracle",
         "pinyin": "jì",
         "jyutping": "zik1",
         "sentence": "能找回钱包，真是奇迹。",
@@ -59864,7 +59864,7 @@
     {
       "hanzi": "萄",
       "content": {
-        "meaning": "grape; as in 葡萄汁: grape juice",
+        "meaning": "in 葡萄: grape",
         "pinyin": "táo",
         "jyutping": "tou4",
         "sentence": "这串葡萄挺甜的，没籽。",
@@ -60024,7 +60024,7 @@
     {
       "hanzi": "潘",
       "content": {
-        "meaning": "surname; in 潘小明: Pan Xiaoming",
+        "meaning": "surname Pan (潘总)",
         "pinyin": "Pān",
         "jyutping": "pun1",
         "sentence": "潘总下午三点到。",
