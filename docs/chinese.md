@@ -4,7 +4,7 @@ Run `uv run anki chinese <command> --help` for full options.
 
 ## Cards and rebuilds
 
-Edit canonical card content in `data/chinese/source/characters.json` via `card`, then rebuild:
+Edit canonical card content in `data/chinese/source/characters.json` via `card`, then rebuild. Example sentences follow [Example sentences](chinese-sentences.md).
 
 ```bash
 uv run anki chinese card show 水
