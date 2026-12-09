@@ -13,6 +13,7 @@ def run_sync(
     *,
     dry_run: bool = False,
     audio_limit: int | None = None,
+    push: bool = False,
 ) -> None:
     deck_output = runtime.deck_output_dir / "chinese_rsh.apkg"
     plan = plan_sync(
@@ -23,6 +24,11 @@ def run_sync(
     )
     if plan.up_to_date:
         runtime.console.print("[green]Everything is up to date.[/green]")
+        if push and not dry_run and deck_output.exists():
+            runtime.push_deck(deck_output)
+            runtime.console.print(
+                "[green]Imported into Anki Desktop and synced to AnkiWeb.[/green]"
+            )
         return
 
     runtime.console.print(
@@ -36,7 +42,7 @@ def run_sync(
     if plan.audio_needed:
         run_audio(runtime, limit=audio_limit)
     if plan.build_needed or plan.audio_needed:
-        run_build(runtime)
+        run_build(runtime, push=push)
 
 
 def register(app: typer.Typer, runtime: AppRuntime) -> None:
@@ -46,6 +52,9 @@ def register(app: typer.Typer, runtime: AppRuntime) -> None:
         audio_limit: int | None = typer.Option(
             None, "--audio-limit", help="Limit sentence audio clips generated."
         ),
+        push: bool = typer.Option(
+            False, "--push", help="Import the built .apkg into Anki Desktop and sync AnkiWeb."
+        ),
     ) -> None:
         """Run any needed sentence audio and deck build stages."""
-        run_sync(runtime, dry_run=dry_run, audio_limit=audio_limit)
+        run_sync(runtime, dry_run=dry_run, audio_limit=audio_limit, push=push)
