@@ -7,11 +7,21 @@ from anki_chinese.config import CANONICAL_SOURCE_PATH
 from anki_chinese.notes.source import CharacterSourceStore
 
 HANZI = re.compile(r"[\u4e00-\u9fff]")
+PINYIN_SPLIT = re.compile(r"[/,;，、\s]+")
+PINYIN_TOKEN = re.compile(r"[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+")
+TONE_STRIP = str.maketrans(
+    "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ",
+    "aaaaeeeeiiiioooouuuuvvvv",
+)
 
 
 @pytest.fixture(scope="module")
-def sentences() -> dict[str, str]:
-    notes = CharacterSourceStore(CANONICAL_SOURCE_PATH).load()
+def notes():
+    return CharacterSourceStore(CANONICAL_SOURCE_PATH).load()
+
+
+@pytest.fixture(scope="module")
+def sentences(notes) -> dict[str, str]:
     return {note.hanzi: "".join(HANZI.findall(note.sentence)) for note in notes}
 
 
@@ -53,3 +63,17 @@ def test_no_opening_is_overused(sentences: dict[str, str]) -> None:
 def test_at_most_a_third_start_with_wo(sentences: dict[str, str]) -> None:
     starting = sum(text.startswith("我") for text in sentences.values())
     assert starting <= len(sentences) / 3
+
+
+def test_each_sentence_matches_card_pinyin(notes) -> None:
+    mismatches = []
+    for note in notes:
+        readings = [r for r in PINYIN_SPLIT.split(note.pinyin.strip().lower()) if r]
+        sent_py = note.sentence_pinyin.lower()
+        if not readings or any(r in sent_py for r in readings):
+            continue
+        neutrals = [r.replace("ü", "v").translate(TONE_STRIP) for r in readings]
+        tokens = set(PINYIN_TOKEN.findall(sent_py))
+        if not any(token.endswith(n) for token in tokens for n in neutrals):
+            mismatches.append((note.hanzi, note.pinyin, note.sentence, note.sentence_pinyin))
+    assert mismatches == []

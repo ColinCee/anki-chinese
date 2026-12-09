@@ -87,9 +87,9 @@
         "meaning": "five; 5",
         "pinyin": "wǔ",
         "jyutping": "ng5",
-        "sentence": "五点下班，门口见。",
-        "sentence_pinyin": "wǔ diǎn xià bān, mén kǒu jiàn.",
-        "sentence_english": "I finish work at five. See you at the entrance.",
+        "sentence": "等我五分钟，马上下来。",
+        "sentence_pinyin": "děng wǒ wǔ fēn zhōng, mǎ shàng xià lái.",
+        "sentence_english": "Give me five minutes, I'll be right down.",
         "stroke_order": "<img src=\"4e94.gif\" />",
         "story": ""
       },
@@ -127,9 +127,9 @@
         "meaning": "seven; 7",
         "pinyin": "qī",
         "jyutping": "cat1",
-        "sentence": "七点半在门口见吧。",
-        "sentence_pinyin": "qī diǎn bàn zài mén kǒu jiàn ba.",
-        "sentence_english": "Let's meet at the entrance at seven thirty.",
+        "sentence": "这双鞋打七折，挺划算的。",
+        "sentence_pinyin": "zhè shuāng xié dǎ qī zhé, tǐng huá suàn de.",
+        "sentence_english": "These shoes are 30% off, pretty good deal.",
         "stroke_order": "<img src=\"4e03.gif\" />",
         "story": ""
       },
@@ -587,9 +587,9 @@
         "meaning": "dawn; day; in 元旦: New Year's Day",
         "pinyin": "dàn",
         "jyutping": "daan3",
-        "sentence": "元旦你有什么安排？",
-        "sentence_pinyin": "yuán dàn nǐ yǒu shén me ān pái?",
-        "sentence_english": "Any plans for New Year's Day?",
+        "sentence": "元旦放三天假，咱们出去玩吧。",
+        "sentence_pinyin": "yuán dàn fàng sān tiān jià, zán men chū qù wán ba.",
+        "sentence_english": "We get three days off for New Year's — let's go somewhere.",
         "stroke_order": "<img src=\"65e6.gif\" />",
         "story": "<b>Dan</b>iel Craig sees the <b>dawn</b> sun through your <b>front door</b> glass."
       },
@@ -947,9 +947,9 @@
         "meaning": "outstanding; excellent; as in 卓越",
         "pinyin": "zhuó",
         "jyutping": "coek3",
-        "sentence": "卓别林的电影你看过吗？",
-        "sentence_pinyin": "zhuó bié lín de diàn yǐng nǐ kàn guò ma?",
-        "sentence_english": "Have you seen any Charlie Chaplin films?",
+        "sentence": "这支团队的表现一直很卓越。",
+        "sentence_pinyin": "zhè zhī tuán duì de biǎo xiàn yī zhí hěn zhuó yuè.",
+        "sentence_english": "This team's performance has always been outstanding.",
         "stroke_order": "<img src=\"5353.gif\" />",
         "story": "You are walking <b>Up the Stairs</b> (2nd tone) when you see the <b>Joker</b> (<i>zhuó</i>) at the top. He is dressed in an <b>Eminent</b>, royal tuxedo. He is holding an <b>Early</b> morning newspaper in one hand and a magical <b>Wand</b> in the other, performing a high-society magic trick."
       },
@@ -3604,8 +3604,8 @@
     {
       "hanzi": "埋",
       "content": {
-        "meaning": "to bury",
-        "pinyin": "mái",
+        "meaning": "to bury (mái); in 埋怨 (mányuàn): to complain",
+        "pinyin": "mái / mán",
         "jyutping": "maai4",
         "sentence": "别老埋怨了，先想办法吧。",
         "sentence_pinyin": "bié lǎo mán yuàn le, xiān xiǎng bàn fǎ ba.",
@@ -4444,7 +4444,7 @@
     {
       "hanzi": "李",
       "content": {
-        "meaning": "plum; surname",
+        "meaning": "plum; surname; in 行李 (xíngli): luggage",
         "pinyin": "Lǐ",
         "jyutping": "lei5",
         "sentence": "行李箱放后备箱吧。",
@@ -8147,9 +8147,9 @@
         "meaning": "peasant, to farm; in 农民: farmer",
         "pinyin": "nóng",
         "jyutping": "nung4",
-        "sentence": "农历新年你回老家吗？",
-        "sentence_pinyin": "nóng lì xīn nián nǐ huí lǎo jiā ma?",
-        "sentence_english": "Are you going back to your hometown for Lunar New Year?",
+        "sentence": "周末去农贸市场买点新鲜菜吧。",
+        "sentence_pinyin": "zhōu mò qù nóng mào shì chǎng mǎi diǎn xīn xiān cài ba.",
+        "sentence_english": "Let's go to the farmers' market this weekend for some fresh groceries.",
         "stroke_order": "<img src=\"519c.gif\" />",
         "story": ""
       },
@@ -10927,9 +10927,9 @@
         "meaning": "to trap; sleepy",
         "pinyin": "kùn",
         "jyutping": "kwan3",
-        "sentence": "好困啊，昨晚没睡好。",
-        "sentence_pinyin": "hǎo kùn a, zuó wǎn méi shuì hǎo.",
-        "sentence_english": "I'm so sleepy. I didn't sleep well last night.",
+        "sentence": "中午不睡一会儿，下午太困了。",
+        "sentence_pinyin": "zhōng wǔ bù shuì yī huìr, xià wǔ tài kùn le.",
+        "sentence_english": "If I don't nap at noon, I'm way too sleepy in the afternoon.",
         "stroke_order": "<img src=\"56f0.gif\" />",
         "story": ""
       },
@@ -12927,9 +12927,9 @@
         "meaning": "have not, not",
         "pinyin": "méi",
         "jyutping": "mut6",
-        "sentence": "不好意思，让你久等了。——没事，我也刚到。",
-        "sentence_pinyin": "bù hǎo yì si, ràng nǐ jiǔ děng le. —— méi shì, wǒ yě gāng dào.",
-        "sentence_english": "Sorry to keep you waiting. — No problem, I just got here too.",
+        "sentence": "手机没电了，借我充一下。",
+        "sentence_pinyin": "shǒu jī méi diàn le, jiè wǒ chōng yī xià.",
+        "sentence_english": "My phone's dead, can I borrow a charger?",
         "stroke_order": "<img src=\"6ca1.gif\" />",
         "story": ""
       },
@@ -14164,7 +14164,7 @@
     {
       "hanzi": "婆",
       "content": {
-        "meaning": "grandmother; in 外婆: maternal grandmother",
+        "meaning": "grandmother (外婆); in 老婆 (lǎopo): wife",
         "pinyin": "pó",
         "jyutping": "po4",
         "sentence": "周六去看电影？——我得问问我老婆。",
@@ -16607,9 +16607,9 @@
         "meaning": "magnificent; Chinese, as in 中华",
         "pinyin": "huá",
         "jyutping": "waa4",
-        "sentence": "他用的是华为手机吧？",
-        "sentence_pinyin": "tā yòng de shì huá wéi shǒu jī ba?",
-        "sentence_english": "He uses a Huawei phone, right?",
+        "sentence": "那家酒店装修得太豪华了。",
+        "sentence_pinyin": "nà jiā jiǔ diàn zhuāng xiū de tài háo huá le.",
+        "sentence_english": "That hotel's decor is super luxurious.",
         "stroke_order": "<img src=\"534e.gif\" />",
         "story": ""
       },
@@ -17787,9 +17787,9 @@
         "meaning": "theatrical work; in 电视剧: television drama",
         "pinyin": "jù",
         "jyutping": "kek6",
-        "sentence": "最近在追什么剧？",
-        "sentence_pinyin": "zuì jìn zài zhuī shén me jù?",
-        "sentence_english": "What show are you watching these days?",
+        "sentence": "这部剧口碑不错，挺好看的。",
+        "sentence_pinyin": "zhè bù jù kǒu bēi bù cuò, tǐng hǎo kàn de.",
+        "sentence_english": "This show has great reviews, it's really good.",
         "stroke_order": "<img src=\"5267.gif\" />",
         "story": ""
       },
@@ -17884,8 +17884,8 @@
     {
       "hanzi": "尽",
       "content": {
-        "meaning": "to use up; as much as possible, as in 尽情",
-        "pinyin": "jìn",
+        "meaning": "to use up; as much as possible, as in 尽量 (jǐnliàng) or 尽情 (jìnqíng)",
+        "pinyin": "jìn / jǐn",
         "jyutping": "zeon6",
         "sentence": "明天能到吗？——我尽量吧。",
         "sentence_pinyin": "míng tiān néng dào ma? —— wǒ jǐn liàng ba.",
@@ -19524,8 +19524,8 @@
     {
       "hanzi": "撒",
       "content": {
-        "meaning": "to scatter, to sprinkle, to spill",
-        "pinyin": "sǎ",
+        "meaning": "to let go; in 撒谎 (sāhuǎng): to lie; to scatter, to spill (sǎ)",
+        "pinyin": "sā / sǎ",
         "jyutping": "saat3",
         "sentence": "别撒谎了，我都看见了。",
         "sentence_pinyin": "bié sā huǎng le, wǒ dōu kàn jiàn le.",
@@ -20785,7 +20785,7 @@
       "hanzi": "著",
       "content": {
         "meaning": "notable; to write; as in 著名 or 原著; traditional form of 着",
-        "pinyin": "zhe",
+        "pinyin": "zhù",
         "jyutping": "zoek6",
         "sentence": "听说这是本地著名的小吃。",
         "sentence_pinyin": "tīng shuō zhè shì běn dì zhù míng de xiǎo chī.",
@@ -22084,12 +22084,12 @@
     {
       "hanzi": "服",
       "content": {
-        "meaning": "to serve; in 衣服: clothes",
-        "pinyin": "fu",
+        "meaning": "to serve; in 服务员: waiter/staff; in 衣服 (fu): clothes; in 舒服 (fu): comfortable",
+        "pinyin": "fú",
         "jyutping": "fuk6",
-        "sentence": "服务员，再来一瓶水。",
-        "sentence_pinyin": "fú wù yuán, zài lái yī píng shuǐ.",
-        "sentence_english": "Excuse me, another bottle of water, please.",
+        "sentence": "这双鞋穿着特别舒服。",
+        "sentence_pinyin": "zhè shuāng xié chuān zhe tè bié shū fu.",
+        "sentence_english": "These shoes are super comfortable to wear.",
         "stroke_order": "<img src=\"670d.gif\" />",
         "story": ""
       },
@@ -24087,9 +24087,9 @@
         "meaning": "cold; chilly; as in 寒冷",
         "pinyin": "hán",
         "jyutping": "hon4",
-        "sentence": "寒假你回老家吗？",
-        "sentence_pinyin": "hán jià nǐ huí lǎo jiā ma?",
-        "sentence_english": "Are you going back to your hometown for winter break?",
+        "sentence": "听说寒假机票涨了不少。",
+        "sentence_pinyin": "tīng shuō hán jià jī piào zhǎng le bù shǎo.",
+        "sentence_english": "I heard flights for winter break have gone up quite a bit.",
         "stroke_order": "<img src=\"5bd2.gif\" />",
         "story": ""
       },
@@ -24787,9 +24787,9 @@
         "meaning": "to turn; to change direction",
         "pinyin": "zhuǎn",
         "jyutping": "zyun2",
-        "sentence": "钱我微信转给你吧。",
-        "sentence_pinyin": "qián wǒ wēi xìn zhuǎn gěi nǐ ba.",
-        "sentence_english": "I'll send you the money on WeChat.",
+        "sentence": "去机场得在东站转地铁。",
+        "sentence_pinyin": "qù jī chǎng děi zài dōng zhàn zhuǎn dì tiě.",
+        "sentence_english": "To get to the airport you have to transfer to the subway at East Station.",
         "stroke_order": "<img src=\"8f6c.gif\" />",
         "story": ""
       },
@@ -26727,9 +26727,9 @@
         "meaning": "his; her; its; their; that; in 其实: actually",
         "pinyin": "qí",
         "jyutping": "kei4",
-        "sentence": "还要其他的吗？——不用了，就这些。",
-        "sentence_pinyin": "hái yào qí tā de ma? —— bù yòng le, jiù zhè xiē.",
-        "sentence_english": "Anything else? — No thanks, that's all.",
+        "sentence": "其实这事没你想的那么难。",
+        "sentence_pinyin": "qí shí zhè shì méi nǐ xiǎng de nà me nán.",
+        "sentence_english": "Actually, it's not as hard as you think.",
         "stroke_order": "<img src=\"5176.gif\" />",
         "story": ""
       },
@@ -27967,9 +27967,9 @@
         "meaning": "melon; in 西瓜: watermelon",
         "pinyin": "guā",
         "jyutping": "gwaa1",
-        "sentence": "西瓜多少钱一斤？",
-        "sentence_pinyin": "xī guā duō shǎo qián yī jīn?",
-        "sentence_english": "How much is watermelon per jin?",
+        "sentence": "夏天吃冰西瓜最爽了。",
+        "sentence_pinyin": "xià tiān chī bīng xī guā zuì shuǎng le.",
+        "sentence_english": "Nothing beats cold watermelon in summer.",
         "stroke_order": "<img src=\"74dc.gif\" />",
         "story": ""
       },
@@ -29164,7 +29164,7 @@
     {
       "hanzi": "虎",
       "content": {
-        "meaning": "tiger",
+        "meaning": "tiger; in 马虎 (mǎhu): careless",
         "pinyin": "hǔ",
         "jyutping": "fu2",
         "sentence": "做事别太马虎了。",
@@ -31145,7 +31145,7 @@
       "hanzi": "宁",
       "content": {
         "meaning": "would rather; peaceful; as in 宁愿",
-        "pinyin": "níng",
+        "pinyin": "níng / nìng",
         "jyutping": "cyu5",
         "sentence": "我宁愿在家吃饭。",
         "sentence_pinyin": "wǒ nìng yuàn zài jiā chī fàn",
@@ -31224,8 +31224,8 @@
     {
       "hanzi": "柏",
       "content": {
-        "meaning": "cypress; in 柏树: cypress tree",
-        "pinyin": "bǎi",
+        "meaning": "cypress (bǎi); in 柏林 (Bólín): Berlin",
+        "pinyin": "bǎi / bó",
         "jyutping": "paak3",
         "sentence": "他在柏林留过学。",
         "sentence_pinyin": "tā zài bó lín liú guò xué.",
@@ -32224,8 +32224,8 @@
     {
       "hanzi": "钻",
       "content": {
-        "meaning": "to drill; in 钻研: to study in depth",
-        "pinyin": "zuān",
+        "meaning": "to drill (zuān); diamond (zuàn), as in 钻戒 or 钻石",
+        "pinyin": "zuān / zuàn",
         "jyutping": "zyun3",
         "sentence": "这钻戒得好几万吧？",
         "sentence_pinyin": "zhè zuàn jiè děi hǎo jǐ wàn ba?",
@@ -33448,7 +33448,7 @@
         "pinyin": "dī",
         "jyutping": "tai4",
         "sentence": "我们一起去河堤散步。",
-        "sentence_pinyin": "Wǒmen yīqǐ qù hétī sànbù.",
+        "sentence_pinyin": "Wǒmen yīqǐ qù hédī sànbù.",
         "sentence_english": "Let's go for a walk on the levee together.",
         "stroke_order": "<img src=\"5824.gif\" />",
         "story": ""
@@ -34065,7 +34065,7 @@
       "hanzi": "匙",
       "content": {
         "meaning": "spoon; key suffix in 钥匙; as in 汤匙",
-        "pinyin": "shi",
+        "pinyin": "shi / chí",
         "jyutping": "si4",
         "sentence": "请给我一把汤匙。",
         "sentence_pinyin": "qǐng gěi wǒ yì bǎ tāng chí",
@@ -35465,7 +35465,7 @@
       "hanzi": "翘",
       "content": {
         "meaning": "to raise/stick up; to skip class; as in 翘课",
-        "pinyin": "qiáo",
+        "pinyin": "qiáo / qiào",
         "jyutping": "kiu4",
         "sentence": "他今天翘课去看电影了。",
         "sentence_pinyin": "tā jīn tiān qiào kè qù kàn diàn yǐng le",
@@ -36845,7 +36845,7 @@
       "hanzi": "拧",
       "content": {
         "meaning": "to twist; to wring; to screw/turn",
-        "pinyin": "níng",
+        "pinyin": "nǐng / níng",
         "jyutping": "ning6",
         "sentence": "请把这个瓶盖拧开。",
         "sentence_pinyin": "Qǐng bǎ zhège pínggài nǐngkāi.",
@@ -38687,9 +38687,9 @@
         "meaning": "triumphant; phonetic; in 凯文: Kevin",
         "pinyin": "kǎi",
         "jyutping": "hoi2",
-        "sentence": "凯文说他晚点到。",
-        "sentence_pinyin": "kǎi wén shuō tā wǎn diǎn dào.",
-        "sentence_english": "Kevin says he'll be a bit late.",
+        "sentence": "凯文刚发消息说堵车了。",
+        "sentence_pinyin": "kǎi wén gāng fā xiāo xi shuō dǔ chē le.",
+        "sentence_english": "Kevin just texted that he's stuck in traffic.",
         "stroke_order": "<img src=\"51ef.gif\" />",
         "story": ""
       },
@@ -39325,7 +39325,7 @@
       "hanzi": "咧",
       "content": {
         "meaning": "to grin; to open the mouth wide; modal particle",
-        "pinyin": "lie",
+        "pinyin": "liě / lie",
         "jyutping": "le2",
         "sentence": "他嘴一咧，笑了出来。",
         "sentence_pinyin": "Tā zuǐ yì liě, xiào le chūlái.",
@@ -40585,7 +40585,7 @@
       "hanzi": "粘",
       "content": {
         "meaning": "to stick; sticky",
-        "pinyin": "nián",
+        "pinyin": "zhān / nián",
         "jyutping": "zim1",
         "sentence": "这张纸粘在桌子上了。",
         "sentence_pinyin": "Zhè zhāng zhǐ zhān zài zhuōzi shàng le.",
@@ -41325,7 +41325,7 @@
       "hanzi": "仔",
       "content": {
         "meaning": "careful; meticulous; young animal",
-        "pinyin": "zǎi",
+        "pinyin": "zǐ / zǎi",
         "jyutping": "zai2",
         "sentence": "请你仔细看一下这个地址。",
         "sentence_pinyin": "Qǐng nǐ zǐxì kàn yíxià zhège dìzhǐ.",
@@ -42144,8 +42144,8 @@
     {
       "hanzi": "葛",
       "content": {
-        "meaning": "kudzu; surname Ge",
-        "pinyin": "Gě",
+        "meaning": "surname Ge (Gě); in 瓜葛 (guāgé): entanglement",
+        "pinyin": "Gě / gé",
         "jyutping": "got3",
         "sentence": "我跟他没有任何瓜葛。",
         "sentence_pinyin": "wǒ gēn tā méi yǒu rèn hé guā gé.",
@@ -43945,7 +43945,7 @@
       "hanzi": "煞",
       "content": {
         "meaning": "to spoil; very/extremely; as in 煞风景: to ruin the mood",
-        "pinyin": "shà",
+        "pinyin": "shā / shà",
         "jyutping": "saat3",
         "sentence": "他突然说这个，真煞风景。",
         "sentence_pinyin": "tā tū rán shuō zhè ge, zhēn shā fēng jǐng",
@@ -44028,7 +44028,7 @@
         "pinyin": "qǐn",
         "jyutping": "cam2",
         "sentence": "我回寝室休息一会儿",
-        "sentence_pinyin": "wǒ huí qìnshì xiūxi yīhuǐ'er",
+        "sentence_pinyin": "wǒ huí qǐnshì xiūxi yīhuǐ'er",
         "sentence_english": "I am going back to the dormitory to rest for a while.",
         "stroke_order": "<img src=\"5bdd.gif\" />",
         "story": ""
@@ -44367,9 +44367,9 @@
         "meaning": "to apologize, to regret",
         "pinyin": "qiàn",
         "jyutping": "hip3",
-        "sentence": "真抱歉，让你久等了。——没事，我也刚到。",
-        "sentence_pinyin": "zhēn bào qiàn, ràng nǐ jiǔ děng le. —— méi shì, wǒ yě gāng dào.",
-        "sentence_english": "So sorry to keep you waiting. — No worries, I just got here too.",
+        "sentence": "真抱歉，今天临时加班去不了了。",
+        "sentence_pinyin": "zhēn bào qiàn, jīn tiān lín shí jiā bān qù bù liǎo le.",
+        "sentence_english": "So sorry, I got stuck working overtime and can't make it.",
         "stroke_order": "<img src=\"6b49.gif\" />",
         "story": ""
       },
@@ -48387,9 +48387,9 @@
         "meaning": "purple; violet",
         "pinyin": "zǐ",
         "jyutping": "zi2",
-        "sentence": "紫色那件更适合你。",
-        "sentence_pinyin": "zǐ sè nà jiàn gèng shì hé nǐ.",
-        "sentence_english": "The purple one suits you better.",
+        "sentence": "紫薯拿铁好喝吗？——还行，不太甜。",
+        "sentence_pinyin": "zǐ shǔ ná tiě hǎo hē ma? —— hái xíng, bù tài tián.",
+        "sentence_english": "Is the purple sweet potato latte good? — Pretty good, not too sweet.",
         "stroke_order": "<img src=\"7d2b.gif\" />",
         "story": ""
       },
@@ -49687,9 +49687,9 @@
         "meaning": "first month of a season, eldest; in 孟先生: Mr. Meng",
         "pinyin": "Mèng",
         "jyutping": "maang6",
-        "sentence": "孟经理在开会，您稍等一下。",
-        "sentence_pinyin": "mèng jīng lǐ zài kāi huì, nín shāo děng yī xià.",
-        "sentence_english": "Manager Meng is in a meeting, please wait a moment.",
+        "sentence": "孟总出差了，下周一回来。",
+        "sentence_pinyin": "mèng zǒng chū chāi le, xià zhōu yī huí lái.",
+        "sentence_english": "Director Meng is on a business trip and gets back next Monday.",
         "stroke_order": "<img src=\"5b5f.gif\" />",
         "story": ""
       },
@@ -52825,7 +52825,7 @@
       "hanzi": "杆",
       "content": {
         "meaning": "pole; rod; as in 旗杆",
-        "pinyin": "gǎn",
+        "pinyin": "gān / gǎn",
         "jyutping": "gon1",
         "sentence": "门口有一根旗杆。",
         "sentence_pinyin": "mén kǒu yǒu yì gēn qí gān",
@@ -54904,7 +54904,7 @@
     {
       "hanzi": "宜",
       "content": {
-        "meaning": "proper, suitable",
+        "meaning": "proper, suitable; in 便宜 (piányi): cheap",
         "pinyin": "yí",
         "jyutping": "ji4",
         "sentence": "能便宜点吗？——最低八十，不能再少了。",
@@ -55944,7 +55944,7 @@
     {
       "hanzi": "傅",
       "content": {
-        "meaning": "tutor; surname",
+        "meaning": "tutor; surname; in 师傅 (shīfu): driver, master",
         "pinyin": "fù",
         "jyutping": "fu6",
         "sentence": "师傅，到火车站多少钱？",
@@ -59807,9 +59807,9 @@
         "meaning": "coffee; in 咖啡: coffee",
         "pinyin": "kā",
         "jyutping": "gaa3",
-        "sentence": "楼下新开了一家咖啡店。",
-        "sentence_pinyin": "lóu xià xīn kāi le yī jiā kā fēi diàn.",
-        "sentence_english": "A new café has opened downstairs.",
+        "sentence": "困死了，点杯冰美式咖啡吧。",
+        "sentence_pinyin": "kùn sǐ le, diǎn bēi bīng měi shì kā fēi ba.",
+        "sentence_english": "I'm dead tired — let's order an iced Americano.",
         "stroke_order": "<img src=\"5496.gif\" />",
         "story": ""
       },
@@ -59867,9 +59867,9 @@
         "meaning": "grape; as in 葡萄汁: grape juice",
         "pinyin": "táo",
         "jyutping": "tou4",
-        "sentence": "葡萄多少钱一斤？",
-        "sentence_pinyin": "pú táo duō shǎo qián yī jīn?",
-        "sentence_english": "How much are the grapes per jin?",
+        "sentence": "这串葡萄挺甜的，没籽。",
+        "sentence_pinyin": "zhè chuàn pú tao tǐng tián de, méi zǐ.",
+        "sentence_english": "This bunch of grapes is really sweet, and seedless.",
         "stroke_order": "<img src=\"8404.gif\" />",
         "story": ""
       },
@@ -60147,9 +60147,9 @@
         "meaning": "surname",
         "pinyin": "Wèi",
         "jyutping": "ngai6",
-        "sentence": "魏经理在开会，你等一下。",
-        "sentence_pinyin": "wèi jīng lǐ zài kāi huì, nǐ děng yī xià.",
-        "sentence_english": "Manager Wei is in a meeting, please wait a moment.",
+        "sentence": "小魏刚把文件发群里了。",
+        "sentence_pinyin": "xiǎo wèi gāng bǎ wén jiàn fā qún lǐ le.",
+        "sentence_english": "Xiao Wei just dropped the file in the group chat.",
         "stroke_order": "<img src=\"9b4f.gif\" />",
         "story": ""
       },
