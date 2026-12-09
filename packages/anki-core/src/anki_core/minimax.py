@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 DEFAULT_API_HOST = "https://api.minimax.io"
 DEFAULT_MODEL = "speech-2.8-turbo"
 DEFAULT_MANDARIN_VOICE_ID = "Chinese (Mandarin)_Cute_Spirit"
+DEFAULT_MANDARIN_REPLY_VOICE_ID = "Chinese (Mandarin)_Gentleman"
 _MAX_REQUESTS_PER_MINUTE = 60
 _WINDOW_SECONDS = 60.0
 _MAX_ATTEMPTS = 5
@@ -22,6 +23,9 @@ _RATE_LIMIT_DELAY_SECONDS = 15.0
 _TIMEOUT_SECONDS = 30.0
 _SAMPLE_RATE = 32000
 _BITRATE = 128000
+# MPEG1 Layer III, 128 kbps, 32 kHz, mono: 576 bytes / 36 ms per silent frame.
+_SILENT_MP3_FRAME = b"\xff\xfb\x98\xc0" + b"\x00" * 572
+_DIALOGUE_PAUSE_FRAMES = 11
 
 
 class TTSError(RuntimeError):
@@ -41,6 +45,7 @@ class MiniMaxSettings:
     api_host: str = DEFAULT_API_HOST
     model: str = DEFAULT_MODEL
     mandarin_voice_id: str = DEFAULT_MANDARIN_VOICE_ID
+    mandarin_reply_voice_id: str = DEFAULT_MANDARIN_REPLY_VOICE_ID
     timeout_seconds: float = _TIMEOUT_SECONDS
 
     @classmethod
@@ -49,6 +54,9 @@ class MiniMaxSettings:
             api_host=_read_env("MINIMAX_API_HOST", DEFAULT_API_HOST).rstrip("/"),
             model=_read_env("MINIMAX_TTS_MODEL", DEFAULT_MODEL),
             mandarin_voice_id=_read_env("MINIMAX_MANDARIN_VOICE_ID", DEFAULT_MANDARIN_VOICE_ID),
+            mandarin_reply_voice_id=_read_env(
+                "MINIMAX_MANDARIN_REPLY_VOICE_ID", DEFAULT_MANDARIN_REPLY_VOICE_ID
+            ),
         )
 
     @property
@@ -148,6 +156,41 @@ def _build_payload(
     }
 
 
+def _strip_id3v2(data: bytes) -> bytes:
+    if len(data) >= 10 and data[:3] == b"ID3":
+        size = (
+            ((data[6] & 0x7F) << 21)
+            | ((data[7] & 0x7F) << 14)
+            | ((data[8] & 0x7F) << 7)
+            | (data[9] & 0x7F)
+        )
+        return data[10 + size :]
+    return data
+
+
+def _strip_id3v1(data: bytes) -> bytes:
+    if len(data) >= 128 and data[-128:-125] == b"TAG":
+        return data[:-128]
+    return data
+
+
+def join_mp3_segments(
+    segments: list[bytes], *, pause_frames: int = _DIALOGUE_PAUSE_FRAMES
+) -> bytes:
+    if len(segments) <= 1:
+        return segments[0] if segments else b""
+    pause = _SILENT_MP3_FRAME * pause_frames
+    out = bytearray()
+    for index, segment in enumerate(segments):
+        chunk = _strip_id3v2(segment) if index > 0 else segment
+        if index < len(segments) - 1:
+            chunk = _strip_id3v1(chunk)
+        if index > 0 and pause:
+            out.extend(pause)
+        out.extend(chunk)
+    return bytes(out)
+
+
 class MiniMaxClient:
     def __init__(
         self,
@@ -173,34 +216,25 @@ class MiniMaxClient:
                 self._sleep(wait)
         self._timestamps.append(self._clock())
 
-    def synthesize_to_file(
+    def _synthesize_bytes(
         self,
         *,
+        api_key: str,
         text: str,
-        output_path: Path,
-        voice_id: str | None = None,
-        language_boost: str = "Chinese",
-        force: bool = False,
-    ) -> Path:
-        if not force and output_path.exists() and output_path.stat().st_size > 0:
-            return output_path
-
-        api_key = _require_api_key()
+        voice_id: str,
+        language_boost: str,
+    ) -> bytes:
         payload = _build_payload(
             text=text,
-            voice_id=voice_id or self.settings.mandarin_voice_id,
+            voice_id=voice_id,
             language_boost=language_boost,
             model=self.settings.model,
         )
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-
         last_error: Exception | None = None
         for attempt in range(1, self._max_attempts + 1):
             self._acquire_slot()
             try:
-                audio_bytes = self._post_and_decode(api_key, payload)
-                output_path.write_bytes(audio_bytes)
-                return output_path
+                return self._post_and_decode(api_key, payload)
             except TTSConfigurationError:
                 raise
             except TTSRateLimitError as error:
@@ -211,11 +245,55 @@ class MiniMaxClient:
                 last_error = error
                 if attempt < self._max_attempts:
                     self._sleep(min(2.0 * attempt, 10.0))
-        if output_path.exists() and output_path.stat().st_size == 0:
-            output_path.unlink()
         raise TTSError(
             f"MiniMax synthesis failed after {self._max_attempts} attempts: {last_error}"
         )
+
+    def synthesize_to_file(
+        self,
+        *,
+        text: str,
+        output_path: Path,
+        voice_id: str | None = None,
+        reply_voice_id: str | None = None,
+        language_boost: str = "Chinese",
+        force: bool = False,
+    ) -> Path:
+        if not force and output_path.exists() and output_path.stat().st_size > 0:
+            return output_path
+
+        api_key = _require_api_key()
+        primary_voice = voice_id or self.settings.mandarin_voice_id
+        second_voice = (
+            reply_voice_id
+            if reply_voice_id is not None
+            else (self.settings.mandarin_reply_voice_id if voice_id is None else None)
+        )
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+
+        turns = [turn.strip() for turn in text.split("——") if turn.strip()]
+        if second_voice and len(turns) > 1:
+            voices = (primary_voice, second_voice)
+            segments = [
+                self._synthesize_bytes(
+                    api_key=api_key,
+                    text=turn,
+                    voice_id=voices[index % 2],
+                    language_boost=language_boost,
+                )
+                for index, turn in enumerate(turns)
+            ]
+            audio_bytes = join_mp3_segments(segments)
+        else:
+            audio_bytes = self._synthesize_bytes(
+                api_key=api_key,
+                text=text,
+                voice_id=primary_voice,
+                language_boost=language_boost,
+            )
+
+        output_path.write_bytes(audio_bytes)
+        return output_path
 
     def stream_plain_mandarin(self, text: str) -> Iterator[bytes]:
         """Yield MP3 chunks as MiniMax produces them; no retries so live chat never stalls."""

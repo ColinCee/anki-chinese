@@ -4,7 +4,7 @@ Run `uv run anki chinese <command> --help` for full options.
 
 ## Cards and rebuilds
 
-Edit canonical card content in `data/chinese/source/characters.json` via `card`, then rebuild:
+Each note generates two cards — **Recognition** (read aloud in context) and **Recall** (listen and shadow); there are no writing cards. Edit canonical card content in `data/chinese/source/characters.json` via `card`, then rebuild. Example sentences follow [Example sentences](chinese-sentences.md).
 
 ```bash
 uv run anki chinese card show 水
@@ -16,7 +16,7 @@ Card HTML/CSS templates live in `packages/anki-chinese/src/anki_chinese/cards/`.
 
 ## Audio
 
-MiniMax generates missing or stale Mandarin sentence clips (`cmn_sentence_*.mp3`). Existing single-character MP3s (`cmn_*.mp3`, `yue_*.mp3`) on disk are preserved during `build`.
+MiniMax generates missing or stale Mandarin sentence clips (`cmn_sentence_*.mp3`). Two-line exchanges separated by `——` are synthesized with two Mandarin voices and a short pause between turns. Existing single-character MP3s (`cmn_*.mp3`, `yue_*.mp3`) on disk are preserved during `build`.
 
 ```bash
 sops exec-env secrets.sops.yaml uv run anki chinese audio
