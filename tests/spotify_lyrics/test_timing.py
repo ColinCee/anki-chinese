@@ -108,3 +108,49 @@ def test_timing_is_looked_up_once_per_song(tmp_path, monkeypatch) -> None:
     assert timing.cached_song_timing(tmp_path, *args) == {"source": None}
     assert calls == ["夜风"]
     assert '"matched": 0' in (tmp_path / "coverage.jsonl").read_text(encoding="utf-8")
+
+
+def _yrc(*lines: str) -> list:
+    return parse_yrc(
+        "\n".join(
+            f"[{i * 3000},2000]"
+            + "".join(f"({i * 3000 + k * 400},400,0){c}" for k, c in enumerate(line))
+            for i, line in enumerate(lines)
+        )
+    )
+
+
+def test_align_fills_a_character_spotify_dropped_at_a_line_end() -> None:
+    timing = align(["夜里的", "回到原地", "夜里的风"], [0, 3000, 6000], parse_yrc(YRC))
+    assert timing.text == ["夜里的风", "回到原地", "夜里的风"]
+    assert timing.lines[0] is not None and len(timing.lines[0]) == 4
+
+
+def test_align_fills_a_dropped_character_inside_a_line_and_keeps_its_punctuation() -> None:
+    timing = align(["夜里风！", "回到原地"], [0, 3000], parse_yrc(YRC))
+    assert timing.text[0] == "夜里的风！"
+    assert timing.lines[0] is not None and len(timing.lines[0]) == 4
+
+
+def test_align_fills_only_the_repeat_that_dropped_it() -> None:
+    timing = align(["夜里的风", "回到原地", "夜里的"], [0, 3000, 6000], parse_yrc(YRC))
+    assert timing.text == ["夜里的风", "回到原地", "夜里的风"]
+
+
+def test_align_leaves_lines_netease_joins_with_a_character_between() -> None:
+    timing = align(["夜里的风", "回到原地"], [0, 1600], _yrc("夜里的风啊回到原地"))
+    assert timing.text == ["夜里的风", "回到原地"]
+
+
+def test_align_does_not_glue_on_a_short_line_spotify_lacks() -> None:
+    timing = align(["夜里的风", "回到原地"], [0, 3000], _yrc("夜里的风", "回到原地", "回家"))
+    assert timing.text == ["夜里的风", "回到原地"]
+
+
+def test_align_leaves_a_character_spelled_differently() -> None:
+    assert align(["夜里地风"], [1000], parse_yrc(YRC)).text == ["夜里地风"]
+
+
+def test_align_fills_at_most_a_few_characters_in_one_place() -> None:
+    timing = align(["夜里", "回到原地"], [0, 3000], _yrc("夜里的风吹啊", "回到原地"))
+    assert timing.text == ["夜里", "回到原地"]

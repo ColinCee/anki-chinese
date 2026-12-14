@@ -51,7 +51,7 @@ Run it again whenever the task changes in code: `uv run check` fails on this com
 
 The same helper serves German songs; see [German Spotify lyrics](german.md#spotify-lyrics).
 
-English is cached per song. Claude translates only the uncached songs of the playing playlist (checked once a day) or a song whose **Translate** button you press in the info box. A line NetEase does not time keeps Spotify's line highlight.
+English is cached per song. Claude translates only the uncached songs of the playing playlist (checked once a day) or a song whose **Translate** button you press in the info box. A line NetEase does not time keeps Spotify's line highlight. Spotify's lyrics now and then drop a character; where NetEase's matching line has up to three that Spotify's leaves out, the add-on draws them in, but never changes a character Spotify has.
 
 Build and deploy the Spicetify extension from `apps/spotify-addon/` (reloads inside a running Spotify without stopping playback; restarts only if the add-on does not answer):
 

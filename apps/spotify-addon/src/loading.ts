@@ -8,7 +8,7 @@ import {
 import { toSimplified } from "./page";
 import { closePanel, fillPanel } from "./panel";
 import { refreshEnglish, renderAll } from "./render";
-import { type Song, setSong, song } from "./song";
+import { type Song, setSong, shownLines, song } from "./song";
 
 interface LyricsResponse {
 	lyrics?: { lines?: { words?: string; startTimeMs?: string }[] };
@@ -130,18 +130,30 @@ export function watchTrack(): void {
 	}
 }
 
-async function loadTiming(current: Song): Promise<void> {
+interface Timing {
+	source: string | null;
+	lines?: (number[] | null)[];
+	/** Each line with the characters NetEase sings that Spotify dropped, and that song's key. */
+	text?: string[];
+	song?: SongData;
+}
+
+/** The filled-in song when NetEase filled any line in, for English to come from. */
+async function loadTiming(current: Song): Promise<SongData | null> {
 	try {
-		const data = await post<{
-			source: string | null;
-			lines?: (number[] | null)[];
-		}>("/api/timing", { key: current.key });
-		if (data.source && data.lines) {
-			current.charTimes = data.lines;
-			current.timedLines = data.lines.filter(Boolean).length;
-		}
+		const data = await post<Timing>("/api/timing", { key: current.key });
+		if (!data.source || !data.lines) return null;
+		current.charTimes = data.lines;
+		current.timedLines = data.lines.filter(Boolean).length;
+		if (!data.text || !data.song) return null;
+		current.shown = data.text;
+		current.key = data.song.key;
+		current.words = data.song.lines;
+		applySummary(current, data.song);
+		return data.song;
 	} catch {
 		// Without NetEase timing only the line is highlighted.
+		return null;
 	}
 }
 
@@ -175,8 +187,9 @@ async function checkPlaylist(): Promise<void> {
 			}
 			if (!lyrics) continue;
 			try {
-				const { key, translated } = await sendSong(lyrics, item);
-				await post("/api/timing", { key });
+				const sent = await sendSong(lyrics, item);
+				const timing = await post<Timing>("/api/timing", { key: sent.key });
+				const { key, translated } = timing.song ?? sent;
 				if (!translated) {
 					await post("/api/translation", { key });
 					if (song?.key === key && !song.translation) void translate(song);
@@ -229,7 +242,6 @@ async function loadSong(): Promise<void> {
 		current.words = data.lines;
 		applySummary(current, data);
 		translated = data.translated;
-		void loadTiming(current);
 	} catch (error) {
 		if (song === current) setSong(null);
 		if (!warnedHelper) {
@@ -243,6 +255,12 @@ async function loadSong(): Promise<void> {
 	}
 	warnedHelper = false;
 	renderAll();
+	const filled = await loadTiming(current);
+	if (song !== current) return;
+	if (filled) {
+		translated = filled.translated;
+		renderAll();
+	}
 	if (translated) await translate(current);
 }
 
@@ -253,7 +271,10 @@ export async function translate(current: Song): Promise<void> {
 	refreshEnglish();
 	try {
 		// Re-sent, since a restarted helper forgets the songs it was sent.
-		const { key } = await sendSong(current, current.item);
+		const { key } = await sendSong(
+			{ ...current, lines: shownLines(current) },
+			current.item,
+		);
 		const data = await post<
 			{ lines: LineTranslation[]; words?: WordInfo[][] } & Partial<Summary>
 		>("/api/translation", { key });

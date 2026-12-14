@@ -22,7 +22,7 @@ import {
 	OURS,
 	reactText,
 } from "./page";
-import { type Song, song } from "./song";
+import { type Song, shownLines, song } from "./song";
 
 export const rendered = new Set<HTMLElement>();
 
@@ -101,15 +101,15 @@ function render(el: HTMLElement): void {
 		missed("no matching line");
 		return;
 	}
-	if (!words?.length || !hasStudyText(current.lines[line] ?? "", current.lang))
-		return;
+	const text = shownLines(current)[line] ?? "";
+	if (!words?.length || !hasStudyText(text, current.lang)) return;
 	renderMisses.set("drawn", (renderMisses.get("drawn") ?? 0) + 1);
 
 	const box = document.createElement("div");
 	box.className = current.lang === "de" ? "sl-line sl-de" : "sl-line";
 	box.dataset.line = String(line);
 	let hanIndex = 0;
-	const groups = phraseGroups(current.lines[line] ?? "", words, current.lang);
+	const groups = phraseGroups(text, words, current.lang);
 	const phrases = groups.map(() => {
 		const phrase = document.createElement("span");
 		phrase.className = "sl-phrase";
@@ -120,8 +120,7 @@ function render(el: HTMLElement): void {
 	groups.forEach((group, g) => {
 		for (const i of group) phraseOf.set(i, phrases[g] as HTMLElement);
 	});
-	const gaps =
-		current.lang === "de" ? wordGaps(current.lines[line] ?? "", words) : [];
+	const gaps = current.lang === "de" ? wordGaps(text, words) : [];
 	words.forEach((word, i) => {
 		const span = document.createElement("span");
 		span.className = "sl-word";
@@ -279,7 +278,8 @@ export function highlightSung(): void {
 	const progress = Spicetify.Player.getProgress();
 	const starts = lineStarts(current.starts, current.charTimes);
 	const line = currentLineIndex(starts, progress);
-	const count = current.lines[line]?.match(new RegExp(HAN, "g"))?.length ?? 0;
+	const count =
+		shownLines(current)[line]?.match(new RegExp(HAN, "g"))?.length ?? 0;
 	const charStarts = charStartTimes(current.charTimes?.[line], count);
 	const sung = sungCount(charStarts, progress);
 	const key = `${line}:${sung}:${rendered.size}`;
