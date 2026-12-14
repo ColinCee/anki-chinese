@@ -5,7 +5,7 @@ import {
 	singingPace,
 } from "./lines";
 import { div, fullViewLines, lyricsView } from "./page";
-import { type Song, song } from "./song";
+import { type Song, shownLines, song } from "./song";
 
 export let info: HTMLDivElement | null = null;
 
@@ -87,7 +87,7 @@ export function updateInfo(): void {
 		),
 		infoRow(
 			"Pace",
-			`${singingPace(current.lines, starts, current.lang).toFixed(1)} ${german ? "words" : "chars"}/s`,
+			`${singingPace(shownLines(current), starts, current.lang).toFixed(1)} ${german ? "words" : "chars"}/s`,
 		),
 		infoRow("Line", `${Math.max(line + 1, 0)}/${current.lines.length}`),
 	];

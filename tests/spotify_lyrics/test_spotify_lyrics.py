@@ -384,3 +384,24 @@ def test_repeated_add_on_status_is_logged_once(capsys: pytest.CaptureFixture[str
     assert err.count("add-on: paused") == 2
     assert err.count("add-on: playing") == 1
     assert "/api/log" not in err
+
+
+def test_timing_sends_back_the_song_with_the_characters_netease_filled_in() -> None:
+    from anki_core.spotify.server import SongMeta, song_key
+
+    def timing(key: str, song) -> dict:
+        return {"source": "netease", "lines": [[0, 1, 2, 3]], "text": ["夜里的风"]}
+
+    chinese = ChineseLyrics(
+        Translator(Path(), "", run=lambda p, m: ""),
+        lambda char: ("started", None),
+        lambda: frozenset(),
+        lambda: frozenset(),
+        in_deck=lambda: frozenset(),
+        timing=timing,
+    )
+    helper = Helper({"zh": chinese})
+    key = helper.song(["夜里风"], SongMeta(title="夜风", starts_ms=(0,)))["key"]
+    filled = helper.timing(key)["song"]
+    assert filled["key"] == song_key(["夜里的风"])
+    assert "".join(w["text"] for w in filled["lines"][0]) == "夜里的风"

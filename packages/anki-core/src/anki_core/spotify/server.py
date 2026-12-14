@@ -189,7 +189,12 @@ class Helper:
                 flush=True,
             )
             return {"source": None}
-        return self._language(song.lang).timing(key, song)
+        result = self._language(song.lang).timing(key, song)
+        text = result.get("text")
+        # Filled-in lines are a different song: their words, and so their translation, differ.
+        if text and text != song.lines:
+            result["song"] = self.song(text, song.meta, song.lang)
+        return result
 
     def memory(self, units: object, lang: str = "zh") -> dict[str, Any]:
         if (
