@@ -154,3 +154,31 @@ def test_align_leaves_a_character_spelled_differently() -> None:
 def test_align_fills_at_most_a_few_characters_in_one_place() -> None:
     timing = align(["夜里", "回到原地"], [0, 3000], _yrc("夜里的风吹啊", "回到原地"))
     assert timing.text == ["夜里", "回到原地"]
+
+
+def test_align_leaves_gaps_where_spotify_has_letters_or_digits() -> None:
+    assert align(["夜里 3 风", "回到原地"], [0, 3000], parse_yrc(YRC)).text[0] == "夜里 3 风"
+    timing = align(["夜里的 oh", "回到原地"], [0, 3000], parse_yrc(YRC))
+    assert timing.text[0] == "夜里的 oh"
+
+
+def test_align_does_not_fill_a_gap_that_spans_netease_lines() -> None:
+    timing = align(["夜里的风 回到原地"], [0], _yrc("夜里的风", "啊", "回到原地"))
+    assert timing.text == ["夜里的风 回到原地"]
+
+
+def test_align_does_not_fill_netease_asides_in_brackets() -> None:
+    yrc = parse_yrc(
+        "[0,4000](0,400,0)夜里(400,400,0)（啊）(800,400,0)的风\n[5000,2000](5000,400,0)回到原地"
+    )
+    assert align(["夜里的风", "回到原地"], [0, 5000], yrc).text == ["夜里的风", "回到原地"]
+
+
+def test_align_does_not_fill_at_a_line_break_next_to_a_character_spelled_differently() -> None:
+    timing = align(["夜里的", "她回到原地"], [0, 3000], _yrc("夜里的他", "回到原地"))
+    assert timing.text == ["夜里的", "她回到原地"]
+
+
+def test_align_fills_at_most_a_few_characters_in_one_line() -> None:
+    timing = align(["里的", "回到原地"], [0, 3000], _yrc("夜里的风吹啊", "回到原地"))
+    assert timing.text == ["里的", "回到原地"]

@@ -16,6 +16,8 @@ export interface Song {
 	translation?: LineTranslation[];
 	/** Until `translation` arrives; Claude runs only for a playlist check or the Translate button. */
 	translationStatus: "not-asked" | "translating" | "failed";
+	/** Settles once timing is back, with any characters NetEase filled in, so English waits for them. */
+	timing?: Promise<unknown>;
 	charTimes?: (number[] | null)[];
 	timedLines?: number;
 	total?: number;

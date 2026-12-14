@@ -10,6 +10,7 @@ import json
 import re
 import statistics
 import threading
+import unicodedata
 import urllib.parse
 import urllib.request
 from collections.abc import Callable
@@ -29,12 +30,17 @@ _MAX_SPREAD_MS = 1500
 _MAX_DURATION_GAP_MS = 6000
 _MIN_SONG_MATCH = 0.5
 _MAX_DROPPED = 3
+_OPENING = "（【["
+_CLOSING = "）】]"
+_SONG_EDGE = -1
 
 
 @dataclass(frozen=True)
 class TimedLine:
     start: int
     chars: tuple[tuple[str, int], ...]
+    # Indexes of characters in brackets: backing vocals, which Spotify's line may leave out.
+    asides: frozenset[int] = frozenset()
 
     @property
     def text(self) -> str:
@@ -60,12 +66,21 @@ def parse_yrc(text: str) -> list[TimedLine]:
         if not m:
             continue
         chars: list[tuple[str, int]] = []
+        asides: set[int] = set()
+        depth = 0
         for start, duration, piece in _PIECE.findall(m.group(3)):
-            han = [c for c in piece if is_hanzi(c)]
-            step = int(duration) / max(len(han), 1)
-            chars.extend((c, int(int(start) + i * step)) for i, c in enumerate(han))
+            step = int(duration) / max(sum(is_hanzi(c) for c in piece), 1)
+            first = len(chars)
+            for c in piece:
+                depth += (c in _OPENING) - (c in _CLOSING)
+                if is_hanzi(c):
+                    if depth > 0:
+                        asides.add(len(chars))
+                    chars.append((c, int(int(start) + (len(chars) - first) * step)))
         if chars:
-            lines.append(TimedLine(start=int(m.group(1)), chars=tuple(chars)))
+            lines.append(
+                TimedLine(start=int(m.group(1)), chars=tuple(chars), asides=frozenset(asides))
+            )
     return lines
 
 
@@ -94,44 +109,61 @@ def _fill_gaps(times: list[int | None]) -> list[int] | None:
     return out
 
 
+def _separates(text: str) -> bool:
+    return all(c.isspace() or unicodedata.category(c).startswith("P") for c in text)
+
+
 def _dropped(
-    han: str,
+    line: str,
     anchors: list[int | None],
     netease: list[tuple[str, int]],
     line_of: list[int],
-    used: set[int],
-    before: int | None,
-    after: int | None,
+    blocked: set[int],
+    previous: int | None,
+    following: int | None,
 ) -> dict[int, str]:
     """Characters NetEase sings in this line that Spotify left out, keyed by the Han index they go
-    before. Taken only where Spotify's neighbouring characters match, and at a line's start or end
-    only from the same NetEase line, so a line NetEase joins to its neighbour lends it nothing."""
+    before. Taken only from one NetEase line, between matching characters with nothing but spaces
+    or punctuation between them in Spotify's line, and at a line's start or end only when the
+    neighbouring line's character matches in another NetEase line, so a line NetEase joins lends
+    it nothing. ``previous`` and ``following`` are where the Han characters just outside the line
+    matched: None when they did not, ``_SONG_EDGE`` when there are none."""
+    at = [i for i, c in enumerate(line) if is_hanzi(c)]
 
-    def run(lo: int, hi: int) -> str:
-        if not 0 < hi - lo <= _MAX_DROPPED or any(j in used for j in range(lo, hi)):
+    def run(lo: int, hi: int, netease_line: int) -> str:
+        if hi <= lo or any(j in blocked or line_of[j] != netease_line for j in range(lo, hi)):
             return ""
         return "".join(netease[j][0] for j in range(lo, hi))
+
+    def apart(a: int, neighbour: int | None) -> bool:
+        return neighbour == _SONG_EDGE or (
+            neighbour is not None and line_of[neighbour] != line_of[a]
+        )
 
     found: dict[int, str] = {}
     marked = [(k, a) for k, a in enumerate(anchors) if a is not None]
     for (k1, a1), (k2, a2) in zip(marked, marked[1:], strict=False):
-        if k2 == k1 + 1 and (missing := run(a1 + 1, a2)):
+        if (
+            k2 == k1 + 1
+            and _separates(line[at[k1] + 1 : at[k2]])
+            and (missing := run(a1 + 1, a2, line_of[a1]))
+        ):
             found[k2] = missing
-    if marked and marked[-1][0] == len(han) - 1:
+    if marked and marked[-1][0] == len(at) - 1 and _separates(line[at[-1] + 1 :]):
         a = marked[-1][1]
         end = a + 1
         while end < len(netease) and line_of[end] == line_of[a]:
             end += 1
-        if (after is None or line_of[after] != line_of[a]) and (missing := run(a + 1, end)):
-            found[len(han)] = missing
-    if marked and marked[0][0] == 0:
+        if apart(a, following) and (missing := run(a + 1, end, line_of[a])):
+            found[len(at)] = missing
+    if marked and marked[0][0] == 0 and _separates(line[: at[0]]):
         a = marked[0][1]
         begin = a
         while begin > 0 and line_of[begin - 1] == line_of[a]:
             begin -= 1
-        if (before is None or line_of[before] != line_of[a]) and (missing := run(begin, a)):
+        if apart(a, previous) and (missing := run(begin, a, line_of[a])):
             found[0] = missing
-    return found
+    return found if sum(map(len, found.values())) <= _MAX_DROPPED else {}
 
 
 def _insert(line: str, found: dict[int, str]) -> str:
@@ -166,7 +198,11 @@ def align(spotify_lines: list[str], starts_ms: list[int], timed: list[TimedLine]
         if block.size >= 2:
             for k in range(block.size):
                 anchor[block.a + k] = block.b + k
-    used = {a for a in anchor if a is not None}
+    blocked = {a for a in anchor if a is not None}
+    first = 0
+    for timed_line in timed:
+        blocked.update(first + k for k in timed_line.asides)
+        first += len(timed_line.chars)
 
     raw: list[list[int] | None] = [None] * len(spotify_lines)
     shown = list(spotify_lines)
@@ -176,16 +212,18 @@ def align(spotify_lines: list[str], starts_ms: list[int], timed: list[TimedLine]
     for i, line in enumerate(spotify_lines):
         spotify_han = _han(line)
         own = anchor[cursor : cursor + len(spotify_han)]
-        before = next((a for a in reversed(anchor[:cursor]) if a is not None), None)
+        previous = anchor[cursor - 1] if cursor > 0 else _SONG_EDGE
         cursor += len(spotify_han)
-        after = next((a for a in anchor[cursor:] if a is not None), None)
+        following = anchor[cursor] if cursor < len(anchor) else _SONG_EDGE
         if not spotify_han:
             continue
         han_lines += 1
         anchors = [a for a in own if a is not None]
         if len(anchors) < len(spotify_han) * _MIN_ANCHORED:
             continue
-        repaired = _insert(line, _dropped(spotify_han, own, netease, line_of, used, before, after))
+        repaired = _insert(
+            line, _dropped(line, own, netease, line_of, blocked, previous, following)
+        )
         text = _han(repaired)
         start = max(0, min(anchors) - len(text))
         window = netease[start : max(anchors) + len(text) + 1]

@@ -144,4 +144,54 @@ describe("song English", () => {
 		const english = sent.filter((s) => s.path === "/api/translation");
 		expect(english.map((s) => s.body.key)).toEqual(["filled"]);
 	});
+
+	it("translates the filled-in song when Translate is pressed before timing arrives", async () => {
+		const english: string[] = [];
+		vi.stubGlobal("Spicetify", {
+			Player: {
+				data: { item: { uri: "spotify:track:early", name: "歌" } },
+				getProgress: () => 0,
+			},
+			CosmosAsync: {
+				get: async () => ({
+					lyrics: { lines: [{ words: "夜里风", startTimeMs: "0" }] },
+				}),
+			},
+			showNotification: () => {},
+		});
+		vi.stubGlobal("fetch", async (url: string, init?: { body?: string }) => {
+			const path = new URL(url).pathname;
+			const body = JSON.parse(init?.body ?? "{}");
+			const filled = {
+				key: "filled",
+				lines: [[]],
+				unknown: [],
+				notInDeck: [],
+				total: 4,
+				translated: false,
+			};
+			if (path === "/api/timing") await new Promise((r) => setTimeout(r, 5000));
+			if (path === "/api/translation") english.push(body.key);
+			const reply =
+				path === "/api/song"
+					? body.lines?.[0] === "夜里的风"
+						? filled
+						: { ...filled, key: "spotify" }
+					: path === "/api/timing"
+						? {
+								source: "netease",
+								lines: [[0, 1, 2, 3]],
+								text: ["夜里的风"],
+								song: filled,
+							}
+						: NIGHT_WIND;
+			return new Response(JSON.stringify(reply));
+		});
+		watchTrack();
+		await vi.waitFor(() => expect(song?.words).toBeDefined());
+		const pressed = song ? translate(song) : Promise.resolve();
+		await vi.advanceTimersByTimeAsync(6000);
+		await pressed;
+		expect(english).toEqual(["filled"]);
+	});
 });

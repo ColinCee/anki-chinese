@@ -255,7 +255,9 @@ async function loadSong(): Promise<void> {
 	}
 	warnedHelper = false;
 	renderAll();
-	const filled = await loadTiming(current);
+	const timing = loadTiming(current);
+	current.timing = timing;
+	const filled = await timing;
 	if (song !== current) return;
 	if (filled) {
 		translated = filled.translated;
@@ -270,6 +272,7 @@ export async function translate(current: Song): Promise<void> {
 	current.translationStatus = "translating";
 	refreshEnglish();
 	try {
+		await current.timing;
 		// Re-sent, since a restarted helper forgets the songs it was sent.
 		const { key } = await sendSong(
 			{ ...current, lines: shownLines(current) },
