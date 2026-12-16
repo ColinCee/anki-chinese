@@ -42,18 +42,20 @@ def spicetify_wiped(spotify: Path) -> bool:
 
 
 def reapply_spicetify() -> None:
+    """Logs a failure instead of raising: the helper still serves lyrics to a Spotify patched by hand."""
     spicetify = Path(os.environ["LOCALAPPDATA"]) / "spicetify" / "spicetify.exe"
-    result = subprocess.run(
-        [str(spicetify), "backup", "apply"],
-        capture_output=True,
-        text=True,
-        creationflags=_NO_WINDOW,
-    )
-    print(
-        f"spicetify backup apply exited {result.returncode}\n{result.stdout}{result.stderr}",
-        file=sys.stderr,
-        flush=True,
-    )
+    try:
+        result = subprocess.run(
+            [str(spicetify), "backup", "apply"],
+            capture_output=True,
+            text=True,
+            creationflags=_NO_WINDOW,
+        )
+    except OSError as error:
+        outcome = f"could not run {spicetify}: {error}"
+    else:
+        outcome = f"exited {result.returncode}\n{result.stdout}{result.stderr}"
+    print(f"spicetify backup apply {outcome}", file=sys.stderr, flush=True)
 
 
 def wait_while_spotify_runs(

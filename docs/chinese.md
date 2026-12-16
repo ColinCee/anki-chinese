@@ -53,6 +53,8 @@ The same helper serves German songs; see [German Spotify lyrics](german.md#spoti
 
 English is cached per song. Claude translates only the uncached songs of the playing playlist (checked once a day) or a song whose **Translate** button you press in the info box. A line NetEase does not time keeps Spotify's line highlight. Spotify's lyrics now and then drop a character; where NetEase's matching line has up to three that Spotify's leaves out, the add-on draws them in, but never changes a character Spotify has.
 
+Install [Spicetify](https://github.com/spicetify/cli) from your own terminal, not from an agent session: an app packaged by Windows, such as the Claude desktop app, keeps what it puts in `%LOCALAPPDATA%` and `%APPDATA%` to itself, so the helper's task cannot find `spicetify.exe` to re-apply it after a Spotify update. The helper logs `spicetify backup apply could not run` when that happens.
+
 Build and deploy the Spicetify extension from `apps/spotify-addon/` (reloads inside a running Spotify without stopping playback; restarts only if the add-on does not answer):
 
 ```bash
