@@ -10,6 +10,7 @@ from typer.testing import CliRunner
 
 from anki_core.cli import create_app
 from anki_core.spotify.with_spotify import (
+    reapply_spicetify,
     spicetify_wiped,
     task_xml,
     wait_while_spotify_runs,
@@ -59,6 +60,14 @@ def test_spotify_update_is_seen_as_spicetify_wiped(tmp_path: Path) -> None:
     assert not spicetify_wiped(tmp_path)
     (tmp_path / "Apps" / "xpui.spa").write_bytes(b"")
     assert spicetify_wiped(tmp_path)
+
+
+def test_missing_spicetify_is_logged_not_raised(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
+    reapply_spicetify()
+    assert "could not run" in capsys.readouterr().err
 
 
 def test_task_also_retries_so_a_dead_helper_comes_back() -> None:
