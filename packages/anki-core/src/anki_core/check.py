@@ -30,9 +30,9 @@ def main(argv: list[str] | None = None) -> None:
 
     if not python_only:
         addon_dir = root / "apps" / "spotify-addon"
-        npm = shutil.which("npm")
-        if npm and (addon_dir / "node_modules").exists():
-            _run([npm, "run", "check"], cwd=addon_dir)
+        pnpm = shutil.which("pnpm")
+        if pnpm and (addon_dir / "node_modules").exists():
+            _run([pnpm, "run", "check"], cwd=addon_dir)
 
 
 if __name__ == "__main__":
