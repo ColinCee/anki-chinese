@@ -2,7 +2,7 @@
 	"name": "spotify-lyrics-study",
 	"private": true,
 	"type": "module",
-	"packageManager": "pnpm@12.30.1",
+	"packageManager": "pnpm@12.31.0",
 	"scripts": {
 		"check": "biome check . && tsc --noEmit && playwright install --only-shell chromium && vitest run",
 		"build": "esbuild src/main.ts --bundle --format=iife --target=chrome120 --outfile=dist/simplified-lyrics.js",
